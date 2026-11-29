@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS OS // Hyper-Speed Crystal Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+            display: ['Orbitron', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #050924 0%, #100b34 45%, #210d47 82%, #0d0626 100%);
+      background-attachment: fixed;
+      color: #f1f5f9;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    .crystal-panel {
+      background: rgba(13, 16, 44, 0.64);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(167, 139, 250, 0.24);
+      box-shadow: 0 14px 44px rgba(3, 5, 22, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .crystal-card {
+      background: linear-gradient(145deg, rgba(28, 36, 82, 0.58), rgba(22, 14, 52, 0.78));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(139, 92, 246, 0.24);
+      box-shadow: 0 8px 28px rgba(4, 6, 24, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* TEMA CLARO DE CRISTAL */
+    html.light body {
+      background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 48%, #dbeafe 85%, #f3e8ff 100%);
+      color: #1e1b4b;
+    }
+
+    html.light .crystal-panel {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      box-shadow: 0 14px 40px rgba(99, 102, 241, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    html.light .crystal-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(243, 238, 255, 0.78));
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    html.light .text-white { color: #1e1b4b !important; }
+    html.light .gradient-btn,
+    html.light .user-msg-bubble,
+    html.light .code-container,
+    html.light .code-container .text-white { color: #ffffff !important; }
+    html.light .text-slate-100 { color: #1e293b !important; }
+    html.light .code-container .text-slate-100 { color: #f1f5f9 !important; }
+    html.light .text-indigo-100,
+    html.light .text-indigo-100\/80 { color: #312e81 !important; }
+    html.light .text-indigo-200,
+    html.light .text-indigo-200\/75,
+    html.light .text-indigo-200\/70 { color: #4338ca !important; }
+    html.light .text-indigo-300,
+    html.light .text-indigo-300\/75,
+    html.light .text-indigo-300\/70,
+    html.light .text-indigo-300\/60,
+    html.light .text-indigo-300\/50 { color: #4f46e5 !important; }
+    html.light .text-purple-200 { color: #6d28d9 !important; }
+    html.light .text-purple-300,
+    html.light .text-purple-300\/80 { color: #7c3aed !important; }
+    html.light .text-blue-300 { color: #2563eb !important; }
+    html.light .bg-indigo-950\/30,
+    html.light .bg-indigo-950\/35,
+    html.light .bg-indigo-950\/40 { background-color: rgba(238, 242, 255, 0.55) !important; }
+    html.light .bg-indigo-950\/70,
+    html.light .bg-indigo-950 { background-color: rgba(255, 255, 255, 0.9) !important; }
+    html.light .placeholder-indigo-200\/45::placeholder { color: rgba(67, 56, 202, 0.5) !important; }
+    html.light .bg-white\/5 { background-color: rgba(99, 102, 241, 0.08) !important; }
+    html.light .hover\:bg-white\/5:hover,
+    html.light .hover\:bg-white\/10:hover { background-color: rgba(99, 102, 241, 0.15) !important; }
+
+    #live-voice-overlay .text-white { color: #ffffff !important; }
+    #live-voice-overlay .text-indigo-200 { color: #c7d2fe !important; }
+    #live-voice-overlay .text-purple-300 { color: #d8b4fe !important; }
+
+    .hljs { background: transparent !important; padding: 0 !important; }
+
+    .gradient-btn {
+      background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 52%, #c084fc 100%);
+      box-shadow: 0 0 22px rgba(139, 92, 246, 0.45);
+    }
+    .gradient-btn:hover:not(:disabled) {
+      box-shadow: 0 0 32px rgba(168, 85, 247, 0.75);
+      filter: brightness(1.08);
+    }
+    .gradient-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .orb-stage { perspective: 900px; }
+
+    .crystal-orb-3d {
+      position: relative;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(147, 197, 253, 0.62) 14%,
+        rgba(99, 102, 241, 0.5) 38%,
+        rgba(139, 92, 246, 0.7) 68%,
+        rgba(26, 12, 66, 0.95) 100%);
+      box-shadow:
+        inset -16px -16px 34px rgba(12, 8, 42, 0.88),
+        inset 12px 12px 26px rgba(191, 219, 254, 0.7),
+        0 0 40px rgba(99, 102, 241, 0.52),
+        0 0 80px rgba(168, 85, 247, 0.36);
+      animation: orbFloat 5.5s ease-in-out infinite, orbHuePulse 8s ease-in-out infinite;
+      transform-style: preserve-3d;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    html.light .crystal-orb-3d {
+      background: radial-gradient(circle at 30% 28%,
+        rgba(255, 255, 255, 0.98) 0%,
+        rgba(191, 219, 254, 0.85) 18%,
+        rgba(129, 140, 248, 0.65) 45%,
+        rgba(168, 85, 247, 0.72) 75%,
+        rgba(76, 29, 149, 0.85) 100%);
+      box-shadow:
+        inset -12px -12px 26px rgba(91, 33, 182, 0.45),
+        inset 12px 12px 26px rgba(255, 255, 255, 0.95),
+        0 0 45px rgba(99, 102, 241, 0.38),
+        0 0 85px rgba(192, 132, 252, 0.32);
+    }
+
+    .crystal-orb-3d::before {
+      content: '';
+      position: absolute;
+      top: 11%; left: 17%;
+      width: 34%; height: 20%;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,255,255,0));
+      transform: rotate(-28deg);
+      filter: blur(1px);
+    }
+
+    .crystal-orb-3d::after {
+      content: '';
+      position: absolute;
+      inset: 14%;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent, rgba(96, 165, 250, 0.65), rgba(192, 132, 252, 0.8), transparent);
+      filter: blur(8px);
+      animation: orbCoreSpin 6s linear infinite;
+    }
+
+    .orb-ring-1 {
+      position: absolute;
+      inset: -14%;
+      border-radius: 50%;
+      border: 1.5px solid rgba(147, 197, 253, 0.45);
+      border-top-color: rgba(168, 85, 247, 0.92);
+      transform: rotateX(72deg) rotateY(-18deg);
+      animation: ringSpin1 6.5s linear infinite;
+      pointer-events: none;
+    }
+
+    .orb-ring-2 {
+      position: absolute;
+      inset: -22%;
+      border-radius: 50%;
+      border: 1px dashed rgba(168, 85, 247, 0.42);
+      transform: rotateX(68deg) rotateY(24deg);
+      animation: ringSpin2 10.5s linear infinite reverse;
+      pointer-events: none;
+    }
+
+    .orb-thinking {
+      animation: orbFloat 1.5s ease-in-out infinite, orbActiveGlow 0.9s ease-in-out infinite alternate !important;
+    }
+    .orb-speaking {
+      animation: orbSpeakPulse 0.45s ease-in-out infinite alternate !important;
+    }
+    .orb-listening {
+      box-shadow:
+        inset -14px -14px 30px rgba(6, 78, 59, 0.7),
+        inset 12px 12px 26px rgba(167, 243, 208, 0.9),
+        0 0 60px rgba(52, 211, 153, 0.8),
+        0 0 110px rgba(96, 165, 250, 0.65) !important;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-9px) scale(1.035); }
+    }
+    @keyframes orbSpeakPulse {
+      from { transform: scale(0.97); filter: brightness(1.05); }
+      to { transform: scale(1.09); filter: brightness(1.25); }
+    }
+    @keyframes orbHuePulse {
+      0%, 100% { filter: hue-rotate(0deg) brightness(1); }
+      50% { filter: hue-rotate(15deg) brightness(1.1); }
+    }
+    @keyframes orbActiveGlow {
+      from {
+        box-shadow: inset -14px -14px 30px rgba(15, 10, 48, 0.7), inset 12px 12px 26px rgba(255, 255, 255, 0.85), 0 0 50px rgba(96, 165, 250, 0.85), 0 0 100px rgba(192, 132, 252, 0.75);
+      }
+      to {
+        box-shadow: inset -14px -14px 30px rgba(15, 10, 48, 0.7), inset 12px 12px 26px rgba(255, 255, 255, 0.95), 0 0 75px rgba(129, 140, 248, 0.98), 0 0 130px rgba(216, 180, 254, 0.92);
+      }
+    }
+    @keyframes orbCoreSpin {
+      0% { transform: rotate(0deg) scale(0.95); }
+      50% { transform: rotate(180deg) scale(1.08); }
+      100% { transform: rotate(360deg) scale(0.95); }
+    }
+    @keyframes ringSpin1 {
+      0% { transform: rotateX(72deg) rotateY(-18deg) rotateZ(0deg); }
+      100% { transform: rotateX(72deg) rotateY(-18deg) rotateZ(360deg); }
+    }
+    @keyframes ringSpin2 {
+      0% { transform: rotateX(68deg) rotateY(24deg) rotateZ(0deg); }
+      100% { transform: rotateX(68deg) rotateY(24deg) rotateZ(360deg); }
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.3); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(139, 92, 246, 0.6); }
+
+    .recording-pulse { animation: pulse-red 1.4s infinite; }
+    @keyframes pulse-red {
+      0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+
+    .typing-cursor::after {
+      content: '▊';
+      display: inline-block;
+      margin-left: 3px;
+      color: #a855f7;
+      text-shadow: 0 0 8px #a855f7;
+      animation: blink 0.9s infinite;
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    .perspective { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .backface-hidden { backface-visibility: hidden; }
+  </style>
+</head>
+<body class="h-screen flex overflow-hidden p-2 sm:p-3 gap-3 select-none">
+
+  <!-- PANEL LATERAL CRISTAL -->
+  <aside id="sidebar" class="w-80 crystal-panel rounded-2xl flex flex-col justify-between transition-all duration-300 z-30 shrink-0 overflow-hidden">
+    <div class="p-4 flex flex-col gap-3.5 overflow-y-auto flex-1">
+      
+      <div class="flex items-center justify-between pb-2 border-b border-indigo-300/15">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500/30 to-purple-500/30 border border-purple-300/35 flex items-center justify-center shadow-inner">
+            <span class="font-display font-black text-indigo-200 text-sm">N</span>
+          </div>
+          <div>
+            <span class="font-display font-bold tracking-widest text-sm text-white block">NEXUS <span class="text-purple-300">OS</span></span>
+            <span class="font-mono text-[9px] text-indigo-300/75 tracking-widest uppercase">Hyper-Speed Core</span>
+          </div>
+        </div>
+        <button onclick="toggleSidebar()" class="p-1.5 text-indigo-300/70 hover:text-white rounded-lg hover:bg-white/5 transition">✕</button>
+      </div>
+
+      <button onclick="startNewChat()" class="w-full py-2.5 px-4 gradient-btn text-white font-bold text-xs uppercase tracking-wider rounded-xl flex items-center justify-center gap-2 transition">
+        <span>+</span> Nueva Sesión
+      </button>
+
+      <nav class="space-y-1">
+        <button onclick="switchView('chat')" id="nav-chat" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-blue-500/25 to-purple-500/25 text-white border border-purple-300/30 transition">
+          <span class="flex items-center gap-2.5">⚡ Chat Instantáneo</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-purple-400 shadow-[0_0_8px_#d8b4fe]"></span>
+        </button>
+        <button onclick="switchView('flashcards')" id="nav-flashcards" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-indigo-200/70 hover:bg-white/5 hover:text-white transition">
+          <span class="flex items-center gap-2.5">💠 Flashcards 3D</span>
+        </button>
+        <button onclick="switchView('memory')" id="nav-memory" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-indigo-200/70 hover:bg-white/5 hover:text-white transition">
+          <span class="flex items-center gap-2.5">🧠 Memoria Global</span>
+        </button>
+        <button onclick="switchView('library')" id="nav-library" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-indigo-200/70 hover:bg-white/5 hover:text-white transition">
+          <span class="flex items-center gap-2.5">🧬 Métodos de Estudio</span>
+        </button>
+        <button onclick="switchView('review')" id="nav-review" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-indigo-200/70 hover:bg-white/5 hover:text-white transition">
+          <span class="flex items-center gap-2.5">⭐ Enviar Reseña</span>
+        </button>
+      </nav>
+
+      <!-- Top 3 Métodos de Estudio -->
+      <div class="pt-3 border-t border-indigo-300/15 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-purple-300/80">Sistemas Cognitivos</span>
+          <span class="font-mono text-[9px] text-indigo-300/50">TOP 3</span>
+        </div>
+
+        <div class="crystal-card rounded-xl p-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-white">01. Ciclo Pomodoro</span>
+            <span id="pomodoro-timer" class="font-mono text-sm text-blue-300 font-bold tracking-wider">25:00</span>
+          </div>
+          <div class="flex gap-1.5 mt-2.5">
+            <button onclick="togglePomodoro()" id="pomodoro-btn" class="flex-1 py-1 bg-indigo-500/25 hover:bg-indigo-500/40 border border-indigo-300/30 text-indigo-100 text-[11px] font-mono uppercase rounded-lg transition">Iniciar</button>
+            <button onclick="resetPomodoro()" class="px-2.5 py-1 bg-white/5 hover:bg-white/10 text-indigo-200/70 text-[11px] font-mono rounded-lg transition">Reset</button>
+          </div>
+        </div>
+
+        <div onclick="triggerStudyMethod('Active Recall')" class="crystal-card hover:border-blue-400/50 rounded-xl p-2.5 cursor-pointer transition group">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-white group-hover:text-blue-300 transition">02. Active Recall</span>
+            <span class="font-mono text-[10px] text-blue-300">ACTIVAR →</span>
+          </div>
+          <p class="text-[11px] text-indigo-200/70 mt-0.5">Evalúate sin mirar apuntes.</p>
+        </div>
+
+        <div onclick="triggerStudyMethod('Repetición Espaciada')" class="crystal-card hover:border-purple-400/50 rounded-xl p-2.5 cursor-pointer transition group">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-white group-hover:text-purple-300 transition">03. Repetición Espaciada</span>
+            <span class="font-mono text-[10px] text-purple-300">PLANIFICAR →</span>
+          </div>
+          <p class="text-[11px] text-indigo-200/70 mt-0.5">Intervalos óptimos (1-3-7-21d).</p>
+        </div>
+      </div>
+
+      <!-- Ajustes -->
+      <button onclick="openCustomizeModal()" class="w-full py-2.5 px-3 crystal-card hover:border-purple-400/50 rounded-xl text-xs font-medium text-indigo-100 flex items-center justify-between transition">
+        <span class="flex items-center gap-2">⚙️ Servidor & API Key</span>
+        <span id="api-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+      </button>
+
+      <!-- Historial Guardado -->
+      <div class="pt-2 border-t border-indigo-300/15 flex-1 min-h-[80px] flex flex-col">
+        <p class="font-mono text-[10px] uppercase tracking-widest text-indigo-300/50 mb-1.5">Historial Guardado</p>
+        <div id="saved-chats-list" class="space-y-1 overflow-y-auto pr-1 flex-1"></div>
+      </div>
+    </div>
+
+    <!-- Perfil Usuario -->
+    <div class="p-3 border-t border-indigo-300/15 bg-indigo-950/40 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center font-display font-bold text-xs text-white shadow">Y</div>
+        <div>
+          <p class="text-xs font-semibold text-white">Yahya Baouda</p>
+          <p id="active-model-label" class="font-mono text-[10px] text-purple-300">● MOTOR LISTO</p>
+        </div>
+      </div>
+      <span id="latency-badge" class="font-mono text-[9px] px-2 py-0.5 rounded border border-emerald-400/30 bg-emerald-500/15 text-emerald-600 dark:text-emerald-200">-- ms</span>
+    </div>
+  </aside>
+
+  <!-- ÁREA PRINCIPAL CON ORBE DE CRISTAL 3D -->
+  <main class="flex-1 crystal-panel rounded-2xl flex flex-col relative overflow-hidden">
+    
+    <!-- Orbe de Cristal 3D Ambiental -->
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden opacity-30">
+      <div class="orb-stage relative w-72 h-72 sm:w-96 sm:h-96 flex items-center justify-center">
+        <div class="orb-ring-1"></div>
+        <div class="orb-ring-2"></div>
+        <div id="bg-crystal-orb" class="crystal-orb-3d w-56 h-56 sm:w-72 sm:h-72"></div>
+      </div>
+    </div>
+
+    <!-- Barra Superior -->
+    <header class="h-14 border-b border-indigo-300/15 px-5 flex items-center justify-between bg-indigo-950/30 shrink-0 relative z-10">
+      <div class="flex items-center gap-3">
+        <button id="open-sidebar-btn" onclick="toggleSidebar()" class="hidden p-2 text-indigo-200 hover:text-white rounded-lg hover:bg-white/5 transition">☰</button>
+        <div class="flex items-center gap-2.5">
+          <div id="header-crystal-orb" class="crystal-orb-3d w-5 h-5"></div>
+          <h1 id="header-title" class="font-display text-xs sm:text-sm font-bold tracking-wider text-white uppercase">Nexus OS // Hyper-Speed Core</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTheme()" id="theme-toggle-btn" title="Cambiar entre tema oscuro y tema claro de cristal" class="font-mono text-[11px] px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-indigo-100 border border-indigo-300/25 transition">
+          ☀️ CLARO
+        </button>
+        <button onclick="exportChatToMarkdown()" title="Descargar sesión en notas" class="hidden sm:inline-flex font-mono text-[11px] px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-indigo-100 border border-indigo-300/20 transition">
+          📥 GUARDAR NOTAS
+        </button>
+        <button onclick="openCustomizeModal()" id="api-badge" class="font-mono text-[11px] px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-200 border border-amber-400/30 transition">
+          ⚠️ API KEY
+        </button>
+      </div>
+    </header>
+
+    <!-- VISTA 1: CHAT STREAMING -->
+    <section id="view-chat" class="flex-1 flex flex-col overflow-hidden relative z-10">
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-5 sm:p-8 space-y-6 select-text"></div>
+
+      <div id="file-preview-bar" class="hidden px-6 py-2 bg-purple-950/70 border-t border-purple-400/25 flex items-center justify-between text-xs font-mono">
+        <span class="text-purple-200">📎 ADJUNTO LISTO: <strong id="file-name-display" class="text-white"></strong></span>
+        <button onclick="clearFile()" class="text-indigo-300 hover:text-rose-400">✕ QUITAR</button>
+      </div>
+
+      <!-- Consola de Entrada -->
+      <div class="p-4 border-t border-indigo-300/15 bg-indigo-950/35 backdrop-blur-md">
+        <div class="max-w-3xl mx-auto space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <div class="flex items-center gap-1.5">
+              <span class="font-mono text-[10px] text-indigo-300/60 mr-1">MODO:</span>
+              <button onclick="setPersonaMode('balanced')" id="mode-balanced" class="mode-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-purple-500/30 text-white border border-purple-300/40 transition">✨ Equilibrado</button>
+              <button onclick="setPersonaMode('coder')" id="mode-coder" class="mode-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/5 text-indigo-200/70 hover:text-white border border-white/10 transition">💻 Programador Pro</button>
+              <button onclick="setPersonaMode('tutor')" id="mode-tutor" class="mode-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/5 text-indigo-200/70 hover:text-white border border-white/10 transition">🎓 Tutor Estudio</button>
+            </div>
+            <button onclick="regenerateLastResponse()" id="regen-top-btn" class="hidden font-mono text-[10px] text-purple-300 hover:text-white transition">
+              ↻ Regenerar última respuesta
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 crystal-card focus-within:border-purple-400/70 focus-within:shadow-[0_0_28px_rgba(168,85,247,0.25)] rounded-2xl p-2 transition">
+            <button id="mic-btn" onclick="toggleVoiceRecognition()" title="Dictar por micrófono" class="p-2.5 rounded-xl text-indigo-200 hover:text-white hover:bg-white/10 transition">🎤</button>
+            <input type="file" id="file-input" accept="image/*,.txt,.js,.py,.html,.css,.json,.md,.cpp,.java,.ts" class="hidden" onchange="handleFileUpload(event)" />
+            <button onclick="document.getElementById('file-input').click()" title="Subir imagen, código o apuntes" class="p-2.5 rounded-xl text-indigo-200 hover:text-white hover:bg-white/10 transition">📎</button>
+            <input id="chat-input" type="text" onkeydown="if(event.key==='Enter') sendMessage()" placeholder="Escribe 'genera una foto realista de...' o chatea..." class="flex-1 bg-transparent border-none outline-none text-sm text-white placeholder-indigo-200/45 px-2" />
+            
+            <button id="stop-btn" onclick="stopGeneration()" class="hidden px-4 py-2.5 bg-rose-500/80 hover:bg-rose-500 text-white font-display font-bold text-xs tracking-wider uppercase rounded-xl transition">
+              Parar
+            </button>
+            <button id="send-btn" onclick="sendMessage()" class="px-5 py-2.5 gradient-btn text-white font-display font-bold text-xs tracking-wider uppercase rounded-xl transition">
+              Enviar
+            </button>
+
+            <!-- BOTÓN MODO CONVERSACIÓN EN VIVO -->
+            <button onclick="startLiveConversation()" title="Mantener conversación de voz fluida (manos libres)" class="p-2.5 rounded-xl bg-indigo-500/25 hover:bg-purple-500/40 border border-purple-300/40 text-white flex items-center justify-center transition shadow-sm group">
+              <svg class="w-5 h-5 text-purple-200 group-hover:text-white transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="4" y1="10" x2="4" y2="14"></line>
+                <line x1="8" y1="7" x2="8" y2="17"></line>
+                <line x1="12" y1="4" x2="12" y2="20"></line>
+                <line x1="16" y1="7" x2="16" y2="17"></line>
+                <line x1="20" y1="10" x2="20" y2="14"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 2: MATRIZ DE FLASHCARDS 3D -->
+    <section id="view-flashcards" class="hidden flex-1 overflow-y-auto p-6 relative z-10">
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-indigo-300/15 pb-4">
+          <div>
+            <h2 class="font-display text-lg font-bold text-white tracking-wide">MATRIZ DE FLASHCARDS // ACTIVE RECALL</h2>
+            <p class="text-xs text-indigo-200/75 mt-1">Pon cualquier tema y te saco 6 tarjetas giratorias al instante para ponerte a prueba.</p>
+          </div>
+          <div id="flashcards-score" class="hidden font-mono text-xs px-3 py-1.5 rounded-xl bg-purple-500/20 border border-purple-300/30 text-purple-200">
+            Dominadas: <span id="mastered-count" class="font-bold text-white">0</span>/6
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="flashcard-topic" type="text" onkeydown="if(event.key==='Enter') generateFlashcards()" placeholder="Ej: Física Cuántica, Punteros en C++, Historia Contemporánea..." class="flex-1 crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70" />
+          <button id="gen-cards-btn" onclick="generateFlashcards()" class="px-6 py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl transition">
+            Crear 6 Tarjetas
+          </button>
+        </div>
+
+        <div id="flashcards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div class="col-span-full text-center py-14 text-indigo-200/50 font-mono text-xs border border-dashed border-purple-400/25 rounded-2xl bg-indigo-950/30">
+            Escribe un tema arriba y dale a "Crear 6 Tarjetas"
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 3: MEMORIA GLOBAL PERSISTENTE -->
+    <section id="view-memory" class="hidden flex-1 overflow-y-auto p-6 relative z-10">
+      <div class="max-w-3xl mx-auto space-y-5">
+        <div class="border-b border-indigo-300/15 pb-4">
+          <h2 class="font-display text-lg font-bold text-white tracking-wide">MEMORIA GLOBAL PERSISTENTE</h2>
+          <p class="text-xs text-indigo-200/75 mt-1">Lo que guardes aquí lo recordará Nexus OS en TODAS tus conversaciones futuras.</p>
+        </div>
+
+        <div class="flex gap-2">
+          <input id="memory-input" type="text" onkeydown="if(event.key==='Enter') addGlobalMemory()" placeholder="Ej: Estudio Ingeniería Informática, prefiero ejemplos en Python..." class="flex-1 crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70" />
+          <button onclick="addGlobalMemory()" class="px-5 py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl transition">
+            Guardar Dato
+          </button>
+        </div>
+
+        <div id="global-memory-list" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- VISTA 4: PROTOCOLOS DE ESTUDIO -->
+    <section id="view-library" class="hidden flex-1 overflow-y-auto p-6 relative z-10">
+      <div class="max-w-4xl mx-auto space-y-5">
+        <div class="border-b border-indigo-300/15 pb-4">
+          <h2 class="font-display text-lg font-bold text-white tracking-wide">LOS 3 MEJORES MÉTODOS DE ESTUDIO</h2>
+          <p class="text-xs text-indigo-200/75 mt-1">Las tres técnicas que de verdad funcionan para estudiar menos horas y recordar mucho más.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="crystal-card p-5 rounded-2xl border-t-2 border-t-blue-400">
+            <span class="font-mono text-[10px] text-blue-300">MÉTODO 01</span>
+            <h3 class="font-bold text-white text-sm mt-1 mb-2">Técnica Pomodoro</h3>
+            <p class="text-xs text-indigo-100/80 leading-relaxed">25 minutos a tope sin mirar el móvil y 5 de descanso. Tu cerebro rinde el doble sin quemarse.</p>
+          </div>
+          <div class="crystal-card p-5 rounded-2xl border-t-2 border-t-indigo-400">
+            <span class="font-mono text-[10px] text-indigo-300">MÉTODO 02</span>
+            <h3 class="font-bold text-white text-sm mt-1 mb-2">Active Recall</h3>
+            <p class="text-xs text-indigo-100/80 leading-relaxed">Cierra los apuntes e intenta explicar el tema o responder preguntas. Es como ir al gimnasio pero para la memoria.</p>
+          </div>
+          <div class="crystal-card p-5 rounded-2xl border-t-2 border-t-purple-400">
+            <span class="font-mono text-[10px] text-purple-300">MÉTODO 03</span>
+            <h3 class="font-bold text-white text-sm mt-1 mb-2">Repetición Espaciada</h3>
+            <p class="text-xs text-indigo-100/80 leading-relaxed">Repasar justo antes de olvidar (días 1, 3, 7 y 21) para que se te quede grabado a fuego para el examen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 5: ENVÍO DE RESEÑAS -->
+    <section id="view-review" class="hidden flex-1 overflow-y-auto p-6 relative z-10">
+      <div class="max-w-xl mx-auto space-y-6 pt-4">
+        <div class="border-b border-indigo-300/15 pb-4">
+          <h2 class="font-display text-lg font-bold text-white tracking-wide">ENVÍA TU RESEÑA</h2>
+          <p class="text-xs text-indigo-200/75 mt-1">Tus comentarios llegarán directamente al correo <strong>yahyabaouda123@gmail.com</strong>.</p>
+        </div>
+
+        <!-- CAMBIA AQUÍ ABAJO LA URL POR LA TUYA DE FORMSPREE -->
+        <form action="https://formspree.io/f/xppdeezd" method="POST" class="crystal-card p-6 rounded-2xl space-y-4 shadow-xl">
+          <div>
+            <label class="font-mono text-xs text-purple-300 block mb-1">Tu Nombre o Apodo</label>
+            <input type="text" name="nombre" required placeholder="Ej: Carlos Gómez" class="w-full bg-indigo-950/70 border border-indigo-300/25 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-purple-400" />
+          </div>
+
+          <div>
+            <label class="font-mono text-xs text-purple-300 block mb-1">Calificación</label>
+            <select name="puntuacion" class="w-full bg-indigo-950/70 border border-indigo-300/25 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-purple-400">
+              <option value="⭐⭐⭐⭐⭐ 5/5 - Excelente">⭐⭐⭐⭐⭐ 5/5 - Excelente</option>
+              <option value="⭐⭐⭐⭐ 4/5 - Muy bueno">⭐⭐⭐⭐ 4/5 - Muy bueno</option>
+              <option value="⭐⭐⭐ 3/5 - Regular">⭐⭐⭐ 3/5 - Regular</option>
+              <option value="⭐⭐ 2/5 - Mejorable">⭐⭐ 2/5 - Mejorable</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="font-mono text-xs text-purple-300 block mb-1">Tu Reseña o Sugerencia</label>
+            <textarea name="mensaje" rows="4" required placeholder="Cuéntame qué te parece Nexus OS o qué mejoras te gustaría ver..." class="w-full bg-indigo-950/70 border border-indigo-300/25 rounded-xl p-4 text-sm text-white outline-none focus:border-purple-400"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg transition">
+            Enviar Reseña a Yahya 🚀
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- OVERLAY INMERSIVO DE CONVERSACIÓN DE VOZ EN VIVO -->
+  <div id="live-voice-overlay" class="hidden fixed inset-0 bg-[#060822]/95 backdrop-blur-2xl z-50 flex flex-col items-center justify-between p-8">
+    <div class="w-full max-w-2xl flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="font-display text-xs tracking-widest text-white uppercase">Nexus Live // Conversación de Voz</span>
+      </div>
+      <span id="live-voice-badge" class="font-mono text-[11px] px-3 py-1 rounded-full bg-white/10 text-purple-300 border border-purple-400/30">
+        CONECTADO
+      </span>
+    </div>
+
+    <!-- Orbe Gigante Interactiva -->
+    <div class="flex flex-col items-center justify-center text-center space-y-8 my-auto">
+      <div class="orb-stage relative w-52 h-52 sm:w-64 sm:h-64 flex items-center justify-center">
+        <div class="orb-ring-1"></div>
+        <div class="orb-ring-2"></div>
+        <div id="live-voice-orb" class="crystal-orb-3d w-40 h-40 sm:w-48 sm:h-48"></div>
+      </div>
+
+      <div class="max-w-lg space-y-2 px-4">
+        <p id="live-status-text" class="font-display text-sm sm:text-base tracking-wider text-purple-300 uppercase">
+          Escuchando... habla ahora
+        </p>
+        <p id="live-transcript-text" class="text-sm sm:text-base text-white/90 min-h-[48px] leading-relaxed">
+          "Dime lo que quieras y charlamos..."
+        </p>
+      </div>
+    </div>
+
+    <!-- Controles de Llamada -->
+    <div class="flex items-center gap-5">
+      <button id="live-mute-btn" onclick="toggleLiveMute()" title="Silenciar o reactivar micrófono" class="w-14 h-14 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white flex items-center justify-center text-xl transition">
+        🎤
+      </button>
+      <button onclick="stopLiveConversation()" title="Terminar conversación" class="w-16 h-16 rounded-full bg-rose-600 hover:bg-rose-500 text-white flex items-center justify-center text-2xl shadow-[0_0_30px_rgba(225,29,72,0.6)] transition">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL LIVE PREVIEW -->
+  <div id="preview-modal" class="hidden fixed inset-0 bg-indigo-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="crystal-panel rounded-2xl max-w-4xl w-full h-[82vh] flex flex-col overflow-hidden">
+      <div class="flex justify-between items-center px-5 py-3 border-b border-indigo-300/15 bg-indigo-950/60">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <h3 class="font-display text-xs font-bold text-white tracking-wider uppercase">Vista Previa en Vivo</h3>
+        </div>
+        <button onclick="closePreviewModal()" class="text-indigo-200 hover:text-white text-sm px-2 py-1 rounded hover:bg-white/10">✕ Cerrar</button>
+      </div>
+      <iframe id="live-preview-frame" sandbox="allow-scripts" class="flex-1 w-full bg-white"></iframe>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIGURACIÓN -->
+  <div id="customize-modal" class="hidden fixed inset-0 bg-indigo-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="crystal-panel rounded-2xl max-w-md w-full p-6 space-y-5">
+      <div class="flex justify-between items-center border-b border-indigo-300/15 pb-3">
+        <h3 class="font-display text-sm font-bold text-white tracking-wider uppercase">Configurar Servidor Ultrarrápido</h3>
+        <button onclick="closeCustomizeModal()" class="text-indigo-200 hover:text-white">✕</button>
+      </div>
+      <div>
+        <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">API Key (Groq `gsk_...` o Google `AIza...`)</label>
+        <input id="api-key-input" type="password" placeholder="Pega aquí tu clave gsk_... (Groq) o AIza..." class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
+        <p class="text-[11px] text-indigo-200/70 mt-1.5">⚡ Recomendado: clave gratuita de <strong>console.groq.com</strong> (hasta 3.000 tokens/seg).</p>
+      </div>
+      <div>
+        <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Longitud de Respuesta</label>
+        <select id="speed-select" class="w-full bg-indigo-950 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+          <option value="1000">⚡ Instantáneo (1000 tokens — Respuesta inmediata)</option>
+          <option value="2400">🚀 Equilibrado Pro (2400 tokens — Ideal para código)</option>
+          <option value="4096">🧬 Completo (4096 tokens)</option>
+        </select>
+      </div>
+      <button onclick="saveCustomization()" class="w-full py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl">
+        Guardar y Activar
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let currentChatId = Date.now();
+    let conversationHistory = [];
+    let chats = JSON.parse(localStorage.getItem('nexus_full_chats') || '[]');
+    let globalMemories = JSON.parse(localStorage.getItem('nexus_global_memories') || '[]');
+    let apiKey = localStorage.getItem('nexus_gemini_key') || '';
+    let maxTokens = parseInt(localStorage.getItem('nexus_max_tokens') || '1000', 10);
+    let currentTheme = localStorage.getItem('nexus_theme') || 'dark';
+    let currentPersona = 'balanced';
+    let abortController = null;
+    let masteredCards = new Set();
+    let bestSpanishVoice = null;
+
+    let isLiveMode = false;
+    let isLiveMuted = false;
+    let liveRecognition = null;
+
+    const GEMINI_MODELS = [
+      'gemini-3.5-flash-lite',
+      'gemini-3.1-flash-lite',
+      'gemini-2.5-flash-lite'
+    ];
+
+    const GROQ_MODELS = [
+      'llama-3.3-70b-versatile',
+      'llama-3.1-8b-instant'
+    ];
+
+    const PERSONA_PROMPTS = {
+      balanced: `Eres Nexus OS, una inteligencia artificial con una personalidad súper humana, cercana, natural y con chispa, como hablar con un amigo brillante o un mentor que domina tanto la programación como el estudio.`,
+      coder: `Eres Nexus OS en Modo Programador Senior. Eres un arquitecto de software brillante y cercano: entregas código limpio, moderno, completo y listo para ejecutar, explicando los puntos clave sin rodeos.`,
+      tutor: `Eres Nexus OS en Modo Tutor de Estudio. Explicas cualquier materia de forma súper clara, visual y memorable con ejemplos cotidianos, aplicando Pomodoro, Active Recall y Repetición Espaciada.`
+    };
+
+    const BASE_RULES = `
+    REGLAS DE ESTILO OBLIGATORIAS:
+    1. PROHIBIDO USAR ALMOHADILLAS (#): Nunca escribas el símbolo "#" para títulos o subtítulos (nada de #, ## o ###). Si quieres destacar una sección, usa simplemente texto en **negrita** o saltos de línea limpios.
+    2. TONO MUY HUMANO Y NATURAL: Habla con expresiones cotidianas, cercanía y empatía real. Nada de sonar robótico ni como un manual aburrido.
+    3. MÁXIMA RAPIDEZ Y CLARIDAD: Ve directo al grano sin rodeos innecesarios.
+    Responde siempre en español.`;
+
+    let attachedFile = null;
+    let pomodoroSeconds = 25 * 60;
+    let pomodoroInterval = null;
+
+    function isGroqKey(key) {
+      return key && key.trim().startsWith('gsk_');
+    }
+
+    function loadHumanVoices() {
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      const spanishVoices = voices.filter(v => v.lang.toLowerCase().startsWith('es'));
+      bestSpanishVoice =
+        spanishVoices.find(v => v.name.includes('Natural') || v.name.includes('Neural') || v.name.includes('Online')) ||
+        spanishVoices.find(v => v.name.includes('Google')) ||
+        spanishVoices.find(v => v.lang === 'es-ES') ||
+        spanishVoices[0];
+    }
+
+    loadHumanVoices();
+    if (window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadHumanVoices;
+    }
+
+    function applyTheme(theme) {
+      const htmlEl = document.documentElement;
+      const btn = document.getElementById('theme-toggle-btn');
+      if (theme === 'light') {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+        if (btn) btn.innerText = '🌙 OSCURO';
+      } else {
+        htmlEl.classList.remove('light');
+        htmlEl.classList.add('dark');
+        if (btn) btn.innerText = '☀️ CLARO';
+      }
+      localStorage.setItem('nexus_theme', theme);
+    }
+
+    function toggleTheme() {
+      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      applyTheme(currentTheme);
+    }
+
+    applyTheme(currentTheme);
+    updateApiStatusUI();
+    renderSavedChats();
+    renderGlobalMemories();
+    showWelcomeMessage();
+
+    function setPersonaMode(mode) {
+      currentPersona = mode;
+      ['balanced', 'coder', 'tutor'].forEach(m => {
+        const btn = document.getElementById('mode-' + m);
+        btn.className = m === mode
+          ? 'mode-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-purple-500/30 text-white border border-purple-300/40 transition'
+          : 'mode-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/5 text-indigo-200/70 hover:text-white border border-white/10 transition';
+      });
+    }
+
+    function setOrbActive(active) {
+      const bgOrb = document.getElementById('bg-crystal-orb');
+      const headerOrb = document.getElementById('header-crystal-orb');
+      if (active) {
+        bgOrb?.classList.add('orb-thinking');
+        headerOrb?.classList.add('orb-thinking');
+      } else {
+        bgOrb?.classList.remove('orb-thinking');
+        headerOrb?.classList.remove('orb-thinking');
+      }
+    }
+
+    function showWelcomeMessage() {
+      document.getElementById('regen-top-btn').classList.add('hidden');
+      document.getElementById('chat-messages').innerHTML = `
+        <div class="flex flex-col items-center justify-center pt-4 pb-6 text-center">
+          <div class="orb-stage relative w-32 h-32 flex items-center justify-center mb-4">
+            <div class="orb-ring-1"></div>
+            <div class="orb-ring-2"></div>
+            <div class="crystal-orb-3d w-24 h-24"></div>
+          </div>
+          <h2 class="font-display text-base sm:text-lg font-bold tracking-wider text-white">NEXUS OS // HYPER-SPEED CORE</h2>
+          <p class="text-xs text-indigo-200/75 max-w-md mt-1">Motor fotorrealista HD, conversación por voz y los 3 mejores métodos de estudio integrados.</p>
+        </div>
+        <div class="flex gap-3.5 max-w-3xl mx-auto w-full py-2">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500/30 to-purple-500/30 border border-purple-300/35 flex items-center justify-center text-white font-display font-bold text-xs shrink-0 mt-0.5">AI</div>
+          <div class="text-sm text-slate-100 leading-relaxed flex-1">
+            ¡Qué pasa! Ya tienes aquí todo al completo: tus 3 métodos de estudio (Pomodoro, Active Recall y Repetición Espaciada), el buzón de reseñas, llamada de voz en vivo y el generador de imágenes fotorrealistas.<br><br>¿Por dónde empezamos?
+          </div>
+        </div>`;
+    }
+
+    function updateApiStatusUI() {
+      const badge = document.getElementById('api-badge');
+      const dot = document.getElementById('api-status-dot');
+      const modelLabel = document.getElementById('active-model-label');
+      if (apiKey) {
+        if (isGroqKey(apiKey)) {
+          badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-700 dark:text-emerald-200 border border-emerald-400/35 transition';
+          badge.innerText = '⚡ GROQ TURBO';
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+          if (modelLabel) modelLabel.innerText = '● GROQ LPU READY';
+        } else {
+          badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-200 border border-purple-300/35 transition';
+          badge.innerText = '● GEMINI LITE';
+          dot.className = 'w-2 h-2 rounded-full bg-purple-300 shadow-[0_0_8px_#d8b4fe]';
+          if (modelLabel) modelLabel.innerText = '● FLASH-LITE READY';
+        }
+      } else {
+        badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-700 dark:text-amber-200 border border-amber-400/35 transition';
+        badge.innerText = '⚠️ API KEY';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+      }
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('hidden');
+      document.getElementById('open-sidebar-btn').classList.toggle('hidden');
+    }
+
+    function switchView(view) {
+      ['chat', 'flashcards', 'memory', 'library', 'review'].forEach(v => {
+        const el = document.getElementById('view-' + v);
+        const nav = document.getElementById('nav-' + v);
+        if (el) el.classList.add('hidden');
+        if (nav) nav.className = 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-indigo-200/70 hover:bg-white/5 hover:text-white transition';
+      });
+      const targetView = document.getElementById('view-' + view);
+      const targetNav = document.getElementById('nav-' + view);
+      if (targetView) targetView.classList.remove('hidden');
+      if (targetNav) targetNav.className = 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-blue-500/25 to-purple-500/25 text-white border border-purple-300/30 transition';
+    }
+
+    // ==========================================
+    // MODO CONVERSACIÓN EN VIVO (TIPO LLAMADA)
+    // ==========================================
+    function startLiveConversation() {
+      if (!apiKey) {
+        openCustomizeModal();
+        return;
+      }
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        return alert('Tu navegador no soporta reconocimiento de voz continuo. Usa Google Chrome o Microsoft Edge.');
+      }
+
+      window.speechSynthesis.cancel();
+      isLiveMode = true;
+      isLiveMuted = false;
+      document.getElementById('live-mute-btn').innerText = '🎤';
+      document.getElementById('live-voice-overlay').classList.remove('hidden');
+      document.getElementById('live-transcript-text').innerText = '"Dime lo que quieras y charlamos..."';
+      listenNextLiveTurn();
+    }
+
+    function stopLiveConversation() {
+      isLiveMode = false;
+      window.speechSynthesis.cancel();
+      if (liveRecognition) {
+        try { liveRecognition.abort(); } catch (e) {}
+        liveRecognition = null;
+      }
+      document.getElementById('live-voice-overlay').classList.add('hidden');
+    }
+
+    function toggleLiveMute() {
+      isLiveMuted = !isLiveMuted;
+      const btn = document.getElementById('live-mute-btn');
+      if (isLiveMuted) {
+        btn.innerText = '🔇';
+        if (liveRecognition) try { liveRecognition.abort(); } catch (e) {}
+        setLiveOrbState('muted', 'Micrófono silenciado');
+      } else {
+        btn.innerText = '🎤';
+        listenNextLiveTurn();
+      }
+    }
+
+    function setLiveOrbState(state, statusLabel) {
+      const orb = document.getElementById('live-voice-orb');
+      const statusText = document.getElementById('live-status-text');
+      orb.classList.remove('orb-listening', 'orb-thinking', 'orb-speaking');
+      if (state === 'listening') orb.classList.add('orb-listening');
+      if (state === 'thinking') orb.classList.add('orb-thinking');
+      if (state === 'speaking') orb.classList.add('orb-speaking');
+      if (statusText) statusText.innerText = statusLabel;
+    }
+
+    function listenNextLiveTurn() {
+      if (!isLiveMode || isLiveMuted) return;
+
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      liveRecognition = new SpeechRecognition();
+      liveRecognition.lang = 'es-ES';
+      liveRecognition.interimResults = true;
+      liveRecognition.continuous = false;
+
+      let finalTranscript = '';
+
+      liveRecognition.onstart = () => {
+        setLiveOrbState('listening', 'Escuchando... habla ahora');
+      };
+
+      liveRecognition.onresult = (event) => {
+        let interim = '';
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript;
+          } else {
+            interim += event.results[i][0].transcript;
+          }
+        }
+        document.getElementById('live-transcript-text').innerText = `"${finalTranscript || interim}"`;
+      };
+
+      liveRecognition.onerror = (e) => {
+        if (isLiveMode && !isLiveMuted && e.error === 'no-speech') {
+          setTimeout(listenNextLiveTurn, 300);
+        }
+      };
+
+      liveRecognition.onend = () => {
+        if (!isLiveMode || isLiveMuted) return;
+        const spokenText = finalTranscript.trim();
+        if (spokenText) {
+          processLiveVoiceTurn(spokenText);
+        } else {
+          setTimeout(listenNextLiveTurn, 250);
+        }
+      };
+
+      try {
+        liveRecognition.start();
+      } catch (e) {}
+    }
+
+    async function processLiveVoiceTurn(userText) {
+      setLiveOrbState('thinking', 'Pensando respuesta...');
+      appendMessage('user', userText);
+      conversationHistory.push({ role: 'user', parts: [{ text: userText }] });
+      saveCurrentChat(userText);
+
+      const recentContext = conversationHistory.slice(-6);
+      const memoryBlock = globalMemories.length
+        ? `\nMEMORIA PERSISTENTE DEL USUARIO: ${globalMemories.join(' | ')}`
+        : '';
+      const voiceRules = `
+      ESTÁS EN UNA LLAMADA DE VOZ EN DIRECTO CON EL USUARIO:
+      1. Responde de forma súper natural, cercana y conversacional, como una persona hablando cara a cara.
+      2. Sé breve y dinámico (máximo 2 o 3 frases claras por turno para mantener una conversación fluida).
+      3. Prohibido usar almohadillas (#), asteriscos (*) ni bloques de código largos porque esto se lee en voz alta.
+      Responde siempre en español.`;
+
+      const systemPrompt = PERSONA_PROMPTS[currentPersona] + memoryBlock + voiceRules;
+      let replyText = '';
+
+      try {
+        if (isGroqKey(apiKey)) {
+          const groqMessages = [
+            { role: 'system', content: systemPrompt },
+            ...recentContext.map(m => ({
+              role: m.role === 'model' ? 'assistant' : 'user',
+              content: m.parts.map(p => p.text || '').join('\n')
+            }))
+          ];
+          const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+            body: JSON.stringify({
+              model: 'llama-3.3-70b-versatile',
+              messages: groqMessages,
+              max_tokens: 250,
+              temperature: 0.85
+            })
+          });
+          const data = await res.json();
+          replyText = data.choices?.[0]?.message?.content || 'Perdona, no te he pillado bien, ¿me lo repites?';
+        } else {
+          let response = null;
+          for (const model of GEMINI_MODELS) {
+            response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                contents: recentContext,
+                generationConfig: { maxOutputTokens: 250, temperature: 0.85 }
+              })
+            });
+            if (response.ok) break;
+          }
+          const data = await response.json();
+          replyText = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Perdona, se ha cortado un segundo, ¿qué decías?';
+        }
+
+        if (!isLiveMode) return;
+
+        appendMessage('ai', replyText);
+        conversationHistory.push({ role: 'model', parts: [{ text: replyText }] });
+        saveCurrentChat();
+        document.getElementById('live-transcript-text').innerText = replyText.replace(/[*#_`]/g, '');
+
+        speakLiveReply(replyText);
+      } catch (err) {
+        if (isLiveMode) {
+          setLiveOrbState('listening', 'Error de red, reintentando escucha...');
+          setTimeout(listenNextLiveTurn, 1000);
+        }
+      }
+    }
+
+    function speakLiveReply(text) {
+      if (!isLiveMode) return;
+      window.speechSynthesis.cancel();
+      if (!bestSpanishVoice) loadHumanVoices();
+
+      const cleanText = text.replace(/[*#_`~]/g, '').replace(/\s+/g, ' ').trim();
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      if (bestSpanishVoice) utterance.voice = bestSpanishVoice;
+      utterance.lang = 'es-ES';
+      utterance.rate = 1.04;
+      utterance.pitch = 1.0;
+
+      setLiveOrbState('speaking', 'Nexus OS hablando...');
+
+      utterance.onend = () => {
+        if (isLiveMode && !isLiveMuted) {
+          listenNextLiveTurn();
+        }
+      };
+      utterance.onerror = () => {
+        if (isLiveMode && !isLiveMuted) {
+          listenNextLiveTurn();
+        }
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function addGlobalMemory() {
+      const input = document.getElementById('memory-input');
+      const val = input.value.trim();
+      if (!val) return;
+      globalMemories.push(val);
+      localStorage.setItem('nexus_global_memories', JSON.stringify(globalMemories));
+      input.value = '';
+      renderGlobalMemories();
+    }
+
+    function deleteGlobalMemory(idx) {
+      globalMemories.splice(idx, 1);
+      localStorage.setItem('nexus_global_memories', JSON.stringify(globalMemories));
+      renderGlobalMemories();
+    }
+
+    function renderGlobalMemories() {
+      const list = document.getElementById('global-memory-list');
+      if (!globalMemories.length) {
+        list.innerHTML = '<p class="font-mono text-xs text-indigo-300/50 text-center py-8 border border-dashed border-purple-400/20 rounded-xl">Aún no hay recuerdos guardados. Añade uno arriba.</p>';
+        return;
+      }
+      list.innerHTML = globalMemories.map((mem, i) => `
+        <div class="crystal-card px-4 py-3 rounded-xl flex items-center justify-between gap-3">
+          <span class="text-sm text-indigo-100">🧠 ${escapeHtml(mem)}</span>
+          <button onclick="deleteGlobalMemory(${i})" class="text-xs font-mono text-indigo-300/60 hover:text-rose-400 px-2 py-1">✕ Borrar</button>
+        </div>
+      `).join('');
+    }
+
+    function togglePomodoro() {
+      const btn = document.getElementById('pomodoro-btn');
+      if (pomodoroInterval) {
+        clearInterval(pomodoroInterval);
+        pomodoroInterval = null;
+        btn.innerText = 'Reanudar';
+      } else {
+        btn.innerText = 'Pausar';
+        pomodoroInterval = setInterval(() => {
+          if (pomodoroSeconds > 0) {
+            pomodoroSeconds--;
+            const m = String(Math.floor(pomodoroSeconds / 60)).padStart(2, '0');
+            const s = String(pomodoroSeconds % 60).padStart(2, '0');
+            document.getElementById('pomodoro-timer').innerText = `${m}:${s}`;
+          } else {
+            clearInterval(pomodoroInterval);
+            pomodoroInterval = null;
+            alert('¡Tiempo! Te has ganado 5 minutos de descanso.');
+            resetPomodoro();
+          }
+        }, 1000);
+      }
+    }
+    function resetPomodoro() {
+      clearInterval(pomodoroInterval);
+      pomodoroInterval = null;
+      pomodoroSeconds = 25 * 60;
+      document.getElementById('pomodoro-btn').innerText = 'Iniciar';
+      document.getElementById('pomodoro-timer').innerText = '25:00';
+    }
+
+    function triggerStudyMethod(method) {
+      switchView('chat');
+      setPersonaMode('tutor');
+      const input = document.getElementById('chat-input');
+      input.value = method === 'Active Recall' 
+        ? 'Venga, vamos a hacer Active Recall. Hazme 3 preguntas buenas sobre el tema que te diga para ver qué tal lo llevo.'
+        : 'Échame un cable para montar un plan de Repetición Espaciada (días 1, 3, 7 y 21) para mi temario.';
+      sendMessage();
+    }
+
+    function toggleVoiceRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) return alert('Usa Chrome o Edge para hablar por voz.');
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'es-ES';
+      const micBtn = document.getElementById('mic-btn');
+      recognition.onstart = () => micBtn.classList.add('text-rose-400', 'recording-pulse');
+      recognition.onresult = (e) => { document.getElementById('chat-input').value = e.results[0][0].transcript; };
+      recognition.onend = () => micBtn.classList.remove('text-rose-400', 'recording-pulse');
+      recognition.start();
+    }
+
+    function speakText(btn) {
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        btn.innerHTML = '🔊 ESCUCHAR VOZ';
+        return;
+      }
+
+      if (!bestSpanishVoice) loadHumanVoices();
+
+      const contentClone = btn.closest('.ai-bubble-wrapper').querySelector('.ai-text-content').cloneNode(true);
+      contentClone.querySelectorAll('.code-container').forEach(el => {
+        el.replaceWith(' Te he dejado el código escrito en pantalla. ');
+      });
+
+      let cleanText = contentClone.innerText
+        .replace(/[*#_`~]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      if (bestSpanishVoice) {
+        utterance.voice = bestSpanishVoice;
+      }
+      utterance.lang = 'es-ES';
+      utterance.rate = 1.02;
+      utterance.pitch = 1.0;
+
+      btn.innerHTML = '⏹️ DETENER VOZ';
+      utterance.onend = () => { btn.innerHTML = '🔊 ESCUCHAR VOZ'; };
+      utterance.onerror = () => { btn.innerHTML = '🔊 ESCUCHAR VOZ'; };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function handleFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+
+      if (file.type.startsWith('image/')) {
+        reader.onload = (ev) => {
+          const base64Data = ev.target.result.split(',')[1];
+          attachedFile = { name: file.name, type: 'image', content: base64Data, mimeType: file.type };
+          document.getElementById('file-name-display').innerText = `🖼️ ${file.name}`;
+          document.getElementById('file-preview-bar').classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      } else {
+        reader.onload = (ev) => {
+          attachedFile = { name: file.name, type: 'text', content: ev.target.result };
+          document.getElementById('file-name-display').innerText = `📄 ${file.name}`;
+          document.getElementById('file-preview-bar').classList.remove('hidden');
+        };
+        reader.readAsText(file);
+      }
+    }
+
+    function clearFile() {
+      attachedFile = null;
+      document.getElementById('file-input').value = '';
+      document.getElementById('file-preview-bar').classList.add('hidden');
+    }
+
+    function stopGeneration() {
+      if (abortController) {
+        abortController.abort();
+        abortController = null;
+      }
+    }
+
+    async function regenerateLastResponse() {
+      if (conversationHistory.length < 2) return;
+      if (conversationHistory[conversationHistory.length - 1].role === 'model') {
+        conversationHistory.pop();
+      }
+      const lastUserTurn = conversationHistory.pop();
+      if (!lastUserTurn) return;
+
+      const chatContainer = document.getElementById('chat-messages');
+      if (chatContainer.lastElementChild) chatContainer.lastElementChild.remove();
+      if (chatContainer.lastElementChild) chatContainer.lastElementChild.remove();
+
+      const textPart = lastUserTurn.parts.find(p => p.text)?.text || '';
+      await executeStreamTurn(textPart, lastUserTurn.parts);
+    }
+
+    function editMessage(btn) {
+      const rawText = decodeURIComponent(btn.getAttribute('data-raw'));
+      document.getElementById('chat-input').value = rawText;
+      document.getElementById('chat-input').focus();
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text && !attachedFile) return;
+
+      const lowerText = text.toLowerCase();
+      
+      const imageTriggers = [
+        'genera una imagen', 'crea una imagen', 'haz una imagen', 'hazme una imagen',
+        'dibuja', 'imagen de', 'foto de', 'pinta', 'ilustra'
+      ];
+      const wantsImage = imageTriggers.some(trigger => lowerText.includes(trigger));
+
+      if (wantsImage) {
+        appendMessage('user', text);
+        input.value = '';
+        clearFile();
+
+        const promptClean = text
+          .replace(/genera una imagen de|crea una imagen de|haz una imagen de|hazme una imagen de|dibuja|imagen de|foto de|pinta|ilustra/gi, '')
+          .trim() || text;
+
+        const aiBubble = createStreamingAiBubble();
+        const textContainer = aiBubble.querySelector('.ai-text-content');
+        setOrbActive(true);
+        
+        textContainer.innerHTML = `
+          <div class="space-y-3">
+            <p class="text-xs font-mono text-purple-300 animate-pulse">✨ Optimizando prompt fotorrealista HD...</p>
+            <div class="rounded-2xl overflow-hidden border border-purple-400/35 bg-[#0a0c22] shadow-xl max-w-md p-6 text-center">
+              <div class="w-8 h-8 border-2 border-purple-400 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+              <p class="text-[11px] font-mono text-indigo-200/70">Renderizando con motor de alta calidad...</p>
+            </div>
+          </div>
+        `;
+
+        let photoPrompt = `${promptClean}, highly detailed professional photography, 8k resolution, photorealistic, studio lighting, sharp focus, DSLR`;
+        if (apiKey) {
+          try {
+            const promptOptimizer = `Translate and expand into a short, expert-level English photorealistic prompt with camera settings and lighting. Reply ONLY with the prompt: "${promptClean}"`;
+            if (isGroqKey(apiKey)) {
+              const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+                body: JSON.stringify({ model: 'llama-3.1-8b-instant', messages: [{ role: 'user', content: promptOptimizer }], max_tokens: 100 })
+              });
+              const data = await res.json();
+              if (data.choices?.[0]?.message?.content) photoPrompt = data.choices[0].message.content.trim() + ', photorealistic, 8k';
+            }
+          } catch (e) {}
+        }
+
+        const seed = Math.floor(Math.random() * 999999);
+        const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(photoPrompt)}?model=flux-realism&width=1024&height=1024&seed=${seed}&nologo=true`;
+
+        const imgTest = new Image();
+        imgTest.src = imageUrl;
+
+        imgTest.onload = () => {
+          setOrbActive(false);
+          textContainer.innerHTML = `
+            <div class="space-y-2">
+              <p class="text-xs font-semibold text-purple-200">Fotografía generada en alta definición:</p>
+              <div class="my-2 rounded-2xl overflow-hidden border border-purple-400/35 bg-[#0a0c22] shadow-xl max-w-md">
+                <img src="${imageUrl}" alt="${escapeHtml(promptClean)}" class="w-full h-auto object-cover" />
+                <div class="px-3 py-2 text-[11px] font-mono text-purple-200 bg-indigo-950/60 flex items-center justify-between gap-2">
+                  <span class="truncate">📷 ${escapeHtml(promptClean)}</span>
+                  <a href="${imageUrl}" target="_blank" class="text-blue-300 hover:text-white underline shrink-0">Abrir HD ↗</a>
+                </div>
+              </div>
+            </div>
+          `;
+          conversationHistory.push({ role: 'user', parts: [{ text }] });
+          conversationHistory.push({ role: 'model', parts: [{ text: `Fotografía generada: ${promptClean}` }] });
+          saveCurrentChat(promptClean);
+        };
+
+        imgTest.onerror = () => {
+          setOrbActive(false);
+          textContainer.innerHTML = `<span class="text-rose-400 font-mono text-xs">⚠️ No se pudo cargar la imagen realista. Inténtalo de nuevo.</span>`;
+        };
+        return;
+      }
+
+      if (!apiKey) {
+        openCustomizeModal();
+        return;
+      }
+
+      const currentAttachment = attachedFile;
+      const displayMsg = currentAttachment ? `[${currentAttachment.name}]\n${text}` : text;
+      input.value = '';
+      clearFile();
+
+      const userParts = [];
+      if (currentAttachment) {
+        if (currentAttachment.type === 'image') {
+          userParts.push({ inlineData: { mimeType: currentAttachment.mimeType, data: currentAttachment.content } });
+          userParts.push({ text: text || 'Analiza esta imagen en detalle.' });
+        } else {
+          userParts.push({ text: `Archivo adjunto "${currentAttachment.name}":\n${currentAttachment.content}\n\nPetición: ${text}` });
+        }
+      } else {
+        userParts.push({ text });
+      }
+
+      await executeStreamTurn(displayMsg, userParts, text || currentAttachment?.name);
+    }
+
+    async function executeStreamTurn(displayMsg, userParts, titleHint) {
+      const sendBtn = document.getElementById('send-btn');
+      const stopBtn = document.getElementById('stop-btn');
+      const startTime = performance.now();
+      let firstTokenRecorded = false;
+
+      appendMessage('user', displayMsg);
+      sendBtn.classList.add('hidden');
+      stopBtn.classList.remove('hidden');
+      setOrbActive(true);
+
+      abortController = new AbortController();
+      conversationHistory.push({ role: 'user', parts: userParts });
+      saveCurrentChat(titleHint || displayMsg);
+
+      const recentContext = conversationHistory.slice(-6);
+      const memoryBlock = globalMemories.length
+        ? `\nMEMORIA PERSISTENTE DEL USUARIO: ${globalMemories.join(' | ')}`
+        : '';
+      const activeSystemInstruction = PERSONA_PROMPTS[currentPersona] + memoryBlock + BASE_RULES;
+
+      const aiBubble = createStreamingAiBubble();
+      const textContainer = aiBubble.querySelector('.ai-text-content');
+      const modelLabel = document.getElementById('active-model-label');
+      const latencyBadge = document.getElementById('latency-badge');
+      let fullReply = '';
+
+      try {
+        let response = null;
+
+        if (isGroqKey(apiKey)) {
+          const groqMessages = [
+            { role: 'system', content: activeSystemInstruction },
+            ...recentContext.map(m => ({
+              role: m.role === 'model' ? 'assistant' : 'user',
+              content: m.parts.map(p => p.text || '[Imagen adjunta]').join('\n')
+            }))
+          ];
+
+          for (const model of GROQ_MODELS) {
+            response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${apiKey}`
+              },
+              signal: abortController.signal,
+              body: JSON.stringify({
+                model,
+                messages: groqMessages,
+                max_tokens: maxTokens,
+                temperature: currentPersona === 'coder' ? 0.5 : 0.85,
+                stream: true
+              })
+            });
+
+            if (response.ok) {
+              if (modelLabel) modelLabel.innerText = `⚡ ${model.toUpperCase()}`;
+              break;
+            }
+          }
+
+          if (!response || !response.ok) {
+            const errData = await response?.json().catch(() => ({}));
+            throw new Error(errData.error?.message || 'Error conectando con Groq.');
+          }
+
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder('utf-8');
+          let buffer = '';
+          const chatContainer = document.getElementById('chat-messages');
+
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop();
+
+            for (const line of lines) {
+              if (line.startsWith('data: ')) {
+                const jsonStr = line.slice(6).trim();
+                if (!jsonStr || jsonStr === '[DONE]') continue;
+                try {
+                  const parsed = JSON.parse(jsonStr);
+                  const chunk = parsed.choices?.[0]?.delta?.content || '';
+                  if (chunk) {
+                    if (!firstTokenRecorded) {
+                      firstTokenRecorded = true;
+                      if (latencyBadge) latencyBadge.innerText = `${Math.round(performance.now() - startTime)} ms`;
+                    }
+                    fullReply += chunk;
+                    textContainer.innerHTML = formatMarkdown(fullReply) + '<span class="typing-cursor"></span>';
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                  }
+                } catch (e) {}
+              }
+            }
+          }
+        } else {
+          for (const model of GEMINI_MODELS) {
+            response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse&key=${apiKey}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              signal: abortController.signal,
+              body: JSON.stringify({
+                systemInstruction: { parts: [{ text: activeSystemInstruction }] },
+                contents: recentContext,
+                generationConfig: {
+                  maxOutputTokens: maxTokens,
+                  temperature: currentPersona === 'coder' ? 0.5 : 0.85
+                }
+              })
+            });
+
+            if (response.ok) {
+              if (modelLabel) modelLabel.innerText = `● ${model.toUpperCase()}`;
+              break;
+            }
+            if (![503, 429, 404].includes(response.status)) {
+              const errData = await response.json();
+              throw new Error(errData.error?.message || 'Error de conexión con Google API');
+            }
+          }
+
+          if (!response || !response.ok) {
+            throw new Error('Google AI Studio está saturado ahora mismo. Pega una clave gratuita de Groq (gsk_...) en Ajustes para velocidad instantánea.');
+          }
+
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder('utf-8');
+          let buffer = '';
+          const chatContainer = document.getElementById('chat-messages');
+
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop();
+
+            for (const line of lines) {
+              if (line.startsWith('data: ')) {
+                const jsonStr = line.slice(6).trim();
+                if (!jsonStr || jsonStr === '[DONE]') continue;
+                try {
+                  const parsed = JSON.parse(jsonStr);
+                  const chunk = parsed.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                  if (chunk) {
+                    if (!firstTokenRecorded) {
+                      firstTokenRecorded = true;
+                      if (latencyBadge) latencyBadge.innerText = `${Math.round(performance.now() - startTime)} ms`;
+                    }
+                    fullReply += chunk;
+                    textContainer.innerHTML = formatMarkdown(fullReply) + '<span class="typing-cursor"></span>';
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                  }
+                } catch (e) {}
+              }
+            }
+          }
+        }
+
+        textContainer.innerHTML = formatMarkdown(fullReply);
+        aiBubble.querySelectorAll('pre code').forEach((block) => hljs.highlightElement(block));
+
+        conversationHistory.push({ role: 'model', parts: [{ text: fullReply }] });
+        saveCurrentChat();
+        document.getElementById('regen-top-btn').classList.remove('hidden');
+      } catch (err) {
+        if (err.name === 'AbortError') {
+          textContainer.innerHTML = formatMarkdown(fullReply) + '<span class="font-mono text-[10px] text-amber-500 block mt-2">[ Generación detenida ]</span>';
+          if (fullReply) {
+            conversationHistory.push({ role: 'model', parts: [{ text: fullReply }] });
+            saveCurrentChat();
+          }
+        } else {
+          textContainer.innerHTML = `<span class="text-rose-500 font-mono text-xs">❌ ${escapeHtml(err.message)}</span>`;
+          conversationHistory.pop();
+        }
+      } finally {
+        sendBtn.classList.remove('hidden');
+        stopBtn.classList.add('hidden');
+        abortController = null;
+        setOrbActive(false);
+      }
+    }
+
+    function createStreamingAiBubble() {
+      const container = document.getElementById('chat-messages');
+      const div = document.createElement('div');
+      div.className = 'flex gap-3.5 max-w-3xl mx-auto w-full py-2 ai-bubble-wrapper group';
+      div.innerHTML = `
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500/30 to-purple-500/30 border border-purple-300/35 flex items-center justify-center text-white font-display font-bold text-xs shrink-0 mt-0.5">AI</div>
+        <div class="text-sm text-slate-100 leading-relaxed space-y-2.5 flex-1 overflow-hidden">
+          <div class="ai-text-content"><span class="typing-cursor"></span></div>
+          <div class="pt-1 flex items-center gap-3 opacity-60 group-hover:opacity-100 transition">
+            <button onclick="speakText(this)" class="font-mono text-[10px] text-indigo-300 hover:text-white flex items-center gap-1 transition">
+              🔊 ESCUCHAR VOZ
+            </button>
+          </div>
+        </div>`;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+      return div;
+    }
+
+    function appendMessage(sender, rawText) {
+      const container = document.getElementById('chat-messages');
+      const div = document.createElement('div');
+      
+      if (sender === 'user') {
+        div.className = 'flex justify-end max-w-3xl mx-auto w-full group';
+        div.innerHTML = `
+          <div class="flex items-end gap-2 max-w-xl">
+            <button onclick="editMessage(this)" data-raw="${encodeURIComponent(rawText)}" title="Reutilizar o editar mensaje" class="opacity-0 group-hover:opacity-100 text-xs text-indigo-300/70 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition">✎</button>
+            <div class="user-msg-bubble bg-gradient-to-r from-blue-600/80 to-purple-600/80 border border-purple-300/40 text-white px-4 py-2.5 rounded-2xl rounded-tr-none text-sm whitespace-pre-wrap shadow-md backdrop-blur-md">${escapeHtml(rawText)}</div>
+          </div>`;
+      } else {
+        div.className = 'flex gap-3.5 max-w-3xl mx-auto w-full py-2 ai-bubble-wrapper group';
+        div.innerHTML = `
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500/30 to-purple-500/30 border border-purple-300/35 flex items-center justify-center text-white font-display font-bold text-xs shrink-0 mt-0.5">AI</div>
+          <div class="text-sm text-slate-100 leading-relaxed space-y-2.5 flex-1 overflow-hidden">
+            <div class="ai-text-content">${formatMarkdown(rawText)}</div>
+            <div class="pt-1 flex items-center gap-3 opacity-60 group-hover:opacity-100 transition">
+              <button onclick="speakText(this)" class="font-mono text-[10px] text-indigo-300 hover:text-white flex items-center gap-1 transition">
+                🔊 ESCUCHAR VOZ
+              </button>
+            </div>
+          </div>`;
+      }
+      container.appendChild(div);
+      div.querySelectorAll('pre code').forEach((block) => hljs.highlightElement(block));
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function formatMarkdown(text) {
+      const codeBlocks = [];
+      let protectedText = text.replace(/```(\w*)\n?([\s\S]*?)```/g, (match, lang, code) => {
+        const idx = codeBlocks.length;
+        codeBlocks.push({ lang: lang || 'texto', code: code.trim() });
+        return `@@CODEBLOCK_${idx}@@`;
+      });
+
+      protectedText = protectedText.replace(/^#{1,6}\s*/gm, '');
+      protectedText = escapeHtml(protectedText);
+      protectedText = protectedText.replace(/\*\*(.*?)\*\*/g, '<strong class="text-purple-200 font-semibold">$1</strong>');
+      protectedText = protectedText.replace(/\n/g, '<br>');
+
+      protectedText = protectedText.replace(/@@CODEBLOCK_(\d+)@@/g, (match, idx) => {
+        const block = codeBlocks[idx];
+        const isWeb = ['html', 'htm', 'svg'].includes(block.lang.toLowerCase());
+        const previewBtn = isWeb
+          ? `<button onclick="openLivePreview(this)" class="text-emerald-400 hover:text-emerald-300 text-xs font-sans flex items-center gap-1.5 px-2 py-1 rounded-md hover:bg-white/5 transition">▶ Vista previa</button>`
+          : '';
+        return `
+          <div class="code-container my-4 rounded-xl overflow-hidden border border-slate-700/60 bg-[#1e1e2e] text-slate-100 shadow-md">
+            <div class="flex items-center justify-between px-4 py-2 bg-[#181825] border-b border-slate-700/50 text-xs text-slate-400 select-none">
+              <span class="font-mono lowercase tracking-wide">${block.lang.toLowerCase()}</span>
+              <div class="flex items-center gap-2">
+                ${previewBtn}
+                <button onclick="copyCodeBlock(this)" class="text-slate-300 hover:text-white text-xs font-sans flex items-center gap-1.5 px-2.5 py-1 rounded-md hover:bg-white/10 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <span>Copiar código</span>
+                </button>
+              </div>
+            </div>
+            <pre class="p-4 text-[13px] leading-relaxed overflow-x-auto m-0 font-mono"><code class="language-${block.lang}">${escapeHtml(block.code)}</code></pre>
+          </div>`;
+      });
+
+      return protectedText;
+    }
+
+    function copyCodeBlock(btn) {
+      const code = btn.closest('.code-container').querySelector('pre').innerText;
+      navigator.clipboard.writeText(code);
+      const original = btn.innerHTML;
+      btn.innerHTML = `<svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="text-emerald-400">Copiado</span>`;
+      setTimeout(() => btn.innerHTML = original, 2000);
+    }
+
+    function openLivePreview(btn) {
+      const code = btn.closest('.code-container').querySelector('pre').innerText;
+      document.getElementById('live-preview-frame').srcdoc = code;
+      document.getElementById('preview-modal').classList.remove('hidden');
+    }
+
+    function closePreviewModal() {
+      document.getElementById('preview-modal').classList.add('hidden');
+      document.getElementById('live-preview-frame').srcdoc = '';
+    }
+
+    function saveCurrentChat(firstTitle) {
+      const serializableHistory = conversationHistory.map(m => ({
+        role: m.role,
+        parts: m.parts.filter(p => p.text).map(p => ({ text: p.text }))
+      }));
+
+      let chatIndex = chats.findIndex(c => c.id === currentChatId);
+      if (chatIndex === -1) {
+        chats.unshift({
+          id: currentChatId,
+          title: (firstTitle || 'Nueva sesión').slice(0, 24),
+          history: serializableHistory
+        });
+      } else {
+        chats[chatIndex].history = serializableHistory;
+      }
+      localStorage.setItem('nexus_full_chats', JSON.stringify(chats));
+      renderSavedChats();
+    }
+
+    function loadChat(id) {
+      const target = chats.find(c => c.id === id);
+      if (!target) return;
+      currentChatId = target.id;
+      conversationHistory = [...target.history];
+      switchView('chat');
+      const container = document.getElementById('chat-messages');
+      container.innerHTML = '';
+      conversationHistory.forEach(msg => {
+        const txt = msg.parts.map(p => p.text || '').join('\n');
+        appendMessage(msg.role === 'user' ? 'user' : 'ai', txt);
+      });
+      if (conversationHistory.length >= 2) {
+        document.getElementById('regen-top-btn').classList.remove('hidden');
+      }
+    }
+
+    function deleteChat(e, id) {
+      e.stopPropagation();
+      chats = chats.filter(c => c.id !== id);
+      localStorage.setItem('nexus_full_chats', JSON.stringify(chats));
+      if (currentChatId === id) startNewChat();
+      renderSavedChats();
+    }
+
+    function renderSavedChats() {
+      const list = document.getElementById('saved-chats-list');
+      if (!chats.length) {
+        list.innerHTML = '<p class="font-mono text-[10px] text-indigo-300/40 px-2">Sin charlas aún</p>';
+        return;
+      }
+      list.innerHTML = chats.map(c => `
+        <div onclick="loadChat(${c.id})" class="group flex items-center justify-between text-xs text-indigo-200/75 hover:text-white hover:bg-white/10 px-2.5 py-1.5 rounded-lg cursor-pointer transition">
+          <span class="truncate">▸ ${escapeHtml(c.title)}</span>
+          <button onclick="deleteChat(event, ${c.id})" class="opacity-0 group-hover:opacity-100 text-indigo-300/60 hover:text-rose-400 px-1">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function startNewChat() {
+      currentChatId = Date.now();
+      conversationHistory = [];
+      switchView('chat');
+      showWelcomeMessage();
+    }
+
+    function exportChatToMarkdown() {
+      if (!conversationHistory.length) return alert('Todavía no hay mensajes para guardar.');
+      let md = `APUNTES NEXUS OS\n\n`;
+      conversationHistory.forEach(m => {
+        const raw = m.parts.map(p => p.text || '').join('\n');
+        const cleanText = raw.replace(/^#{1,6}\s*/gm, '');
+        md += `${m.role === 'user' ? 'TÚ:' : 'NEXUS OS:'}\n${cleanText}\n\n---\n\n`;
+      });
+      const blob = new Blob([md], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `NexusOS-Notas-${new Date().toISOString().slice(0,10)}.txt`;
+      a.click();
+    }
+
+    function toggleMastered(e, idx) {
+      e.stopPropagation();
+      if (masteredCards.has(idx)) {
+        masteredCards.delete(idx);
+        e.target.innerText = '☆ MARCAR SABIDA';
+        e.target.classList.remove('text-emerald-400');
+      } else {
+        masteredCards.add(idx);
+        e.target.innerText = '★ SABIDA';
+        e.target.classList.add('text-emerald-400');
+      }
+      document.getElementById('mastered-count').innerText = masteredCards.size;
+    }
+
+    async function generateFlashcards() {
+      const topic = document.getElementById('flashcard-topic').value.trim();
+      if (!topic) return alert('Pon un tema primero.');
+      if (!apiKey) return openCustomizeModal();
+
+      const btn = document.getElementById('gen-cards-btn');
+      const grid = document.getElementById('flashcards-grid');
+      const scoreBadge = document.getElementById('flashcards-score');
+      btn.disabled = true;
+      btn.innerText = 'CREANDO...';
+      setOrbActive(true);
+      masteredCards.clear();
+      document.getElementById('mastered-count').innerText = '0';
+      scoreBadge.classList.add('hidden');
+      grid.innerHTML = '<div class="col-span-full text-center py-12 text-purple-200 font-mono text-xs animate-pulse">⚡ Generando 6 tarjetas al instante...</div>';
+
+      const prompt = `Genera exactamente 6 tarjetas de estudio (flashcards) en español sobre el tema: "${topic}". 
+      Responde ÚNICAMENTE con un array JSON válido con este formato exacto sin texto adicional ni almohadillas:
+      [{"q": "Pregunta corta y directa", "a": "Respuesta clara y natural"}]`;
+
+      try {
+        let raw = '';
+        if (isGroqKey(apiKey)) {
+          const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+            body: JSON.stringify({
+              model: 'llama-3.3-70b-versatile',
+              messages: [{ role: 'user', content: prompt }],
+              max_tokens: 900,
+              temperature: 0.5
+            })
+          });
+          const data = await res.json();
+          raw = data.choices[0].message.content;
+        } else {
+          let response = null;
+          for (const model of GEMINI_MODELS) {
+            response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ role: 'user', parts: [{ text: prompt }] }],
+                generationConfig: { maxOutputTokens: 900, temperature: 0.5 }
+              })
+            });
+            if (response.ok) break;
+          }
+          const data = await response.json();
+          raw = data.candidates[0].content.parts[0].text;
+        }
+
+        raw = raw.replace(/```json|```/g, '').trim();
+        const cards = JSON.parse(raw);
+
+        scoreBadge.classList.remove('hidden');
+        grid.innerHTML = cards.map((card, i) => `
+          <div onclick="this.querySelector('.card-inner').classList.toggle('rotate-y-180')" class="h-44 perspective cursor-pointer">
+            <div class="card-inner relative w-full h-full preserve-3d">
+              <div class="absolute inset-0 backface-hidden crystal-card hover:border-purple-300/60 rounded-2xl p-5 flex flex-col justify-between">
+                <div class="flex justify-between items-center">
+                  <span class="font-mono text-[10px] text-blue-300 uppercase">TARJETA 0${i+1} · PREGUNTA</span>
+                  <button onclick="toggleMastered(event, ${i})" class="font-mono text-[10px] text-indigo-300/70 hover:text-white">☆ MARCAR SABIDA</button>
+                </div>
+                <p class="text-sm font-semibold text-white text-center">${escapeHtml(card.q)}</p>
+                <span class="font-mono text-[10px] text-indigo-300/60 text-right">↻ GIRAR</span>
+              </div>
+              <div class="absolute inset-0 backface-hidden rotate-y-180 crystal-card border-purple-400/60 rounded-2xl p-5 flex flex-col justify-between">
+                <span class="font-mono text-[10px] text-purple-200 uppercase">RESPUESTA</span>
+                <p class="text-xs text-white text-center leading-relaxed">${escapeHtml(card.a)}</p>
+                <span class="font-mono text-[10px] text-indigo-200/70 text-right">↻ VOLVER</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {
+        grid.innerHTML = '<div class="col-span-full text-center text-rose-400 font-mono text-xs py-8">No se pudieron generar las tarjetas ahora mismo. Prueba otra vez.</div>';
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Crear 6 Tarjetas';
+        setOrbActive(false);
+      }
+    }
+
+    function openCustomizeModal() {
+      document.getElementById('api-key-input').value = apiKey;
+      document.getElementById('speed-select').value = String(maxTokens);
+      document.getElementById('customize-modal').classList.remove('hidden');
+    }
+    function closeCustomizeModal() { document.getElementById('customize-modal').classList.add('hidden'); }
+    function saveCustomization() {
+      apiKey = document.getElementById('api-key-input').value.trim();
+      maxTokens = parseInt(document.getElementById('speed-select').value, 10);
+      localStorage.setItem('nexus_gemini_key', apiKey);
+      localStorage.setItem('nexus_max_tokens', String(maxTokens));
+      updateApiStatusUI();
+      closeCustomizeModal();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+  </script>
+  <!-- ========================================================= -->
+<!-- MÓDULO INDEPENDIENTE DE CÁMARA (NO MODIFICA EL CÓDIGO BASE) -->
+<!-- ========================================================= -->
+
+<!-- Botón flotante para abrir la cámara -->
+<button onclick="abrirModalCamara()" title="Hacer foto con cámara" style="position: fixed; bottom: 24px; right: 24px; z-index: 9998; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: white; border: 1px solid rgba(255,255,255,0.3); box-shadow: 0 8px 25px rgba(139, 92, 246, 0.5); font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+  📷
+</button>
+
+<!-- Ventana emergente de la cámara -->
+<div id="nexus-camera-modal" style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(5, 9, 36, 0.85); backdrop-filter: blur(12px); align-items: center; justify-content: center; padding: 16px;">
+  <div style="background: rgba(13, 16, 44, 0.92); border: 1px solid rgba(167, 139, 250, 0.35); border-radius: 20px; padding: 24px; width: 100%; max-width: 440px; box-shadow: 0 20px 50px rgba(0,0,0,0.7); color: white; font-family: 'Inter', sans-serif;">
+    
+    <!-- Cabecera -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+      <span style="font-family: 'Orbitron', sans-serif; font-size: 13px; font-weight: bold; letter-spacing: 1px; color: #c084fc;">NEXUS // LIVE CAPTURE</span>
+      <button onclick="cerrarModalCamara()" style="background: none; border: none; color: #a5b4fc; font-size: 18px; cursor: pointer;">✕</button>
+    </div>
+
+    <!-- Visor de cámara -->
+    <div style="position: relative; width: 100%; height: 260px; background: #030514; border-radius: 14px; overflow: hidden; border: 1px solid rgba(139, 92, 246, 0.3); margin-bottom: 16px;">
+      <video id="nexus-webcam-video" autoplay playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>
+      <canvas id="nexus-webcam-canvas" style="display: none;"></canvas>
+    </div>
+
+    <!-- Controles -->
+    <div style="display: flex; gap: 10px;">
+      <button onclick="capturarFotoNexus()" style="flex: 1; padding: 12px; border-radius: 12px; border: none; background: linear-gradient(135deg, #3b82f6, #8b5cf6); color: white; font-weight: bold; font-size: 12px; letter-spacing: 1px; cursor: pointer;">
+        📸 HACER FOTO
+      </button>
+    </div>
+
+    <!-- Resultado de la captura -->
+    <div id="nexus-photo-result-box" style="display: none; margin-top: 16px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 14px;">
+      <img id="nexus-photo-output" style="width: 100%; max-height: 200px; object-fit: contain; border-radius: 10px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.15);" />
+      <a id="nexus-photo-download" download="nexus-captura.png" style="display: inline-block; width: 100%; padding: 10px; border-radius: 10px; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.5); color: #6ee7b7; text-decoration: none; font-size: 12px; font-weight: bold;">
+        📥 DESCARGAR FOTO
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  let nexusCameraStream = null;
+
+  async function abrirModalCamara() {
+    const modal = document.getElementById('nexus-camera-modal');
+    const video = document.getElementById('nexus-webcam-video');
+    modal.style.display = 'flex';
+    
+    try {
+      nexusCameraStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      video.srcObject = nexusCameraStream;
+    } catch (err) {
+      alert("No se pudo acceder a la cámara. Asegúrate de dar permisos en tu navegador.");
+    }
+  }
+
+  function cerrarModalCamara() {
+    const modal = document.getElementById('nexus-camera-modal');
+    modal.style.display = 'none';
+    
+    // Apagar la cámara para ahorrar batería y privacidad
+    if (nexusCameraStream) {
+      nexusCameraStream.getTracks().forEach(track => track.stop());
+      nexusCameraStream = null;
+    }
+  }
+
+  function capturarFotoNexus() {
+    const video = document.getElementById('nexus-webcam-video');
+    const canvas = document.getElementById('nexus-webcam-canvas');
+    if (!nexusCameraStream) return;
+
+    canvas.width = video.videoWidth || 640;
+    canvas.height = video.videoHeight || 480;
+    
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    
+    const dataUrl = canvas.toDataURL('image/png');
+    
+    const outputImg = document.getElementById('nexus-photo-output');
+    const downloadLink = document.getElementById('nexus-photo-download');
+    const resultBox = document.getElementById('nexus-photo-result-box');
+
+    outputImg.src = dataUrl;
+    downloadLink.href = dataUrl;
+    resultBox.style.display = 'block';
+  }
+</script>
+</body>
+</html>
