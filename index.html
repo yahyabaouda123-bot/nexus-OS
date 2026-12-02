@@ -334,9 +334,6 @@
         <span id="api-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
       </button>
 
-      <!-- ============================================================
-           EXPORTACIÓN LOCAL SEGURA — Contraseña OPCIONAL y clara
-           ============================================================ -->
       <div class="pt-2 border-t border-indigo-300/15 space-y-1.5">
         <div class="flex items-center justify-between">
           <span class="font-mono text-[10px] uppercase tracking-widest text-indigo-300/50">Exportación Local</span>
@@ -597,9 +594,6 @@
     </div>
   </div>
 
-  <!-- ============================================================
-       MODAL DE DESCIFRADO — Solo se abre desde el enlace discreto
-       ============================================================ -->
   <div id="decrypt-modal" class="hidden fixed inset-0 bg-indigo-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
     <div class="crystal-panel rounded-2xl max-w-md w-full p-6 space-y-4">
       <div class="flex justify-between items-center border-b border-indigo-300/15 pb-3">
@@ -645,7 +639,8 @@
     let pomodoroInterval = null;
     let decryptFile = null;
 
-    const GEMINI_MODELS = ['gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+    // Modelos Gemini actualizados (funcionan con claves gratuitas nuevas)
+    const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
     const GROQ_MODELS = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
 
     const PERSONA_PROMPTS = {
@@ -1448,9 +1443,6 @@
       downloadBlob(blob, `nexus-sesion-${currentChatId}.md`);
     }
 
-    /* ============================================================
-       GENERACIÓN LOCAL DE DOCUMENTOS (SIN NUBE)
-       ============================================================ */
     function downloadBlob(blob, filename) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1630,9 +1622,6 @@
       }
     }
 
-    /* ============================================================
-       DESCIFRADO LOCAL (.enc)
-       ============================================================ */
     function openDecryptModal() {
       decryptFile = null;
       document.getElementById('decrypt-file-name').innerText = 'Arrastra el .enc aquí o haz click';
