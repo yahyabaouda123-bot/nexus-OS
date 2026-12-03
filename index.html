@@ -59,25 +59,11 @@
       box-shadow: 0 8px 28px rgba(4, 6, 24, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
     }
-    html.light body {
-      background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 48%, #dbeafe 85%, #f3e8ff 100%);
-      color: #1e1b4b;
-    }
-    html.light .crystal-panel {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(139, 92, 246, 0.28);
-      box-shadow: 0 14px 40px rgba(99, 102, 241, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-    html.light .crystal-card {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(243, 238, 255, 0.78));
-      border: 1px solid rgba(129, 140, 248, 0.32);
-      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    }
+    html.light body { background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 48%, #dbeafe 85%, #f3e8ff 100%); color: #1e1b4b; }
+    html.light .crystal-panel { background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(139, 92, 246, 0.28); box-shadow: 0 14px 40px rgba(99, 102, 241, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
+    html.light .crystal-card { background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(243, 238, 255, 0.78)); border: 1px solid rgba(129, 140, 248, 0.32); box-shadow: 0 6px 20px rgba(79, 70, 229, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95); }
     html.light .text-white { color: #1e1b4b !important; }
-    html.light .gradient-btn,
-    html.light .user-msg-bubble,
-    html.light .code-container,
-    html.light .code-container .text-white { color: #ffffff !important; }
+    html.light .gradient-btn, html.light .user-msg-bubble, html.light .code-container, html.light .code-container .text-white { color: #ffffff !important; }
     html.light .text-slate-100 { color: #1e293b !important; }
     html.light .code-container .text-slate-100 { color: #f1f5f9 !important; }
     html.light .text-indigo-100, html.light .text-indigo-100\/80 { color: #312e81 !important; }
@@ -375,8 +361,7 @@
           </div>
         </div>
       </div>
-    </section>
-    <section id="view-flashcards" class="hidden flex-1 overflow-y-auto p-6 relative z-10">
+    </<section id="view-flashcards" class="hidden flex-1 overflow-y-auto p-6 relative z-10">
       <div class="max-w-4xl mx-auto space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-indigo-300/15 pb-4">
           <div>
@@ -526,6 +511,9 @@
         </select>
       </div>
       <button onclick="saveCustomization()" class="w-full py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl">Guardar y Activar</button>
+      <button onclick="nukeAllData()" class="w-full mt-3 py-2 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-400/30 text-rose-300 text-[11px] font-mono uppercase tracking-wider rounded-xl transition">
+        🚨 Borrado Seguro (Eliminar todos mis datos)
+      </button>
     </div>
   </div>
 
@@ -560,7 +548,7 @@
     let chats = JSON.parse(localStorage.getItem('nexus_full_chats') || '[]');
     let globalMemories = JSON.parse(localStorage.getItem('nexus_global_memories') || '[]');
     let apiKey = localStorage.getItem('nexus_gemini_key') || '';
-    let maxTokens = parseInt(localStorage.getItem('nexus_max_tokens') || '1000', 10);
+    let maxTokens = parseInt(localStorage.getItem('nexus_max_tokens') || '2000', 10);
     let currentTheme = localStorage.getItem('nexus_theme') || 'dark';
     let currentPersona = 'balanced';
     let abortController = null;
@@ -586,9 +574,10 @@
 
     const BASE_RULES = `
     REGLAS DE ESTILO OBLIGATORIAS:
-    1. PROHIBIDO USAR ALMOHADILLAS (#): Nunca escribas el símbolo "#" para títulos o subtítulos (nada de #, ## o ###). Si quieres destacar una sección, usa simplemente texto en **negrita** o saltos de línea limpios.
-    2. TONO MUY HUMANO Y NATURAL: Habla con expresiones cotidianas, cercanía y empatía real. Nada de sonar robótico ni como un manual aburrido.
+    1. PROHIBIDO USAR ALMOHADILLAS (#): Nunca escribas el símbolo "#" para títulos o subtítulos. Usa simplemente texto en **negrita** o saltos de línea limpios.
+    2. TONO MUY HUMANO Y NATURAL: Habla con expresiones cotidianas, cercanía y empatía real.
     3. MÁXIMA RAPIDEZ Y CLARIDAD: Ve directo al grano sin rodeos innecesarios.
+    4. Si el usuario te pide un documento largo, estructúralo muy bien con negritas y saltos de línea.
     Responde siempre en español.`;
 
     const DB_NAME = 'nexus_os_db';
@@ -754,49 +743,37 @@
     }
 
     function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
     function isGroqKey(key) { return key && key.trim().startsWith('gsk_'); }
+
     function loadHumanVoices() {
       const voices = window.speechSynthesis.getVoices();
       if (!voices.length) return;
       const spanishVoices = voices.filter(v => v.lang.toLowerCase().startsWith('es'));
-      bestSpanishVoice =
-        spanishVoices.find(v => v.name.includes('Natural') || v.name.includes('Neural') || v.name.includes('Online')) ||
-        spanishVoices.find(v => v.name.includes('Google')) ||
-        spanishVoices.find(v => v.lang === 'es-ES') ||
-        spanishVoices[0];
+      bestSpanishVoice = spanishVoices.find(v => v.name.includes('Natural') || v.name.includes('Neural') || v.name.includes('Online')) || spanishVoices.find(v => v.name.includes('Google')) || spanishVoices.find(v => v.lang === 'es-ES') || spanishVoices[0];
     }
     loadHumanVoices();
-    if (window.speechSynthesis.onvoiceschanged !== undefined) {
-      window.speechSynthesis.onvoiceschanged = loadHumanVoices;
+    if (window.speechSynthesis.onvoiceschanged !== undefined) window.speechSynthesis.onvoiceschanged = loadHumanVoices;
+
+    function nukeAllData() {
+      if (!confirm("⚠️ ¡ATENCIÓN! Esto borrará TU CUENTA, TODOS TUS CHATS, MEMORIAS y CLAVES API de este navegador. No se puede deshacer.\n\n¿Estás seguro?")) return;
+      if (prompt("Escribe la palabra 'BORRAR' en mayúsculas para confirmar:") !== 'BORRAR') return alert('Cancelado. Tus datos están a salvo.');
+      localStorage.clear();
+      const req = indexedDB.deleteDatabase('nexus_os_db');
+      req.onsuccess = () => { alert('✅ Todos los datos han sido eliminados de este ordenador de forma segura.'); window.location.reload(); };
+      req.onerror = () => { alert('Hubo un error al borrar la base de datos, pero el resto de datos se borraron.'); window.location.reload(); };
     }
 
     function applyTheme(theme) {
       const htmlEl = document.documentElement;
       const btn = document.getElementById('theme-toggle-btn');
-      if (theme === 'light') {
-        htmlEl.classList.remove('dark');
-        htmlEl.classList.add('light');
-        if (btn) btn.innerText = '🌙 OSCURO';
-      } else {
-        htmlEl.classList.remove('light');
-        htmlEl.classList.add('dark');
-        if (btn) btn.innerText = '☀️ CLARO';
-      }
+      if (theme === 'light') { htmlEl.classList.remove('dark'); htmlEl.classList.add('light'); if (btn) btn.innerText = '🌙 OSCURO'; }
+      else { htmlEl.classList.remove('light'); htmlEl.classList.add('dark'); if (btn) btn.innerText = '☀️ CLARO'; }
       localStorage.setItem('nexus_theme', theme);
     }
-    function toggleTheme() {
-      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      applyTheme(currentTheme);
-    }
+    function toggleTheme() { currentTheme = currentTheme === 'dark' ? 'light' : 'dark'; applyTheme(currentTheme); }
     applyTheme(currentTheme);
-
     restoreSession();
 
     function setPersonaMode(mode) {
@@ -804,23 +781,18 @@
       ['balanced', 'coder', 'tutor'].forEach(m => {
         const btn = document.getElementById('mode-' + m);
         if (!btn) return;
-        btn.className = m === mode
-          ? 'mode-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-purple-500/30 text-white border border-purple-300/40 transition'
-          : 'mode-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/5 text-indigo-200/70 hover:text-white border border-white/10 transition';
+        btn.className = m === mode ? 'mode-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-purple-500/30 text-white border border-purple-300/40 transition' : 'mode-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/5 text-indigo-200/70 hover:text-white border border-white/10 transition';
       });
     }
+
     function setOrbActive(active) {
       const bgOrb = document.getElementById('bg-crystal-orb');
       const headerOrb = document.getElementById('header-crystal-orb');
       if (!bgOrb || !headerOrb) return;
-      if (active) {
-        bgOrb.classList.add('orb-thinking');
-        headerOrb.classList.add('orb-thinking');
-      } else {
-        bgOrb.classList.remove('orb-thinking');
-        headerOrb.classList.remove('orb-thinking');
-      }
+      if (active) { bgOrb.classList.add('orb-thinking'); headerOrb.classList.add('orb-thinking'); }
+      else { bgOrb.classList.remove('orb-thinking'); headerOrb.classList.remove('orb-thinking'); }
     }
+
     function updateApiStatusUI() {
       const badge = document.getElementById('api-badge');
       const dot = document.getElementById('api-status-dot');
@@ -844,10 +816,12 @@
         if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400';
       }
     }
+
     function toggleSidebar() {
       document.getElementById('sidebar').classList.toggle('hidden');
       document.getElementById('open-sidebar-btn').classList.toggle('hidden');
     }
+
     function switchView(view) {
       ['chat', 'flashcards', 'memory', 'library', 'review'].forEach(v => {
         const el = document.getElementById('view-' + v);
@@ -883,6 +857,7 @@
           </div>
         </div>`;
     }
+
     function appendMessage(role, text) {
       const container = document.getElementById('chat-messages');
       if (!container) return;
@@ -905,6 +880,7 @@
       container.appendChild(wrap);
       container.scrollTop = container.scrollHeight;
     }
+
     function createStreamingAiBubble() {
       const container = document.getElementById('chat-messages');
       const wrap = document.createElement('div');
@@ -913,29 +889,41 @@
         <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500/30 to-purple-500/30 border border-purple-300/35 flex items-center justify-center text-white font-display font-bold text-xs shrink-0 mt-0.5">AI</div>
         <div class="flex-1">
           <div class="ai-text-content text-sm text-slate-100 leading-relaxed whitespace-pre-wrap select-text typing-cursor"></div>
+          <div class="mt-2 flex items-center gap-3 opacity-0 transition-opacity duration-300 ai-actions">
+            <button onclick="copyAiResponse(this)" class="text-[10px] font-mono text-indigo-300 hover:text-white transition flex items-center gap-1">📋 COPIAR</button>
+            <button onclick="speakText(this)" class="text-[10px] font-mono text-indigo-300 hover:text-white transition flex items-center gap-1">🔊 ESCUCHAR</button>
+          </div>
         </div>`;
       container.appendChild(wrap);
       container.scrollTop = container.scrollHeight;
       return wrap;
     }
 
+    function copyAiResponse(btn) {
+      const wrapper = btn.closest('.ai-bubble-wrapper');
+      const text = wrapper.querySelector('.ai-text-content').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '✅ ¡COPIADO!';
+        btn.classList.add('text-emerald-400');
+        setTimeout(() => { btn.innerHTML = originalText; btn.classList.remove('text-emerald-400'); }, 2000);
+      });
+    }
+
     function saveCurrentChat(titleHint) {
       const existingIdx = chats.findIndex(c => c.id === currentChatId);
       const title = (titleHint || 'Sesión ' + new Date(currentChatId).toLocaleString('es-ES')).slice(0, 60);
       const payload = { id: currentChatId, title, history: conversationHistory.slice(), updatedAt: Date.now() };
-      if (existingIdx >= 0) chats[existingIdx] = payload;
-      else chats.unshift(payload);
+      if (existingIdx >= 0) chats[existingIdx] = payload; else chats.unshift(payload);
       chats = chats.slice(0, 40);
       localStorage.setItem('nexus_full_chats', JSON.stringify(chats));
       renderSavedChats();
     }
+
     function renderSavedChats() {
       const list = document.getElementById('saved-chats-list');
       if (!list) return;
-      if (!chats.length) {
-        list.innerHTML = '<p class="font-mono text-[10px] text-indigo-300/40 text-center py-3">Sin sesiones aún.</p>';
-        return;
-      }
+      if (!chats.length) { list.innerHTML = '<p class="font-mono text-[10px] text-indigo-300/40 text-center py-3">Sin sesiones aún.</p>'; return; }
       list.innerHTML = chats.map(c => `
         <button onclick="loadChat(${c.id})" class="w-full text-left crystal-card hover:border-purple-400/50 rounded-lg px-2.5 py-1.5 transition">
           <p class="text-[11px] font-medium text-white truncate">${escapeHtml(c.title)}</p>
@@ -943,6 +931,7 @@
         </button>
       `).join('');
     }
+
     function loadChat(id) {
       const chat = chats.find(c => c.id === id);
       if (!chat) return;
@@ -957,6 +946,7 @@
       }
       switchView('chat');
     }
+
     function startNewChat() {
       currentChatId = Date.now();
       conversationHistory = [];
@@ -965,16 +955,11 @@
     }
 
     function openCustomizeModal() {
-      const modal = document.getElementById('customize-modal');
-      const input = document.getElementById('api-key-input');
-      const select = document.getElementById('speed-select');
-      if (input) input.value = apiKey;
-      if (select) select.value = String(maxTokens);
-      if (modal) modal.classList.remove('hidden');
+      document.getElementById('api-key-input').value = apiKey;
+      document.getElementById('speed-select').value = String(maxTokens);
+      document.getElementById('customize-modal').classList.remove('hidden');
     }
-    function closeCustomizeModal() {
-      document.getElementById('customize-modal').classList.add('hidden');
-    }
+    function closeCustomizeModal() { document.getElementById('customize-modal').classList.add('hidden'); }
     function saveCustomization() {
       const newKey = document.getElementById('api-key-input').value.trim();
       const newTokens = parseInt(document.getElementById('speed-select').value, 10);
@@ -990,8 +975,7 @@
       if (!val) return;
       globalMemories.push(val);
       localStorage.setItem('nexus_global_memories', JSON.stringify(globalMemories));
-      input.value = '';
-      renderGlobalMemories();
+      input.value = ''; renderGlobalMemories();
     }
     function deleteGlobalMemory(idx) {
       globalMemories.splice(idx, 1);
@@ -1001,10 +985,7 @@
     function renderGlobalMemories() {
       const list = document.getElementById('global-memory-list');
       if (!list) return;
-      if (!globalMemories.length) {
-        list.innerHTML = '<p class="font-mono text-xs text-indigo-300/50 text-center py-8 border border-dashed border-purple-400/20 rounded-xl">Aún no hay recuerdos guardados. Añade uno arriba.</p>';
-        return;
-      }
+      if (!globalMemories.length) { list.innerHTML = '<p class="font-mono text-xs text-indigo-300/50 text-center py-8 border border-dashed border-purple-400/20 rounded-xl">Aún no hay recuerdos guardados. Añade uno arriba.</p>'; return; }
       list.innerHTML = globalMemories.map((mem, i) => `
         <div class="crystal-card px-4 py-3 rounded-xl flex items-center justify-between gap-3">
           <span class="text-sm text-indigo-100">🧠 ${escapeHtml(mem)}</span>
@@ -1015,41 +996,24 @@
 
     function togglePomodoro() {
       const btn = document.getElementById('pomodoro-btn');
-      if (pomodoroInterval) {
-        clearInterval(pomodoroInterval);
-        pomodoroInterval = null;
-        btn.innerText = 'Reanudar';
-      } else {
+      if (pomodoroInterval) { clearInterval(pomodoroInterval); pomodoroInterval = null; btn.innerText = 'Reanudar'; }
+      else {
         btn.innerText = 'Pausar';
         pomodoroInterval = setInterval(() => {
           if (pomodoroSeconds > 0) {
             pomodoroSeconds--;
-            const m = String(Math.floor(pomodoroSeconds / 60)).padStart(2, '0');
-            const s = String(pomodoroSeconds % 60).padStart(2, '0');
-            document.getElementById('pomodoro-timer').innerText = `${m}:${s}`;
-          } else {
-            clearInterval(pomodoroInterval);
-            pomodoroInterval = null;
-            alert('¡Tiempo! Te has ganado 5 minutos de descanso.');
-            resetPomodoro();
-          }
+            document.getElementById('pomodoro-timer').innerText = `${String(Math.floor(pomodoroSeconds / 60)).padStart(2, '0')}:${String(pomodoroSeconds % 60).padStart(2, '0')}`;
+          } else { clearInterval(pomodoroInterval); pomodoroInterval = null; alert('¡Tiempo! Te has ganado 5 minutos de descanso.'); resetPomodoro(); }
         }, 1000);
       }
     }
     function resetPomodoro() {
-      clearInterval(pomodoroInterval);
-      pomodoroInterval = null;
-      pomodoroSeconds = 25 * 60;
-      document.getElementById('pomodoro-btn').innerText = 'Iniciar';
-      document.getElementById('pomodoro-timer').innerText = '25:00';
+      clearInterval(pomodoroInterval); pomodoroInterval = null; pomodoroSeconds = 25 * 60;
+      document.getElementById('pomodoro-btn').innerText = 'Iniciar'; document.getElementById('pomodoro-timer').innerText = '25:00';
     }
     function triggerStudyMethod(method) {
-      switchView('chat');
-      setPersonaMode('tutor');
-      const input = document.getElementById('chat-input');
-      input.value = method === 'Active Recall'
-        ? 'Venga, vamos a hacer Active Recall. Hazme 3 preguntas buenas sobre el tema que te diga para ver qué tal lo llevo.'
-        : 'Échame un cable para montar un plan de Repetición Espaciada (días 1, 3, 7 y 21) para mi temario.';
+      switchView('chat'); setPersonaMode('tutor');
+      document.getElementById('chat-input').value = method === 'Active Recall' ? 'Vamos a hacer Active Recall. Hazme 3 preguntas buenas sobre el tema que te diga.' : 'Échame un cable para montar un plan de Repetición Espaciada (días 1, 3, 7 y 21).';
       sendMessage();
     }
 
@@ -1065,57 +1029,41 @@
       recognition.start();
     }
     function speakText(btn) {
-      if (window.speechSynthesis.speaking) {
-        window.speechSynthesis.cancel();
-        btn.innerHTML = '🔊 ESCUCHAR VOZ';
-        return;
-      }
+      if (window.speechSynthesis.speaking) { window.speechSynthesis.cancel(); if(btn) btn.innerHTML = '🔊 ESCUCHAR'; return; }
       if (!bestSpanishVoice) loadHumanVoices();
       const wrapper = btn.closest('.ai-bubble-wrapper');
       if (!wrapper) return;
-      const contentClone = wrapper.querySelector('.ai-text-content').cloneNode(true);
-      contentClone.querySelectorAll('.code-container').forEach(el => el.replaceWith(' Te he dejado el código escrito en pantalla. '));
-      const cleanText = contentClone.innerText.replace(/[*#_`~]/g, '').replace(/\s+/g, ' ').trim();
+      const cleanText = wrapper.querySelector('.ai-text-content').innerText.replace(/[*#_`~]/g, '').replace(/\s+/g, ' ').trim();
       const utterance = new SpeechSynthesisUtterance(cleanText);
       if (bestSpanishVoice) utterance.voice = bestSpanishVoice;
-      utterance.lang = 'es-ES';
-      utterance.rate = 1.02;
-      utterance.pitch = 1.0;
-      btn.innerHTML = '⏹️ DETENER VOZ';
-      utterance.onend = () => { btn.innerHTML = '🔊 ESCUCHAR VOZ'; };
-      utterance.onerror = () => { btn.innerHTML = '🔊 ESCUCHAR VOZ'; };
+      utterance.lang = 'es-ES'; utterance.rate = 1.02; utterance.pitch = 1.0;
+      btn.innerHTML = '⏹️ DETENER';
+      utterance.onend = () => { btn.innerHTML = '🔊 ESCUCHAR'; };
+      utterance.onerror = () => { btn.innerHTML = '🔊 ESCUCHAR'; };
       window.speechSynthesis.speak(utterance);
     }
 
     function startLiveConversation() {
       if (!apiKey) { openCustomizeModal(); return; }
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) return alert('Tu navegador no soporta reconocimiento de voz continuo. Usa Google Chrome o Microsoft Edge.');
+      if (!SpeechRecognition) return alert('Tu navegador no soporta reconocimiento de voz continuo. Usa Chrome.');
       window.speechSynthesis.cancel();
-      isLiveMode = true;
-      isLiveMuted = false;
+      isLiveMode = true; isLiveMuted = false;
       document.getElementById('live-mute-btn').innerText = '🎤';
       document.getElementById('live-voice-overlay').classList.remove('hidden');
       document.getElementById('live-transcript-text').innerText = '"Dime lo que quieras y charlamos..."';
       listenNextLiveTurn();
     }
     function stopLiveConversation() {
-      isLiveMode = false;
-      window.speechSynthesis.cancel();
+      isLiveMode = false; window.speechSynthesis.cancel();
       if (liveRecognition) { try { liveRecognition.abort(); } catch (e) {} liveRecognition = null; }
       document.getElementById('live-voice-overlay').classList.add('hidden');
     }
     function toggleLiveMute() {
       isLiveMuted = !isLiveMuted;
       const btn = document.getElementById('live-mute-btn');
-      if (isLiveMuted) {
-        btn.innerText = '🔇';
-        if (liveRecognition) try { liveRecognition.abort(); } catch (e) {}
-        setLiveOrbState('muted', 'Micrófono silenciado');
-      } else {
-        btn.innerText = '🎤';
-        listenNextLiveTurn();
-      }
+      if (isLiveMuted) { btn.innerText = '🔇'; if (liveRecognition) try { liveRecognition.abort(); } catch (e) {} setLiveOrbState('muted', 'Micrófono silenciado'); }
+      else { btn.innerText = '🎤'; listenNextLiveTurn(); }
     }
     function setLiveOrbState(state, statusLabel) {
       const orb = document.getElementById('live-voice-orb');
@@ -1131,9 +1079,7 @@
       if (!isLiveMode || isLiveMuted) return;
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       liveRecognition = new SpeechRecognition();
-      liveRecognition.lang = 'es-ES';
-      liveRecognition.interimResults = true;
-      liveRecognition.continuous = false;
+      liveRecognition.lang = 'es-ES'; liveRecognition.interimResults = true; liveRecognition.continuous = false;
       let finalTranscript = '';
       liveRecognition.onstart = () => setLiveOrbState('listening', 'Escuchando... habla ahora');
       liveRecognition.onresult = (event) => {
@@ -1216,9 +1162,7 @@
       const cleanText = text.replace(/[*#_`~]/g, '').replace(/\s+/g, ' ').trim();
       const utterance = new SpeechSynthesisUtterance(cleanText);
       if (bestSpanishVoice) utterance.voice = bestSpanishVoice;
-      utterance.lang = 'es-ES';
-      utterance.rate = 1.04;
-      utterance.pitch = 1.0;
+      utterance.lang = 'es-ES'; utterance.rate = 1.04; utterance.pitch = 1.0;
       setLiveOrbState('speaking', 'Nexus OS hablando...');
       utterance.onend = () => { if (isLiveMode && !isLiveMuted) listenNextLiveTurn(); };
       utterance.onerror = () => { if (isLiveMode && !isLiveMuted) listenNextLiveTurn(); };
@@ -1314,7 +1258,7 @@
           } catch (e) {}
         }
         const seed = Math.floor(Math.random() * 999999);
-        const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(photoPrompt)}?model=flux-realism&width=1024&height=1024&seed=${seed}&nologo=true`;
+        const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(photoPrompt)}?model=flux-pro&width=1024&height=1024&enhance=true&seed=${seed}&nologo=true`;
         const imgTest = new Image();
         imgTest.src = imageUrl;
         imgTest.onload = () => {
@@ -1365,8 +1309,7 @@
       const sendBtn = document.getElementById('send-btn');
       const stopBtn = document.getElementById('stop-btn');
       const startTime = performance.now();
-      let firstTokenRecorded = false;
-
+      
       appendMessage('user', displayMsg);
       sendBtn.classList.add('hidden');
       stopBtn.classList.remove('hidden');
@@ -1378,102 +1321,124 @@
 
       const aiBubble = createStreamingAiBubble();
       const textContainer = aiBubble.querySelector('.ai-text-content');
-      const memoryBlock = globalMemories.length ? `\nMEMORIA PERSISTENTE DEL USUARIO: ${globalMemories.join(' | ')}` : '';
+      const memoryBlock = globalMemories.length ? `\nMEMORIA PERSISTENTE: ${globalMemories.join(' | ')}` : '';
+      const systemPrompt = PERSONA_PROMPTS[currentPersona] + memoryBlock + BASE_RULES;
       
-      // MEJORA: Instrucción para usar Google Search si hace falta
-      const systemPrompt = PERSONA_PROMPTS[currentPersona] + memoryBlock + BASE_RULES + 
-      `\nIMPORTANTE: Tienes acceso a búsqueda en Google en tiempo real. Si el usuario te pregunta por noticias, eventos actuales o algo posterior a tu fecha de corte, USA LA BÚSQUEDA para darle la información más reciente.`;
-      
-      // MEJORA DE VELOCIDAD: Reducimos de 14 a 4 mensajes
       const recentContext = conversationHistory.slice(-4); 
-      
       const latencyBadge = document.getElementById('latency-badge');
       let fullText = '';
 
-      try {
-        if (isGroqKey(apiKey)) {
-          const groqMessages = [
-            { role: 'system', content: systemPrompt },
-            ...recentContext.map(m => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.parts.map(p => p.text || '').join('\n') }))
-          ];
-          const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
-            body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: groqMessages, max_tokens: maxTokens, temperature: 0.75, stream: true }),
-            signal: abortController.signal
-          });
-          if (!res.ok) throw new Error('Groq HTTP ' + res.status);
-          const reader = res.body.getReader();
-          const decoder = new TextDecoder();
-          let buffer = '';
-          while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            buffer += decoder.decode(value, { stream: true });
-            const lines = buffer.split('\n');
-            buffer = lines.pop();
-            for (const line of lines) {
-              const trimmed = line.trim();
-              if (!trimmed.startsWith('data:')) continue;
-              const payload = trimmed.slice(5).trim();
-              if (payload === '[DONE]') continue;
-              try {
-                const json = JSON.parse(payload);
-                const delta = json.choices?.[0]?.delta?.content || '';
-                if (delta) {
-                  if (!firstTokenRecorded) {
-                    firstTokenRecorded = true;
-                    if (latencyBadge) latencyBadge.innerText = Math.round(performance.now() - startTime) + ' ms';
-                  }
-                  fullText += delta;
-                  textContainer.innerText = fullText;
-                  const container = document.getElementById('chat-messages');
-                  container.scrollTop = container.scrollHeight;
-                }
-              } catch (e) {}
-            }
-          }
-        } else {
-          let response = null;
-          for (const model of GEMINI_MODELS) {
-            // MEJORA: Añadimos "tools" para activar Google Search
-            response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
+      let retries = 0;
+      const maxRetries = 3;
+
+      while (retries <= maxRetries) {
+        try {
+          if (isGroqKey(apiKey)) {
+            const groqMessages = [
+              { role: 'system', content: systemPrompt },
+              ...recentContext.map(m => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.parts.map(p => p.text || '').join('\n') }))
+            ];
+            const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ 
-                systemInstruction: { parts: [{ text: systemPrompt }] }, 
-                contents: recentContext, 
-                tools: [{ googleSearch: {} }], // <--- ESTO ACTIVA LA BÚSQUEDA EN TIEMPO REAL
-                generationConfig: { maxOutputTokens: maxTokens, temperature: 0.75 } 
-              }),
+              headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+              body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: groqMessages, max_tokens: maxTokens, temperature: 0.75, stream: true }),
               signal: abortController.signal
             });
-            if (response.ok) break;
+            
+            if (res.status === 429) throw new Error('RATE_LIMIT');
+            if (!res.ok) throw new Error('Groq HTTP ' + res.status);
+            
+            const reader = res.body.getReader();
+            const decoder = new TextDecoder();
+            let buffer = '';
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              buffer += decoder.decode(value, { stream: true });
+              const lines = buffer.split('\n');
+              buffer = lines.pop();
+              for (const line of lines) {
+                const trimmed = line.trim();
+                if (!trimmed.startsWith('data:')) continue;
+                const payload = trimmed.slice(5).trim();
+                if (payload === '[DONE]') continue;
+                try {
+                  const json = JSON.parse(payload);
+                  const delta = json.choices?.[0]?.delta?.content || '';
+                  if (delta) {
+                    fullText += delta;
+                    textContainer.innerText = fullText;
+                  }
+                } catch (e) {}
+              }
+            }
+          } else {
+            let response = null;
+            for (const model of GEMINI_MODELS) {
+              response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                  systemInstruction: { parts: [{ text: systemPrompt }] }, 
+                  contents: recentContext, 
+                  tools: [{ googleSearch: {} }],
+                  generationConfig: { maxOutputTokens: maxTokens, temperature: 0.75 } 
+                }),
+                signal: abortController.signal
+              });
+              if (response.ok) break;
+              if (response.status === 429) {
+                 console.warn("Límite alcanzado en modelo", model);
+              }
+            }
+            
+            if (!response || !response.ok) {
+              if (response && response.status === 429) throw new Error('RATE_LIMIT');
+              throw new Error('Gemini HTTP ' + (response?.status || '?'));
+            }
+            
+            const data = await response.json();
+            fullText = data.candidates?.[0]?.content?.parts?.[0]?.text || '(Sin respuesta)';
+            textContainer.innerText = fullText;
           }
-          if (!response || !response.ok) throw new Error('Gemini HTTP ' + (response?.status || '?'));
-          const data = await response.json();
-          fullText = data.candidates?.[0]?.content?.parts?.[0]?.text || '(Sin respuesta)';
+          
           if (latencyBadge) latencyBadge.innerText = Math.round(performance.now() - startTime) + ' ms';
-          textContainer.innerText = fullText;
-        }
+          break; 
 
-        textContainer.classList.remove('typing-cursor');
+        } catch (err) {
+          if (err.name === 'AbortError') {
+             textContainer.innerText = fullText + '\n\n[Generación detenida]';
+             break;
+          }
+          
+          if (err.message === 'RATE_LIMIT' && retries < maxRetries) {
+            retries++;
+            const waitTime = Math.pow(2, retries) * 1000;
+            textContainer.innerHTML = `<span class="text-amber-400 font-mono text-xs animate-pulse">⚠️ Servidor saturado. Reintentando en ${waitTime/1000}s... (Intento ${retries}/${maxRetries})</span>`;
+            await new Promise(r => setTimeout(r, waitTime));
+            textContainer.innerHTML = ''; 
+            fullText = '';
+            continue;
+          }
+          
+          textContainer.innerHTML = `<span class="text-rose-400 font-mono text-xs">⚠️ Error: ${escapeHtml(err.message)}<br><br>💡 <b>Truco:</b> Si el error persiste, ve a "Servidor & API Key" y pega una clave gratuita de <b>Groq (gsk_...)</b>. Es ultrarrápida y no tiene estos límites.</span>`;
+          break;
+        }
+      }
+
+      textContainer.classList.remove('typing-cursor');
+      
+      if (fullText) {
         conversationHistory.push({ role: 'model', parts: [{ text: fullText }] });
         saveCurrentChat(titleHint);
         document.getElementById('regen-top-btn').classList.remove('hidden');
-      } catch (err) {
-        if (err.name === 'AbortError') {
-          textContainer.innerText = fullText + '\n\n[Generación detenida]';
-        } else {
-          textContainer.innerHTML = `<span class="text-rose-400 font-mono text-xs">⚠️ Error: ${escapeHtml(err.message)}</span>`;
-        }
-        textContainer.classList.remove('typing-cursor');
-      } finally {
-        setOrbActive(false);
-        sendBtn.classList.remove('hidden');
-        stopBtn.classList.add('hidden');
-        abortController = null;
+        aiBubble.querySelector('.ai-actions').style.opacity = '1';
       }
+
+      setOrbActive(false);
+      sendBtn.classList.remove('hidden');
+      stopBtn.classList.add('hidden');
+      abortController = null;
     }
 
     async function generateFlashcards() {
@@ -1700,14 +1665,22 @@
     }
 
     async function exportLastAs(format) {
-      const aiBubbles = document.querySelectorAll('.ai-text-content');
+      // Ahora exporta TODA la conversación, no solo el último mensaje
       let text = '';
-      if (aiBubbles.length > 0) text = aiBubbles[aiBubbles.length - 1].innerText.trim();
+      if (conversationHistory.length > 0) {
+        text = conversationHistory.map(turn => {
+          const role = turn.role === 'model' ? 'IA' : 'Tú';
+          const txt = (turn.parts || []).map(p => p.text || '').join('\n');
+          return txt ? `[${role}]:\n${txt}` : '';
+        }).filter(t => t).join('\n\n---\n\n');
+      }
+      
       if (!text) {
-        const userText = prompt('No hay respuesta de IA reciente. Escribe el texto a exportar:');
+        const userText = prompt('No hay conversación reciente. Escribe el texto a exportar:');
         if (!userText) return;
         text = userText;
       }
+      
       const password = (document.getElementById('export-password')?.value || '').trim();
       const title = `Nexus OS — ${new Date().toLocaleString('es-ES')}`;
       try {
