@@ -544,6 +544,60 @@
     </div>
   </div>
 
+  <div id="export-modal" class="hidden fixed inset-0 bg-indigo-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="crystal-panel rounded-2xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-indigo-300/15 pb-3">
+        <h3 id="export-modal-title" class="font-display text-sm font-bold text-white tracking-wider uppercase">Exportar documento</h3>
+        <button onclick="closeExportModal()" class="text-indigo-200 hover:text-white">✕</button>
+      </div>
+
+      <div>
+        <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Título del documento</label>
+        <input id="export-title" type="text" placeholder="Ej: Resumen de Física Cuántica" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
+      </div>
+
+      <div>
+        <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Autor</label>
+        <input id="export-author" type="text" placeholder="Ej: Tu nombre" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
+      </div>
+
+      <div>
+        <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Asignatura / Tema</label>
+        <input id="export-subject" type="text" placeholder="Ej: Ingeniería Informática — Tema 3" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
+      </div>
+
+      <div>
+        <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Nombre de la hoja (solo Excel)</label>
+        <input id="export-sheet-name" type="text" placeholder="Ej: Resumen Tema 3" maxlength="28"
+          class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
+      </div>
+
+      <div>
+        <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Contenido</label>
+        <textarea id="export-body" rows="6" placeholder="Escribe aquí todo el contenido del documento..." class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono resize-y"></textarea>
+      </div>
+
+      <div>
+        <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">
+          Filas de la tabla (una por línea, columnas separadas por <code class="text-purple-200">|</code>)
+        </label>
+        <textarea id="export-rows" rows="6"
+          placeholder="Ejemplo:&#10;Concepto | Definición | Ejemplo&#10;Pomodoro | 25 min de trabajo + 5 de descanso | Estudiar un tema&#10;Active Recall | Autoevaluación sin apuntes | Preguntas de examen"
+          class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono resize-y"></textarea>
+        <p class="text-[10px] text-indigo-200/60 mt-1">La primera línea serán las cabeceras de la tabla. Si lo dejas vacío, se usará el "Contenido" como una sola columna.</p>
+      </div>
+
+      <div>
+        <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Contraseña de cifrado (opcional)</label>
+        <input id="export-modal-password" type="password" autocomplete="new-password" placeholder="Déjalo vacío para descarga normal" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
+      </div>
+
+      <p id="export-modal-status" class="font-mono text-[11px] text-indigo-300/70 min-h-[16px]"></p>
+
+      <button id="export-modal-btn" onclick="runExport()" class="w-full py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl">Generar y descargar</button>
+    </div>
+  </div>
+
   <script>
     let currentChatId = Date.now();
     let conversationHistory = [];
@@ -564,6 +618,7 @@
     let pomodoroInterval = null;
     let decryptFile = null;
     let currentUser = null;
+    let pendingExportFormat = null;
 
     const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
     const GROQ_MODELS = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
@@ -1656,50 +1711,142 @@
       return await Packer.toBlob(doc);
     }
 
-    function generateXlsx(text, title = 'NexusOS') {
-      const rows = text.split('\n').map((line, i) => ({ Línea: i + 1, Contenido: line }));
-      const ws = XLSX.utils.json_to_sheet(rows);
-      ws['!cols'] = [{ wch: 8 }, { wch: 100 }];
+    function generateXlsx({ title, author, subject, body, rowsRaw, sheetName }) {
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, title.slice(0, 28));
+      const safeSheetName = (sheetName || title || 'NexusOS').slice(0, 28).replace(/[\\/?*\[\]:]/g, '_');
+
+      const metaRows = [
+        ['Campo', 'Valor'],
+        ['Título', title || ''],
+        ['Autor', author || ''],
+        ['Asignatura', subject || ''],
+        ['Fecha', new Date().toLocaleString('es-ES')],
+        ['Generado por', 'Nexus OS']
+      ];
+      const wsMeta = XLSX.utils.aoa_to_sheet(metaRows);
+      wsMeta['!cols'] = [{ wch: 14 }, { wch: 60 }];
+      XLSX.utils.book_append_sheet(wb, wsMeta, 'Datos');
+
+      let tableRows = [];
+      if (rowsRaw) {
+        tableRows = rowsRaw
+          .split('\n')
+          .map(line => line.trim())
+          .filter(Boolean)
+          .map(line => line.split('|').map(cell => cell.trim()));
+      } else if (body) {
+        tableRows = [['Contenido'], ...body.split('\n').map(line => [line])];
+      } else {
+        tableRows = [['Contenido'], ['(vacío)']];
+      }
+
+      const wsTable = XLSX.utils.aoa_to_sheet(tableRows);
+      const colCount = Math.max(...tableRows.map(r => r.length), 1);
+      wsTable['!cols'] = Array.from({ length: colCount }, () => ({ wch: 22 }));
+      wsTable['!autofilter'] = {
+        ref: XLSX.utils.encode_range({
+          s: { r: 0, c: 0 },
+          e: { r: Math.max(tableRows.length - 1, 1), c: colCount - 1 }
+        })
+      };
+      wsTable['!freeze'] = { xSplit: 0, ySplit: 1 };
+      XLSX.utils.book_append_sheet(wb, wsTable, safeSheetName || 'Tabla');
+
+      if (body && rowsRaw) {
+        const wsNotes = XLSX.utils.aoa_to_sheet([['Contenido / Notas'], ...body.split('\n').map(line => [line])]);
+        wsNotes['!cols'] = [{ wch: 100 }];
+        XLSX.utils.book_append_sheet(wb, wsNotes, 'Notas');
+      }
+
       const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
       return new Blob([wbout], { type: 'application/octet-stream' });
     }
 
-    async function exportLastAs(format) {
-      // Ahora exporta TODA la conversación, no solo el último mensaje
-      let text = '';
-      if (conversationHistory.length > 0) {
-        text = conversationHistory.map(turn => {
-          const role = turn.role === 'model' ? 'IA' : 'Tú';
-          const txt = (turn.parts || []).map(p => p.text || '').join('\n');
-          return txt ? `[${role}]:\n${txt}` : '';
-        }).filter(t => t).join('\n\n---\n\n');
+    let pendingExportFormat = null;
+
+    function exportLastAs(format) {
+      pendingExportFormat = format;
+      const titles = { pdf: 'Exportar PDF', docx: 'Exportar Word', xlsx: 'Exportar Excel' };
+      document.getElementById('export-modal-title').innerText = titles[format] || 'Exportar documento';
+      document.getElementById('export-title').value = '';
+      document.getElementById('export-author').value = '';
+      document.getElementById('export-subject').value = '';
+      document.getElementById('export-sheet-name').value = '';
+      document.getElementById('export-body').value = '';
+      document.getElementById('export-rows').value = '';
+      document.getElementById('export-modal-password').value = '';
+      document.getElementById('export-modal-status').innerText = '';
+      document.getElementById('export-modal').classList.remove('hidden');
+    }
+
+    function closeExportModal() {
+      document.getElementById('export-modal').classList.add('hidden');
+      pendingExportFormat = null;
+    }
+
+    async function runExport() {
+      const status = document.getElementById('export-modal-status');
+      const title = document.getElementById('export-title').value.trim();
+      const author = document.getElementById('export-author').value.trim();
+      const subject = document.getElementById('export-subject').value.trim();
+      const sheetName = document.getElementById('export-sheet-name').value.trim();
+      const body = document.getElementById('export-body').value.trim();
+      const rowsRaw = document.getElementById('export-rows').value.trim();
+      const password = document.getElementById('export-modal-password').value.trim();
+
+      if (!body && !rowsRaw) {
+        status.className = 'font-mono text-[11px] text-rose-400 min-h-[16px]';
+        status.innerText = '⚠️ Rellena el contenido o las filas de la tabla.';
+        return;
       }
-      
-      if (!text) {
-        const userText = prompt('No hay conversación reciente. Escribe el texto a exportar:');
-        if (!userText) return;
-        text = userText;
-      }
-      
-      const password = (document.getElementById('export-password')?.value || '').trim();
-      const title = `Nexus OS — ${new Date().toLocaleString('es-ES')}`;
+
+      const btn = document.getElementById('export-modal-btn');
+      btn.disabled = true;
+      btn.innerText = 'Generando...';
+      status.className = 'font-mono text-[11px] text-purple-300 min-h-[16px]';
+      status.innerText = '⏳ Generando documento...';
+
       try {
+        const docTitle = title || 'Documento Nexus OS';
+        const fullText = [
+          author ? `Autor: ${author}` : '',
+          subject ? `Asignatura: ${subject}` : '',
+          author || subject ? '' : '',
+          body
+        ].filter(Boolean).join('\n\n');
+
         let blob, filename;
-        if (format === 'pdf') { blob = await generatePdf(text, title); filename = 'nexus-documento.pdf'; }
-        else if (format === 'docx') { blob = await generateDocx(text, title); filename = 'nexus-documento.docx'; }
-        else if (format === 'xlsx') { blob = generateXlsx(text, 'NexusOS'); filename = 'nexus-datos.xlsx'; }
-        else return;
+        if (pendingExportFormat === 'pdf') {
+          blob = await generatePdf(fullText, docTitle);
+          filename = 'nexus-documento.pdf';
+        } else if (pendingExportFormat === 'docx') {
+          blob = await generateDocx(fullText, docTitle);
+          filename = 'nexus-documento.docx';
+        } else if (pendingExportFormat === 'xlsx') {
+          blob = generateXlsx({ title: docTitle, author, subject, body, rowsRaw, sheetName });
+          filename = 'nexus-datos.xlsx';
+        } else {
+          throw new Error('Formato no soportado');
+        }
+
         if (password) {
           blob = await maybeEncryptBlob(blob, password);
           filename += '.enc';
-          alert('Archivo cifrado con AES-256-GCM.\n\nGuarda la contraseña: sin ella no se puede descifrar.');
+          status.className = 'font-mono text-[11px] text-emerald-400 min-h-[16px]';
+          status.innerText = '✅ Archivo cifrado con AES-256-GCM. Guárdalo con su contraseña.';
+        } else {
+          status.className = 'font-mono text-[11px] text-emerald-400 min-h-[16px]';
+          status.innerText = '✅ Documento generado. Descargando...';
         }
+
         downloadBlob(blob, filename);
+        setTimeout(closeExportModal, 800);
       } catch (err) {
-        console.error('Error generando documento:', err);
-        alert('Error al generar el documento: ' + err.message);
+        status.className = 'font-mono text-[11px] text-rose-400 min-h-[16px]';
+        status.innerText = '❌ Error: ' + err.message;
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Generar y descargar';
       }
     }
 
