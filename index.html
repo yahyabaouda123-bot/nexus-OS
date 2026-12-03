@@ -256,9 +256,69 @@
     .rotate-y-180 { transform: rotateY(180deg); }
     .backface-hidden { backface-visibility: hidden; }
     .drop-zone-active { border-color: rgba(168,85,247,0.9) !important; background: rgba(168,85,247,0.12) !important; }
+    .auth-tab-active { background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 52%, #c084fc 100%); color: #fff; box-shadow: 0 0 22px rgba(139, 92, 246, 0.45); }
   </style>
 </head>
 <body class="h-screen flex overflow-hidden p-2 sm:p-3 gap-3 select-none">
+
+  <!-- ============================================================
+       PANTALLA DE LOGIN / REGISTRO LOCAL
+       ============================================================ -->
+  <div id="auth-screen" class="fixed inset-0 z-[200] flex items-center justify-center p-4">
+    <div class="crystal-panel rounded-2xl max-w-md w-full p-6 space-y-5 relative overflow-hidden">
+      <div class="pointer-events-none absolute -top-20 -right-20 w-48 h-48 opacity-20">
+        <div class="orb-stage relative w-full h-full flex items-center justify-center">
+          <div class="orb-ring-1"></div>
+          <div class="orb-ring-2"></div>
+          <div class="crystal-orb-3d w-32 h-32"></div>
+        </div>
+      </div>
+
+      <div class="text-center relative z-10">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-blue-500/30 to-purple-500/30 border border-purple-300/35 flex items-center justify-center shadow-inner mb-3">
+          <span class="font-display font-black text-indigo-200 text-xl">N</span>
+        </div>
+        <h1 class="font-display text-lg font-bold tracking-widest text-white">NEXUS <span class="text-purple-300">OS</span></h1>
+        <p class="font-mono text-[10px] text-indigo-300/75 tracking-widest uppercase mt-0.5">Hyper-Speed Core</p>
+      </div>
+
+      <div class="flex gap-1.5 p-1 bg-indigo-950/50 rounded-xl relative z-10">
+        <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg text-[11px] font-mono uppercase tracking-wider transition auth-tab-active">Entrar</button>
+        <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 py-2 rounded-lg text-[11px] font-mono uppercase tracking-wider text-indigo-200/70 hover:text-white transition">Crear cuenta</button>
+      </div>
+
+      <div class="space-y-3 relative z-10">
+        <div>
+          <label class="font-mono text-[10px] text-purple-300 uppercase block mb-1">Correo electrónico</label>
+          <input id="auth-email" type="email" autocomplete="email" placeholder="tu@email.com" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
+        </div>
+        <div>
+          <label class="font-mono text-[10px] text-purple-300 uppercase block mb-1">Contraseña</label>
+          <input id="auth-password" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
+        </div>
+        <div id="auth-confirm-wrapper" class="hidden">
+          <label class="font-mono text-[10px] text-purple-300 uppercase block mb-1">Confirmar contraseña</label>
+          <input id="auth-password-confirm" type="password" autocomplete="new-password" placeholder="Repite la contraseña" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
+        </div>
+      </div>
+
+      <p id="auth-status" class="font-mono text-[11px] text-indigo-300/70 min-h-[16px] text-center relative z-10"></p>
+
+      <button id="auth-submit-btn" onclick="handleAuthSubmit()" class="w-full py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl relative z-10">Entrar</button>
+
+      <div class="border-t border-indigo-300/15 pt-3 relative z-10">
+        <p class="text-[10px] text-indigo-200/60 leading-relaxed text-center">
+          🔒 <strong class="text-indigo-100">Todo se queda en tu ordenador.</strong><br>
+          Tu cuenta y contraseña se guardan cifradas en este navegador (<code class="font-mono text-purple-300">IndexedDB</code>). No se envían a ningún servidor. Si borras los datos del navegador, perderás la cuenta.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       APP PRINCIPAL (oculta hasta login)
+       ============================================================ -->
+  <div id="app-root" class="hidden h-full w-full flex overflow-hidden gap-3">
 
   <aside id="sidebar" class="w-80 crystal-panel rounded-2xl flex flex-col justify-between transition-all duration-300 z-30 shrink-0 overflow-hidden">
     <div class="p-4 flex flex-col gap-3.5 overflow-y-auto flex-1">
@@ -362,13 +422,13 @@
 
     <div class="p-3 border-t border-indigo-300/15 bg-indigo-950/40 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center font-display font-bold text-xs text-white shadow">Y</div>
+        <div id="user-avatar" class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center font-display font-bold text-xs text-white shadow">Y</div>
         <div>
-          <p class="text-xs font-semibold text-white">Yahya Baouda</p>
+          <p id="user-email-display" class="text-xs font-semibold text-white truncate max-w-[140px]">Yahya Baouda</p>
           <p id="active-model-label" class="font-mono text-[10px] text-purple-300">● MOTOR LISTO</p>
         </div>
       </div>
-      <span id="latency-badge" class="font-mono text-[9px] px-2 py-0.5 rounded border border-emerald-400/30 bg-emerald-500/15 text-emerald-600 dark:text-emerald-200">-- ms</span>
+      <button onclick="logout()" title="Cerrar sesión" class="font-mono text-[9px] px-2 py-1 rounded border border-rose-400/30 bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 transition">SALIR</button>
     </div>
   </aside>
 
@@ -532,6 +592,7 @@
       </div>
     </section>
   </main>
+  </div>
 
   <div id="live-voice-overlay" class="hidden fixed inset-0 bg-[#060822]/95 backdrop-blur-2xl z-50 flex flex-col items-center justify-between p-8">
     <div class="w-full max-w-2xl flex items-center justify-between">
@@ -620,6 +681,9 @@
   </div>
 
   <script>
+    /* ============================================================
+       ESTADO GLOBAL
+       ============================================================ */
     let currentChatId = Date.now();
     let conversationHistory = [];
     let chats = JSON.parse(localStorage.getItem('nexus_full_chats') || '[]');
@@ -638,8 +702,8 @@
     let pomodoroSeconds = 25 * 60;
     let pomodoroInterval = null;
     let decryptFile = null;
+    let currentUser = null;
 
-    // Modelos Gemini actualizados (funcionan con claves gratuitas nuevas)
     const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
     const GROQ_MODELS = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
 
@@ -656,6 +720,175 @@
     3. MÁXIMA RAPIDEZ Y CLARIDAD: Ve directo al grano sin rodeos innecesarios.
     Responde siempre en español.`;
 
+    /* ============================================================
+       SISTEMA DE LOGIN LOCAL CON INDEXEDDB
+       ============================================================ */
+    const DB_NAME = 'nexus_os_db';
+    const DB_VERSION = 1;
+    const STORE_USERS = 'users';
+    const SESSION_KEY = 'nexus_session_email';
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_USERS)) {
+            db.createObjectStore(STORE_USERS, { keyPath: 'email' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function getUser(email) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_USERS, 'readonly');
+        const store = tx.objectStore(STORE_USERS);
+        const req = store.get(email.toLowerCase());
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveUser(user) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_USERS, 'readwrite');
+        const store = tx.objectStore(STORE_USERS);
+        const req = store.put(user);
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function hashPassword(password, saltB64) {
+      const enc = new TextEncoder();
+      let salt;
+      if (saltB64) {
+        const bin = atob(saltB64);
+        salt = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) salt[i] = bin.charCodeAt(i);
+      } else {
+        salt = crypto.getRandomValues(new Uint8Array(16));
+      }
+      const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits(
+        { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+        keyMaterial,
+        256
+      );
+      const hashArr = new Uint8Array(bits);
+      const hashB64 = btoa(String.fromCharCode(...hashArr));
+      const saltOutB64 = btoa(String.fromCharCode(...salt));
+      return { hash: hashB64, salt: saltOutB64 };
+    }
+
+    function showAuthScreen() {
+      document.getElementById('auth-screen').classList.remove('hidden');
+      document.getElementById('app-root').classList.add('hidden');
+    }
+
+    function showApp() {
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-root').classList.remove('hidden');
+      // Refrescar UI con datos del usuario
+      if (currentUser) {
+        document.getElementById('user-email-display').innerText = currentUser.email;
+        document.getElementById('user-avatar').innerText = (currentUser.email[0] || 'U').toUpperCase();
+      }
+      updateApiStatusUI();
+      renderSavedChats();
+      renderGlobalMemories();
+      showWelcomeMessage();
+    }
+
+    function switchAuthTab(tab) {
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const confirmWrapper = document.getElementById('auth-confirm-wrapper');
+      const submitBtn = document.getElementById('auth-submit-btn');
+      const status = document.getElementById('auth-status');
+      status.innerText = '';
+      if (tab === 'login') {
+        tabLogin.classList.add('auth-tab-active');
+        tabLogin.classList.remove('text-indigo-200/70');
+        tabRegister.classList.remove('auth-tab-active');
+        tabRegister.classList.add('text-indigo-200/70');
+        confirmWrapper.classList.add('hidden');
+        submitBtn.innerText = 'Entrar';
+      } else {
+        tabRegister.classList.add('auth-tab-active');
+        tabRegister.classList.remove('text-indigo-200/70');
+        tabLogin.classList.remove('auth-tab-active');
+        tabLogin.classList.add('text-indigo-200/70');
+        confirmWrapper.classList.remove('hidden');
+        submitBtn.innerText = 'Crear cuenta';
+      }
+    }
+
+    async function handleAuthSubmit() {
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const password = document.getElementById('auth-password').value;
+      const confirmWrapper = document.getElementById('auth-confirm-wrapper');
+      const status = document.getElementById('auth-status');
+      const isRegister = !confirmWrapper.classList.contains('hidden');
+      status.className = 'font-mono text-[11px] text-rose-400 min-h-[16px] text-center relative z-10';
+      status.innerText = '';
+
+      if (!email || !email.includes('@')) { status.innerText = '⚠️ Email no válido'; return; }
+      if (!password || password.length < 6) { status.innerText = '⚠️ Contraseña mínimo 6 caracteres'; return; }
+
+      try {
+        if (isRegister) {
+          const confirm = document.getElementById('auth-password-confirm').value;
+          if (password !== confirm) { status.innerText = '⚠️ Las contraseñas no coinciden'; return; }
+          const existing = await getUser(email);
+          if (existing) { status.innerText = '⚠️ Ya existe una cuenta con ese email'; return; }
+          const { hash, salt } = await hashPassword(password);
+          await saveUser({ email, hash, salt, createdAt: Date.now() });
+          currentUser = { email };
+          localStorage.setItem(SESSION_KEY, email);
+          status.className = 'font-mono text-[11px] text-emerald-400 min-h-[16px] text-center relative z-10';
+          status.innerText = '✅ Cuenta creada. Entrando...';
+          setTimeout(showApp, 400);
+        } else {
+          const user = await getUser(email);
+          if (!user) { status.innerText = '⚠️ No existe esa cuenta en este navegador'; return; }
+          const { hash } = await hashPassword(password, user.salt);
+          if (hash !== user.hash) { status.innerText = '⚠️ Contraseña incorrecta'; return; }
+          currentUser = { email };
+          localStorage.setItem(SESSION_KEY, email);
+          status.className = 'font-mono text-[11px] text-emerald-400 min-h-[16px] text-center relative z-10';
+          status.innerText = '✅ Bienvenido de vuelta';
+          setTimeout(showApp, 300);
+        }
+      } catch (err) {
+        status.innerText = '❌ Error: ' + err.message;
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem(SESSION_KEY);
+      currentUser = null;
+      conversationHistory = [];
+      showAuthScreen();
+    }
+
+    async function restoreSession() {
+      const email = localStorage.getItem(SESSION_KEY);
+      if (!email) { showAuthScreen(); return; }
+      const user = await getUser(email);
+      if (!user) { showAuthScreen(); return; }
+      currentUser = { email };
+      showApp();
+    }
+
+    /* ============================================================
+       UTILIDADES
+       ============================================================ */
     function escapeHtml(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -680,6 +913,9 @@
       window.speechSynthesis.onvoiceschanged = loadHumanVoices;
     }
 
+    /* ============================================================
+       TEMA
+       ============================================================ */
     function applyTheme(theme) {
       const htmlEl = document.documentElement;
       const btn = document.getElementById('theme-toggle-btn');
@@ -700,11 +936,14 @@
     }
     applyTheme(currentTheme);
 
-    updateApiStatusUI();
-    renderSavedChats();
-    renderGlobalMemories();
-    showWelcomeMessage();
+    /* ============================================================
+       INICIALIZACIÓN
+       ============================================================ */
+    restoreSession();
 
+    /* ============================================================
+       RESTO DE FUNCIONES (idénticas a la versión anterior)
+       ============================================================ */
     function setPersonaMode(mode) {
       currentPersona = mode;
       ['balanced', 'coder', 'tutor'].forEach(m => {
@@ -794,12 +1033,12 @@
       if (!container) return;
       const wrap = document.createElement('div');
       if (role === 'user') {
-        wrap.className = 'flex gap-3.5 max-w-3xl mx-auto w-full';
+        wrap.className = 'flex gap-3.5 max-w-3xl mx-auto w-full justify-end';
         wrap.innerHTML = `
-          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center font-display font-bold text-xs text-white shadow shrink-0 mt-0.5">Y</div>
-          <div class="flex-1">
-            <div class="user-msg-bubble inline-block px-4 py-2.5 rounded-2xl rounded-tl-sm gradient-btn text-white text-sm whitespace-pre-wrap select-text">${escapeHtml(text)}</div>
-          </div>`;
+          <div class="flex-1 flex justify-end">
+            <div class="user-msg-bubble inline-block px-4 py-2.5 rounded-2xl rounded-tr-sm gradient-btn text-white text-sm whitespace-pre-wrap select-text max-w-[80%]">${escapeHtml(text)}</div>
+          </div>
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center font-display font-bold text-xs text-white shadow shrink-0 mt-0.5">${(currentUser?.email?.[0] || 'Y').toUpperCase()}</div>`;
       } else {
         wrap.className = 'flex gap-3.5 max-w-3xl mx-auto w-full ai-bubble-wrapper';
         wrap.innerHTML = `
