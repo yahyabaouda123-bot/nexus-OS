@@ -6,7 +6,10 @@
 
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'self';
-                 script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://unpkg.com https://cdn.sheetjs.com;
+                 object-src 'none';
+                 base-uri 'self';
+                 form-action 'self' https://formspree.io;
+                 script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://unpkg.com https://cdn.sheetjs.com;
                  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
                  font-src https://fonts.gstatic.com;
                  img-src 'self' data: blob: https:;
@@ -265,10 +268,6 @@
           <button onclick="exportLastAs('docx')" title="Generar Word (.docx) en tu dispositivo" class="crystal-card hover:border-indigo-400/50 rounded-lg py-1.5 text-[10px] font-mono text-indigo-100 transition">📝 WORD</button>
           <button onclick="exportLastAs('xlsx')" title="Generar Excel (.xlsx) en tu dispositivo" class="crystal-card hover:border-emerald-400/50 rounded-lg py-1.5 text-[10px] font-mono text-indigo-100 transition">📊 EXCEL</button>
         </div>
-        <input id="export-password" type="password" autocomplete="new-password"
-               placeholder="🔒 Cifrar archivo (opcional — déjalo vacío para descarga normal)"
-               title="Si lo dejas vacío, el archivo se descarga normal. Si escribes algo, se cifra con AES-256."
-               class="w-full bg-indigo-950/50 border border-indigo-300/20 rounded-lg px-2 py-1 text-[10px] font-mono text-white placeholder-indigo-300/40 outline-none focus:border-purple-400/50" />
         <button onclick="openDecryptModal()" title="Recuperar un archivo .enc sin conexión"
                 class="w-full text-[9px] font-mono text-indigo-300/60 hover:text-purple-300 transition py-0.5">
           ¿Tienes un archivo .enc? Descífralo aquí →
@@ -346,7 +345,7 @@
             <button id="mic-btn" onclick="toggleVoiceRecognition()" title="Dictar por micrófono" class="p-2.5 rounded-xl text-indigo-200 hover:text-white hover:bg-white/10 transition">🎤</button>
             <input type="file" id="file-input" accept="image/*,.txt,.js,.py,.html,.css,.json,.md,.cpp,.java,.ts" class="hidden" onchange="handleFileUpload(event)" />
             <button onclick="document.getElementById('file-input').click()" title="Subir imagen, código o apuntes" class="p-2.5 rounded-xl text-indigo-200 hover:text-white hover:bg-white/10 transition">📎</button>
-            <input id="chat-input" type="text" onkeydown="if(event.key==='Enter') sendMessage()" placeholder="Escribe 'genera una foto realista de...' o chatea..." class="flex-1 bg-transparent border-none outline-none text-sm text-white placeholder-indigo-200/45 px-2" />
+            <input id="chat-input" type="text" maxlength="4000" onkeydown="if(event.key==='Enter') sendMessage()" placeholder="Escribe 'genera una foto realista de...' o chatea..." class="flex-1 bg-transparent border-none outline-none text-sm text-white placeholder-indigo-200/45 px-2" />
             <button id="stop-btn" onclick="stopGeneration()" class="hidden px-4 py-2.5 bg-rose-500/80 hover:bg-rose-500 text-white font-display font-bold text-xs tracking-wider uppercase rounded-xl transition">Parar</button>
             <button id="send-btn" onclick="sendMessage()" class="px-5 py-2.5 gradient-btn text-white font-display font-bold text-xs tracking-wider uppercase rounded-xl transition">Enviar</button>
             <button onclick="startLiveConversation()" title="Mantener conversación de voz fluida (manos libres)" class="p-2.5 rounded-xl bg-indigo-500/25 hover:bg-purple-500/40 border border-purple-300/40 text-white flex items-center justify-center transition shadow-sm group">
@@ -452,6 +451,61 @@
         </form>
       </div>
     </section>
+
+    <section id="view-export" class="hidden flex-1 overflow-y-auto p-6 relative z-10">
+      <div class="max-w-3xl mx-auto space-y-5">
+        <div class="border-b border-indigo-300/15 pb-4">
+          <h2 id="export-view-title" class="font-display text-lg font-bold text-white tracking-wide">EXPORTAR DOCUMENTO</h2>
+          <p class="text-xs text-indigo-200/75 mt-1">Rellena los campos y genera el archivo. No se exporta la conversación.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Título</label>
+            <input id="export-title" type="text" placeholder="Ej: Resumen de Física Cuántica" class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70" />
+          </div>
+          <div>
+            <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Autor</label>
+            <input id="export-author" type="text" placeholder="Ej: Tu nombre" class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70" />
+          </div>
+          <div>
+            <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Asignatura / Tema</label>
+            <input id="export-subject" type="text" placeholder="Ej: Ingeniería Informática — Tema 3" class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70" />
+          </div>
+          <div>
+            <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Nombre de la hoja (solo Excel)</label>
+            <input id="export-sheet-name" type="text" maxlength="28" placeholder="Ej: Resumen Tema 3" class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70" />
+          </div>
+        </div>
+
+        <div>
+          <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Contenido</label>
+          <textarea id="export-body" rows="6" placeholder="Escribe aquí el contenido del documento..." class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70 resize-y"></textarea>
+        </div>
+
+        <div>
+          <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">
+            Filas de la tabla (una por línea, columnas separadas por <code class="text-purple-200">|</code>)
+          </label>
+          <textarea id="export-rows" rows="6"
+            placeholder="Ejemplo:&#10;Concepto | Definición | Ejemplo&#10;Pomodoro | 25 min + 5 de descanso | Estudiar un tema&#10;Active Recall | Autoevaluación sin apuntes | Preguntas de examen"
+            class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70 resize-y font-mono"></textarea>
+          <p class="text-[10px] text-indigo-200/60 mt-1">La primera línea serán las cabeceras. Si lo dejas vacío, se usa el "Contenido" como una sola columna.</p>
+        </div>
+
+        <div>
+          <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Contraseña de cifrado (opcional)</label>
+          <input id="export-modal-password" type="password" autocomplete="new-password" placeholder="Déjalo vacío para descarga normal" class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70 font-mono" />
+        </div>
+
+        <p id="export-modal-status" class="font-mono text-[11px] text-indigo-300/70 min-h-[16px]"></p>
+
+        <div class="flex gap-2">
+          <button id="export-modal-btn" onclick="runExport()" class="flex-1 py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl">Generar y descargar</button>
+          <button onclick="switchView('chat')" class="px-5 py-3 crystal-card hover:border-purple-400/50 text-indigo-100 font-mono text-xs uppercase rounded-xl transition">Cancelar</button>
+        </div>
+      </div>
+    </section>
   </main>
   </div>
 
@@ -544,60 +598,6 @@
     </div>
   </div>
 
-  <div id="export-modal" class="hidden fixed inset-0 bg-indigo-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
-    <div class="crystal-panel rounded-2xl max-w-lg w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex justify-between items-center border-b border-indigo-300/15 pb-3">
-        <h3 id="export-modal-title" class="font-display text-sm font-bold text-white tracking-wider uppercase">Exportar documento</h3>
-        <button onclick="closeExportModal()" class="text-indigo-200 hover:text-white">✕</button>
-      </div>
-
-      <div>
-        <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Título del documento</label>
-        <input id="export-title" type="text" placeholder="Ej: Resumen de Física Cuántica" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
-      </div>
-
-      <div>
-        <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Autor</label>
-        <input id="export-author" type="text" placeholder="Ej: Tu nombre" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
-      </div>
-
-      <div>
-        <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Asignatura / Tema</label>
-        <input id="export-subject" type="text" placeholder="Ej: Ingeniería Informática — Tema 3" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
-      </div>
-
-      <div>
-        <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Nombre de la hoja (solo Excel)</label>
-        <input id="export-sheet-name" type="text" placeholder="Ej: Resumen Tema 3" maxlength="28"
-          class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
-      </div>
-
-      <div>
-        <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Contenido</label>
-        <textarea id="export-body" rows="6" placeholder="Escribe aquí todo el contenido del documento..." class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono resize-y"></textarea>
-      </div>
-
-      <div>
-        <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">
-          Filas de la tabla (una por línea, columnas separadas por <code class="text-purple-200">|</code>)
-        </label>
-        <textarea id="export-rows" rows="6"
-          placeholder="Ejemplo:&#10;Concepto | Definición | Ejemplo&#10;Pomodoro | 25 min de trabajo + 5 de descanso | Estudiar un tema&#10;Active Recall | Autoevaluación sin apuntes | Preguntas de examen"
-          class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono resize-y"></textarea>
-        <p class="text-[10px] text-indigo-200/60 mt-1">La primera línea serán las cabeceras de la tabla. Si lo dejas vacío, se usará el "Contenido" como una sola columna.</p>
-      </div>
-
-      <div>
-        <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Contraseña de cifrado (opcional)</label>
-        <input id="export-modal-password" type="password" autocomplete="new-password" placeholder="Déjalo vacío para descarga normal" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
-      </div>
-
-      <p id="export-modal-status" class="font-mono text-[11px] text-indigo-300/70 min-h-[16px]"></p>
-
-      <button id="export-modal-btn" onclick="runExport()" class="w-full py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl">Generar y descargar</button>
-    </div>
-  </div>
-
   <script>
     let currentChatId = Date.now();
     let conversationHistory = [];
@@ -622,20 +622,24 @@
 
     const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
     const GROQ_MODELS = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
+    const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+    const MAX_TEXT_BYTES = 1 * 1024 * 1024;
+    const REQUEST_TIMEOUT_MS = 45000;
 
     const PERSONA_PROMPTS = {
-      balanced: `Eres Nexus OS, una inteligencia artificial con una personalidad súper humana, cercana, natural y con chispa, como hablar con un amigo brillante o un mentor que domina tanto la programación como el estudio.`,
-      coder: `Eres Nexus OS en Modo Programador Senior. Eres un arquitecto de software brillante y cercano: entregas código limpio, moderno, completo y listo para ejecutar, explicando los puntos clave sin rodeos.`,
-      tutor: `Eres Nexus OS en Modo Tutor de Estudio. Explicas cualquier materia de forma súper clara, visual y memorable con ejemplos cotidianos, aplicando Pomodoro, Active Recall y Repetición Espaciada.`
+      balanced: `Eres Nexus OS, una inteligencia artificial con personalidad humana, cercana, natural y con chispa. Hablas como un amigo brillante que domina tanto programación como estudio. Eres directo, útil y nunca condescendiente.`,
+      coder: `Eres Nexus OS en Modo Programador Senior. Eres un arquitecto de software brillante: entregas código limpio, moderno, completo y ejecutable. Explicas decisiones técnicas clave sin rodeos, señalas edge cases y buenas prácticas.`,
+      tutor: `Eres Nexus OS en Modo Tutor de Estudio. Explicas cualquier materia de forma clara, visual y memorable con ejemplos cotidianos. Aplicas Pomodoro, Active Recall y Repetición Espaciada cuando tiene sentido pedagógico.`
     };
 
     const BASE_RULES = `
-    REGLAS DE ESTILO OBLIGATORIAS:
-    1. PROHIBIDO USAR ALMOHADILLAS (#): Nunca escribas el símbolo "#" para títulos o subtítulos. Usa simplemente texto en **negrita** o saltos de línea limpios.
-    2. TONO MUY HUMANO Y NATURAL: Habla con expresiones cotidianas, cercanía y empatía real.
-    3. MÁXIMA RAPIDEZ Y CLARIDAD: Ve directo al grano sin rodeos innecesarios.
-    4. Si el usuario te pide un documento largo, estructúralo muy bien con negritas y saltos de línea.
-    Responde siempre en español.`;
+    REGLAS OBLIGATORIAS:
+    1. PROHIBIDO usar almohadillas (#) para títulos. Usa **negrita** o saltos de línea limpios.
+    2. TONO humano, cercano, con empatía real. Nada de robótico.
+    3. VE AL GRANO. Sin relleno, sin disculpas innecesarias.
+    4. Si pides documento largo, estructura con negritas y saltos de línea.
+    5. Nunca inventes datos. Si no sabes algo, dilo.
+    6. Responde siempre en español.`;
 
     const DB_NAME = 'nexus_os_db';
     const DB_VERSION = 1;
@@ -880,7 +884,7 @@
     }
 
     function switchView(view) {
-      ['chat', 'flashcards', 'memory', 'library', 'review'].forEach(v => {
+      ['chat', 'flashcards', 'memory', 'library', 'review', 'export'].forEach(v => {
         const el = document.getElementById('view-' + v);
         const nav = document.getElementById('nav-' + v);
         if (el) el.classList.add('hidden');
@@ -925,7 +929,7 @@
           <div class="flex-1 flex justify-end">
             <div class="user-msg-bubble inline-block px-4 py-2.5 rounded-2xl rounded-tr-sm gradient-btn text-white text-sm whitespace-pre-wrap select-text max-w-[80%]">${escapeHtml(text)}</div>
           </div>
-          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center font-display font-bold text-xs text-white shadow shrink-0 mt-0.5">${(currentUser?.email?.[0] || 'Y').toUpperCase()}</div>`;
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center font-display font-bold text-xs text-white shadow shrink-0 mt-0.5">${escapeHtml((currentUser?.email?.[0] || 'Y').toUpperCase())}</div>`;
       } else {
         wrap.className = 'flex gap-3.5 max-w-3xl mx-auto w-full ai-bubble-wrapper';
         wrap.innerHTML = `
@@ -1083,6 +1087,7 @@
       recognition.onstart = () => micBtn.classList.add('text-rose-400', 'recording-pulse');
       recognition.onresult = (e) => { document.getElementById('chat-input').value = e.results[0][0].transcript; };
       recognition.onend = () => micBtn.classList.remove('text-rose-400', 'recording-pulse');
+      recognition.onerror = () => micBtn.classList.remove('text-rose-400', 'recording-pulse');
       recognition.start();
     }
     function speakText(btn) {
@@ -1167,9 +1172,9 @@
       const memoryBlock = globalMemories.length ? `\nMEMORIA PERSISTENTE DEL USUARIO: ${globalMemories.join(' | ')}` : '';
       const voiceRules = `
       ESTÁS EN UNA LLAMADA DE VOZ EN DIRECTO CON EL USUARIO:
-      1. Responde de forma súper natural, cercana y conversacional, como una persona hablando cara a cara.
-      2. Sé breve y dinámico (máximo 2 o 3 frases claras por turno para mantener una conversación fluida).
-      3. Prohibido usar almohadillas (#), asteriscos (*) ni bloques de código largos porque esto se lee en voz alta.
+      1. Responde de forma súper natural, cercana y conversacional.
+      2. Sé breve y dinámico (máximo 2 o 3 frases claras por turno).
+      3. Prohibido usar almohadillas (#), asteriscos (*) ni bloques de código largos.
       Responde siempre en español.`;
       const systemPrompt = PERSONA_PROMPTS[currentPersona] + memoryBlock + voiceRules;
       let replyText = '';
@@ -1184,6 +1189,7 @@
             headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
             body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: groqMessages, max_tokens: 250, temperature: 0.85 })
           });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           replyText = data.choices?.[0]?.message?.content || 'Perdona, no te he pillado bien, ¿me lo repites?';
         } else {
@@ -1196,6 +1202,7 @@
             });
             if (response.ok) break;
           }
+          if (!response || !response.ok) throw new Error('HTTP ' + (response?.status || '?'));
           const data = await response.json();
           replyText = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Perdona, se ha cortado un segundo, ¿qué decías?';
         }
@@ -1229,8 +1236,11 @@
     function handleFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
+      const isImage = file.type.startsWith('image/');
+      if (isImage && file.size > MAX_IMAGE_BYTES) { alert('⚠️ Imagen demasiado grande (máx 5 MB).'); e.target.value = ''; return; }
+      if (!isImage && file.size > MAX_TEXT_BYTES) { alert('⚠️ Archivo demasiado grande (máx 1 MB).'); e.target.value = ''; return; }
       const reader = new FileReader();
-      if (file.type.startsWith('image/')) {
+      if (isImage) {
         reader.onload = (ev) => {
           const base64Data = ev.target.result.split(',')[1];
           attachedFile = { name: file.name, type: 'image', content: base64Data, mimeType: file.type };
@@ -1240,7 +1250,7 @@
         reader.readAsDataURL(file);
       } else {
         reader.onload = (ev) => {
-          attachedFile = { name: file.name, type: 'text', content: ev.target.result };
+          attachedFile = { name: file.name, type: 'text', content: String(ev.target.result).slice(0, MAX_TEXT_BYTES) };
           document.getElementById('file-name-display').innerText = `📄 ${file.name}`;
           document.getElementById('file-preview-bar').classList.remove('hidden');
         };
@@ -1267,112 +1277,125 @@
       const textPart = lastUserTurn.parts.find(p => p.text)?.text || '';
       await executeStreamTurn(textPart, lastUserTurn.parts);
     }
-    function editMessage(btn) {
-      const rawText = decodeURIComponent(btn.getAttribute('data-raw'));
-      document.getElementById('chat-input').value = rawText;
-      document.getElementById('chat-input').focus();
+
+    function buildSmartContext() {
+      if (conversationHistory.length <= 4) return conversationHistory.slice(-4);
+      const firstUser = conversationHistory.find(t => t.role === 'user');
+      const recent = conversationHistory.slice(-3);
+      return firstUser ? [firstUser, ...recent.filter(t => t !== firstUser)] : recent;
     }
 
     async function sendMessage() {
       const input = document.getElementById('chat-input');
+      const sendBtn = document.getElementById('send-btn');
       const text = input.value.trim();
       if (!text && !attachedFile) return;
-      const lowerText = text.toLowerCase();
-      const imageTriggers = ['genera una imagen', 'crea una imagen', 'haz una imagen', 'hazme una imagen', 'dibuja', 'imagen de', 'foto de', 'pinta', 'ilustra'];
-      const wantsImage = imageTriggers.some(trigger => lowerText.includes(trigger));
+      if (sendBtn.disabled) return;
+      sendBtn.disabled = true;
+      try {
+        const lowerText = text.toLowerCase();
+        const imageTriggers = ['genera una imagen', 'crea una imagen', 'haz una imagen', 'hazme una imagen', 'dibuja', 'imagen de', 'foto de', 'pinta', 'ilustra'];
+        const wantsImage = imageTriggers.some(trigger => lowerText.includes(trigger));
 
-      if (wantsImage) {
-        appendMessage('user', text);
-        input.value = '';
-        clearFile();
-        const promptClean = text
-          .replace(/genera una imagen de|crea una imagen de|haz una imagen de|hazme una imagen de|dibuja|imagen de|foto de|pinta|ilustra/gi, '')
-          .trim() || text;
-        const aiBubble = createStreamingAiBubble();
-        const textContainer = aiBubble.querySelector('.ai-text-content');
-        setOrbActive(true);
-        textContainer.innerHTML = `
-          <div class="space-y-3">
-            <p class="text-xs font-mono text-purple-300 animate-pulse">✨ Optimizando prompt fotorrealista HD...</p>
-            <div class="rounded-2xl overflow-hidden border border-purple-400/35 bg-[#0a0c22] shadow-xl max-w-md p-6 text-center">
-              <div class="w-8 h-8 border-2 border-purple-400 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
-              <p class="text-[11px] font-mono text-indigo-200/70">Renderizando con motor de alta calidad...</p>
-            </div>
-          </div>`;
-        let photoPrompt = `${promptClean}, highly detailed professional photography, 8k resolution, photorealistic, studio lighting, sharp focus, DSLR`;
-        if (apiKey) {
-          try {
-            const promptOptimizer = `Translate and expand into a short, expert-level English photorealistic prompt with camera settings and lighting. Reply ONLY with the prompt: "${promptClean}"`;
-            if (isGroqKey(apiKey)) {
-              const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
-                body: JSON.stringify({ model: 'llama-3.1-8b-instant', messages: [{ role: 'user', content: promptOptimizer }], max_tokens: 100 })
-              });
-              const data = await res.json();
-              if (data.choices?.[0]?.message?.content) photoPrompt = data.choices[0].message.content.trim() + ', photorealistic, 8k';
-            }
-          } catch (e) {}
-        }
-        const seed = Math.floor(Math.random() * 999999);
-        const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(photoPrompt)}?model=flux-pro&width=1024&height=1024&enhance=true&seed=${seed}&nologo=true`;
-        const imgTest = new Image();
-        imgTest.src = imageUrl;
-        imgTest.onload = () => {
-          setOrbActive(false);
+        if (wantsImage) {
+          appendMessage('user', text);
+          input.value = '';
+          clearFile();
+          const promptClean = text
+            .replace(/genera una imagen de|crea una imagen de|haz una imagen de|hazme una imagen de|dibuja|imagen de|foto de|pinta|ilustra/gi, '')
+            .trim() || text;
+          const aiBubble = createStreamingAiBubble();
+          const textContainer = aiBubble.querySelector('.ai-text-content');
+          setOrbActive(true);
           textContainer.innerHTML = `
-            <div class="space-y-2">
-              <p class="text-xs font-semibold text-purple-200">Fotografía generada en alta definición:</p>
-              <div class="my-2 rounded-2xl overflow-hidden border border-purple-400/35 bg-[#0a0c22] shadow-xl max-w-md">
-                <img src="${imageUrl}" alt="${escapeHtml(promptClean)}" class="w-full h-auto object-cover" />
-                <div class="px-3 py-2 text-[11px] font-mono text-purple-200 bg-indigo-950/60 flex items-center justify-between gap-2">
-                  <span class="truncate">📷 ${escapeHtml(promptClean)}</span>
-                  <a href="${imageUrl}" target="_blank" class="text-blue-300 hover:text-white underline shrink-0">Abrir HD ↗</a>
-                </div>
+            <div class="space-y-3">
+              <p class="text-xs font-mono text-purple-300 animate-pulse">✨ Optimizando prompt fotorrealista HD...</p>
+              <div class="rounded-2xl overflow-hidden border border-purple-400/35 bg-[#0a0c22] shadow-xl max-w-md p-6 text-center">
+                <div class="w-8 h-8 border-2 border-purple-400 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+                <p class="text-[11px] font-mono text-indigo-200/70">Renderizando con motor de alta calidad...</p>
               </div>
             </div>`;
-          conversationHistory.push({ role: 'user', parts: [{ text }] });
-          conversationHistory.push({ role: 'model', parts: [{ text: `Fotografía generada: ${promptClean}` }] });
-          saveCurrentChat(promptClean);
-        };
-        imgTest.onerror = () => {
-          setOrbActive(false);
-          textContainer.innerHTML = `<span class="text-rose-400 font-mono text-xs">⚠️ No se pudo cargar la imagen realista. Inténtalo de nuevo.</span>`;
-        };
-        return;
-      }
-
-      if (!apiKey) { openCustomizeModal(); return; }
-
-      const currentAttachment = attachedFile;
-      const displayMsg = currentAttachment ? `[${currentAttachment.name}]\n${text}` : text;
-      input.value = '';
-      clearFile();
-      const userParts = [];
-      if (currentAttachment) {
-        if (currentAttachment.type === 'image') {
-          userParts.push({ inlineData: { mimeType: currentAttachment.mimeType, data: currentAttachment.content } });
-          userParts.push({ text: text || 'Analiza esta imagen en detalle.' });
-        } else {
-          userParts.push({ text: `Archivo adjunto "${currentAttachment.name}":\n${currentAttachment.content}\n\nPetición: ${text}` });
+          let photoPrompt = `${promptClean}, highly detailed professional photography, 8k resolution, photorealistic, studio lighting, sharp focus, DSLR`;
+          if (apiKey) {
+            try {
+              const promptOptimizer = `Translate and expand into a short, expert-level English photorealistic prompt with camera settings and lighting. Reply ONLY with the prompt: "${promptClean}"`;
+              if (isGroqKey(apiKey)) {
+                const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+                  body: JSON.stringify({ model: 'llama-3.1-8b-instant', messages: [{ role: 'user', content: promptOptimizer }], max_tokens: 100 })
+                });
+                if (res.ok) {
+                  const data = await res.json();
+                  if (data.choices?.[0]?.message?.content) photoPrompt = data.choices[0].message.content.trim() + ', photorealistic, 8k';
+                }
+              }
+            } catch (e) {}
+          }
+          const seed = Math.floor(Math.random() * 999999);
+          const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(photoPrompt)}?model=flux-pro&width=1024&height=1024&enhance=true&seed=${seed}&nologo=true`;
+          const imgTest = new Image();
+          imgTest.src = imageUrl;
+          imgTest.onload = () => {
+            setOrbActive(false);
+            textContainer.innerHTML = `
+              <div class="space-y-2">
+                <p class="text-xs font-semibold text-purple-200">Fotografía generada en alta definición:</p>
+                <div class="my-2 rounded-2xl overflow-hidden border border-purple-400/35 bg-[#0a0c22] shadow-xl max-w-md">
+                  <img src="${imageUrl}" alt="${escapeHtml(promptClean)}" class="w-full h-auto object-cover" />
+                  <div class="px-3 py-2 text-[11px] font-mono text-purple-200 bg-indigo-950/60 flex items-center justify-between gap-2">
+                    <span class="truncate">📷 ${escapeHtml(promptClean)}</span>
+                    <a href="${imageUrl}" target="_blank" rel="noopener noreferrer" class="text-blue-300 hover:text-white underline shrink-0">Abrir HD ↗</a>
+                  </div>
+                </div>
+              </div>`;
+            conversationHistory.push({ role: 'user', parts: [{ text }] });
+            conversationHistory.push({ role: 'model', parts: [{ text: `Fotografía generada: ${promptClean}` }] });
+            saveCurrentChat(promptClean);
+          };
+          imgTest.onerror = () => {
+            setOrbActive(false);
+            textContainer.innerHTML = `<span class="text-rose-400 font-mono text-xs">⚠️ No se pudo cargar la imagen realista. Inténtalo de nuevo.</span>`;
+          };
+          return;
         }
-      } else {
-        userParts.push({ text });
+
+        if (!apiKey) { openCustomizeModal(); return; }
+
+        const currentAttachment = attachedFile;
+        const displayMsg = currentAttachment ? `[${currentAttachment.name}]\n${text}` : text;
+        input.value = '';
+        clearFile();
+        const userParts = [];
+        if (currentAttachment) {
+          if (currentAttachment.type === 'image') {
+            userParts.push({ inlineData: { mimeType: currentAttachment.mimeType, data: currentAttachment.content } });
+            userParts.push({ text: text || 'Analiza esta imagen en detalle.' });
+          } else {
+            userParts.push({ text: `Archivo adjunto "${currentAttachment.name}":\n${currentAttachment.content}\n\nPetición: ${text}` });
+          }
+        } else {
+          userParts.push({ text });
+        }
+        await executeStreamTurn(displayMsg, userParts, text || currentAttachment?.name);
+      } finally {
+        sendBtn.disabled = false;
       }
-      await executeStreamTurn(displayMsg, userParts, text || currentAttachment?.name);
     }
 
     async function executeStreamTurn(displayMsg, userParts, titleHint) {
       const sendBtn = document.getElementById('send-btn');
       const stopBtn = document.getElementById('stop-btn');
       const startTime = performance.now();
-      
+
       appendMessage('user', displayMsg);
       sendBtn.classList.add('hidden');
       stopBtn.classList.remove('hidden');
       setOrbActive(true);
 
       abortController = new AbortController();
+      const timeoutId = setTimeout(() => { if (abortController) abortController.abort(); }, REQUEST_TIMEOUT_MS);
+
       conversationHistory.push({ role: 'user', parts: userParts });
       saveCurrentChat(titleHint);
 
@@ -1380,122 +1403,135 @@
       const textContainer = aiBubble.querySelector('.ai-text-content');
       const memoryBlock = globalMemories.length ? `\nMEMORIA PERSISTENTE: ${globalMemories.join(' | ')}` : '';
       const systemPrompt = PERSONA_PROMPTS[currentPersona] + memoryBlock + BASE_RULES;
-      
-      const recentContext = conversationHistory.slice(-4); 
+
+      const recentContext = buildSmartContext();
       const latencyBadge = document.getElementById('latency-badge');
       let fullText = '';
 
       let retries = 0;
       const maxRetries = 3;
 
-      while (retries <= maxRetries) {
-        try {
-          if (isGroqKey(apiKey)) {
-            const groqMessages = [
-              { role: 'system', content: systemPrompt },
-              ...recentContext.map(m => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.parts.map(p => p.text || '').join('\n') }))
-            ];
-            const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
-              body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: groqMessages, max_tokens: maxTokens, temperature: 0.75, stream: true }),
-              signal: abortController.signal
-            });
-            
-            if (res.status === 429) throw new Error('RATE_LIMIT');
-            if (!res.ok) throw new Error('Groq HTTP ' + res.status);
-            
-            const reader = res.body.getReader();
-            const decoder = new TextDecoder();
-            let buffer = '';
-            while (true) {
-              const { done, value } = await reader.read();
-              if (done) break;
-              buffer += decoder.decode(value, { stream: true });
-              const lines = buffer.split('\n');
-              buffer = lines.pop();
-              for (const line of lines) {
-                const trimmed = line.trim();
-                if (!trimmed.startsWith('data:')) continue;
-                const payload = trimmed.slice(5).trim();
-                if (payload === '[DONE]') continue;
-                try {
-                  const json = JSON.parse(payload);
-                  const delta = json.choices?.[0]?.delta?.content || '';
-                  if (delta) {
-                    fullText += delta;
-                    textContainer.innerText = fullText;
-                  }
-                } catch (e) {}
-              }
-            }
-          } else {
-            let response = null;
-            for (const model of GEMINI_MODELS) {
-              response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
+      try {
+        while (retries <= maxRetries) {
+          try {
+            if (isGroqKey(apiKey)) {
+              const groqMessages = [
+                { role: 'system', content: systemPrompt },
+                ...recentContext.map(m => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.parts.map(p => p.text || '').join('\n') }))
+              ];
+              const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ 
-                  systemInstruction: { parts: [{ text: systemPrompt }] }, 
-                  contents: recentContext, 
-                  tools: [{ googleSearch: {} }],
-                  generationConfig: { maxOutputTokens: maxTokens, temperature: 0.75 } 
-                }),
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+                body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: groqMessages, max_tokens: maxTokens, temperature: 0.75, stream: true }),
                 signal: abortController.signal
               });
-              if (response.ok) break;
-              if (response.status === 429) {
-                 console.warn("Límite alcanzado en modelo", model);
+
+              if (res.status === 429) throw new Error('RATE_LIMIT');
+              if (!res.ok) throw new Error('Groq HTTP ' + res.status);
+
+              const reader = res.body.getReader();
+              const decoder = new TextDecoder();
+              let buffer = '';
+              while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                buffer += decoder.decode(value, { stream: true });
+                const lines = buffer.split('\n');
+                buffer = lines.pop();
+                for (const line of lines) {
+                  const trimmed = line.trim();
+                  if (!trimmed.startsWith('data:')) continue;
+                  const payload = trimmed.slice(5).trim();
+                  if (payload === '[DONE]') continue;
+                  try {
+                    const json = JSON.parse(payload);
+                    const delta = json.choices?.[0]?.delta?.content || '';
+                    if (delta) {
+                      fullText += delta;
+                      textContainer.innerText = fullText;
+                    }
+                  } catch (e) {}
+                }
               }
-            }
-            
-            if (!response || !response.ok) {
-              if (response && response.status === 429) throw new Error('RATE_LIMIT');
-              throw new Error('Gemini HTTP ' + (response?.status || '?'));
-            }
-            
-            const data = await response.json();
-            fullText = data.candidates?.[0]?.content?.parts?.[0]?.text || '(Sin respuesta)';
-            textContainer.innerText = fullText;
-          }
-          
-          if (latencyBadge) latencyBadge.innerText = Math.round(performance.now() - startTime) + ' ms';
-          break; 
+            } else {
+              let response = null;
+              for (const model of GEMINI_MODELS) {
+                response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                    contents: recentContext,
+                    tools: [{ googleSearch: {} }],
+                    generationConfig: { maxOutputTokens: maxTokens, temperature: 0.75 }
+                  }),
+                  signal: abortController.signal
+                });
+                if (response.ok) break;
+                if (response.status === 429) console.warn("Límite alcanzado en modelo", model);
+              }
 
-        } catch (err) {
-          if (err.name === 'AbortError') {
-             textContainer.innerText = fullText + '\n\n[Generación detenida]';
-             break;
+              if (!response || !response.ok) {
+                if (response && response.status === 429) throw new Error('RATE_LIMIT');
+                throw new Error('Gemini HTTP ' + (response?.status || '?'));
+              }
+
+              const data = await response.json();
+              fullText = data.candidates?.[0]?.content?.parts?.[0]?.text || '(Sin respuesta)';
+              textContainer.innerText = fullText;
+            }
+
+            if (latencyBadge) latencyBadge.innerText = Math.round(performance.now() - startTime) + ' ms';
+            break;
+
+          } catch (err) {
+            if (err.name === 'AbortError') {
+              textContainer.innerText = fullText + '\n\n[Generación detenida]';
+              break;
+            }
+            if (err.message === 'RATE_LIMIT' && retries < maxRetries) {
+              retries++;
+              const waitTime = Math.pow(2, retries) * 1000;
+              textContainer.innerHTML = `<span class="text-amber-400 font-mono text-xs animate-pulse">⚠️ Servidor saturado. Reintentando en ${waitTime/1000}s... (Intento ${retries}/${maxRetries})</span>`;
+              await new Promise(r => setTimeout(r, waitTime));
+              textContainer.innerHTML = '';
+              fullText = '';
+              continue;
+            }
+            textContainer.innerHTML = `<span class="text-rose-400 font-mono text-xs">⚠️ Error: ${escapeHtml(err.message)}<br><br>💡 <b>Truco:</b> Si el error persiste, ve a "Servidor & API Key" y pega una clave gratuita de <b>Groq (gsk_...)</b>. Es ultrarrápida y no tiene estos límites.</span>`;
+            break;
           }
-          
-          if (err.message === 'RATE_LIMIT' && retries < maxRetries) {
-            retries++;
-            const waitTime = Math.pow(2, retries) * 1000;
-            textContainer.innerHTML = `<span class="text-amber-400 font-mono text-xs animate-pulse">⚠️ Servidor saturado. Reintentando en ${waitTime/1000}s... (Intento ${retries}/${maxRetries})</span>`;
-            await new Promise(r => setTimeout(r, waitTime));
-            textContainer.innerHTML = ''; 
-            fullText = '';
-            continue;
-          }
-          
-          textContainer.innerHTML = `<span class="text-rose-400 font-mono text-xs">⚠️ Error: ${escapeHtml(err.message)}<br><br>💡 <b>Truco:</b> Si el error persiste, ve a "Servidor & API Key" y pega una clave gratuita de <b>Groq (gsk_...)</b>. Es ultrarrápida y no tiene estos límites.</span>`;
-          break;
         }
-      }
 
-      textContainer.classList.remove('typing-cursor');
-      
-      if (fullText) {
-        conversationHistory.push({ role: 'model', parts: [{ text: fullText }] });
-        saveCurrentChat(titleHint);
-        document.getElementById('regen-top-btn').classList.remove('hidden');
-        aiBubble.querySelector('.ai-actions').style.opacity = '1';
-      }
+        textContainer.classList.remove('typing-cursor');
 
-      setOrbActive(false);
-      sendBtn.classList.remove('hidden');
-      stopBtn.classList.add('hidden');
-      abortController = null;
+        if (fullText) {
+          conversationHistory.push({ role: 'model', parts: [{ text: fullText }] });
+          saveCurrentChat(titleHint);
+          document.getElementById('regen-top-btn').classList.remove('hidden');
+          aiBubble.querySelector('.ai-actions').style.opacity = '1';
+        }
+      } finally {
+        clearTimeout(timeoutId);
+        setOrbActive(false);
+        sendBtn.classList.remove('hidden');
+        stopBtn.classList.add('hidden');
+        abortController = null;
+      }
+    }
+
+    function safeParseFlashcards(raw) {
+      try {
+        const cleaned = raw.replace(/```json|```/g, '').trim();
+        const start = cleaned.indexOf('[');
+        const end = cleaned.lastIndexOf(']');
+        if (start < 0 || end < 0 || end < start) throw new Error('No se encontró un array JSON válido');
+        const parsed = JSON.parse(cleaned.substring(start, end + 1));
+        if (!Array.isArray(parsed) || parsed.length === 0) throw new Error('El JSON no es un array con tarjetas');
+        return parsed.filter(c => c && typeof c.q === 'string' && typeof c.a === 'string').slice(0, 6);
+      } catch (e) {
+        throw new Error('La IA no devolvió un JSON de tarjetas válido: ' + e.message);
+      }
     }
 
     async function generateFlashcards() {
@@ -1513,6 +1549,7 @@
             headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
             body: JSON.stringify({ model: 'llama-3.1-8b-instant', messages: [{ role: 'user', content: prompt }], max_tokens: 900, temperature: 0.6 })
           });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           raw = data.choices?.[0]?.message?.content || '[]';
         } else {
@@ -1521,17 +1558,16 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 900, temperature: 0.6 } })
           });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           raw = data.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
         }
-        raw = raw.replace(/```json|```/g, '').trim();
-        const start = raw.indexOf('[');
-        const end = raw.lastIndexOf(']');
-        const parsed = JSON.parse(raw.substring(start, end + 1));
+        const parsed = safeParseFlashcards(raw);
+        if (parsed.length < 1) throw new Error('La IA no generó tarjetas válidas');
         masteredCards = new Set();
         document.getElementById('flashcards-score').classList.remove('hidden');
         document.getElementById('mastered-count').innerText = '0';
-        grid.innerHTML = parsed.slice(0, 6).map((c, i) => `
+        grid.innerHTML = parsed.map((c, i) => `
           <div class="perspective">
             <div class="crystal-card rounded-2xl p-4 h-44 cursor-pointer preserve-3d relative" onclick="this.classList.toggle('rotate-y-180')">
               <div class="backface-hidden absolute inset-0 p-4 flex flex-col justify-between">
@@ -1606,7 +1642,7 @@
 
     async function decryptBlob(blob, password) {
       const data = new Uint8Array(await blob.arrayBuffer());
-      if (data.byteLength < 16 + 12 + 16) throw new Error('Archivo .enc inválido o corrupto (demasiado pequeño).');
+      if (data.byteLength < 16 + 12 + 16) throw new Error('Archivo .enc inválido o corrupto.');
       const salt = data.slice(0, 16);
       const iv = data.slice(16, 28);
       const ciphertext = data.slice(28);
@@ -1676,13 +1712,12 @@
         let x = margin;
         for (const p of parts) {
           const useFont = p.bold ? fontBold : font;
-          const size = fontSize;
           const words = p.text.split(' ');
           for (let i = 0; i < words.length; i++) {
             const word = words[i] + (i < words.length - 1 ? ' ' : '');
-            const wWidth = useFont.widthOfTextAtSize(word, size);
+            const wWidth = useFont.widthOfTextAtSize(word, fontSize);
             if (x + wWidth > A4[0] - margin) { x = margin; y -= lineHeight; if (y < margin + 20) { page = pdfDoc.addPage(A4); y = A4[1] - margin; } }
-            page.drawText(word, { x, y, size, font: useFont, color: rgb(0.1, 0.1, 0.15) });
+            page.drawText(word, { x, y, size: fontSize, font: useFont, color: rgb(0.1, 0.1, 0.15) });
             x += wWidth;
           }
         }
@@ -1729,13 +1764,9 @@
 
       let tableRows = [];
       if (rowsRaw) {
-        tableRows = rowsRaw
-          .split('\n')
-          .map(line => line.trim())
-          .filter(Boolean)
-          .map(line => line.split('|').map(cell => cell.trim()));
+        tableRows = rowsRaw.split('\n').map(l => l.trim()).filter(Boolean).map(l => l.split('|').map(c => c.trim()));
       } else if (body) {
-        tableRows = [['Contenido'], ...body.split('\n').map(line => [line])];
+        tableRows = [['Contenido'], ...body.split('\n').map(l => [l])];
       } else {
         tableRows = [['Contenido'], ['(vacío)']];
       }
@@ -1744,16 +1775,13 @@
       const colCount = Math.max(...tableRows.map(r => r.length), 1);
       wsTable['!cols'] = Array.from({ length: colCount }, () => ({ wch: 22 }));
       wsTable['!autofilter'] = {
-        ref: XLSX.utils.encode_range({
-          s: { r: 0, c: 0 },
-          e: { r: Math.max(tableRows.length - 1, 1), c: colCount - 1 }
-        })
+        ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: Math.max(tableRows.length - 1, 1), c: colCount - 1 } })
       };
       wsTable['!freeze'] = { xSplit: 0, ySplit: 1 };
       XLSX.utils.book_append_sheet(wb, wsTable, safeSheetName || 'Tabla');
 
       if (body && rowsRaw) {
-        const wsNotes = XLSX.utils.aoa_to_sheet([['Contenido / Notas'], ...body.split('\n').map(line => [line])]);
+        const wsNotes = XLSX.utils.aoa_to_sheet([['Contenido / Notas'], ...body.split('\n').map(l => [l])]);
         wsNotes['!cols'] = [{ wch: 100 }];
         XLSX.utils.book_append_sheet(wb, wsNotes, 'Notas');
       }
@@ -1762,12 +1790,10 @@
       return new Blob([wbout], { type: 'application/octet-stream' });
     }
 
-    let pendingExportFormat = null;
-
     function exportLastAs(format) {
       pendingExportFormat = format;
-      const titles = { pdf: 'Exportar PDF', docx: 'Exportar Word', xlsx: 'Exportar Excel' };
-      document.getElementById('export-modal-title').innerText = titles[format] || 'Exportar documento';
+      const titles = { pdf: 'EXPORTAR PDF', docx: 'EXPORTAR WORD', xlsx: 'EXPORTAR EXCEL' };
+      document.getElementById('export-view-title').innerText = titles[format] || 'EXPORTAR DOCUMENTO';
       document.getElementById('export-title').value = '';
       document.getElementById('export-author').value = '';
       document.getElementById('export-subject').value = '';
@@ -1776,12 +1802,7 @@
       document.getElementById('export-rows').value = '';
       document.getElementById('export-modal-password').value = '';
       document.getElementById('export-modal-status').innerText = '';
-      document.getElementById('export-modal').classList.remove('hidden');
-    }
-
-    function closeExportModal() {
-      document.getElementById('export-modal').classList.add('hidden');
-      pendingExportFormat = null;
+      switchView('export');
     }
 
     async function runExport() {
@@ -1808,12 +1829,7 @@
 
       try {
         const docTitle = title || 'Documento Nexus OS';
-        const fullText = [
-          author ? `Autor: ${author}` : '',
-          subject ? `Asignatura: ${subject}` : '',
-          author || subject ? '' : '',
-          body
-        ].filter(Boolean).join('\n\n');
+        const fullText = [author ? `Autor: ${author}` : '', subject ? `Asignatura: ${subject}` : '', body].filter(Boolean).join('\n\n');
 
         let blob, filename;
         if (pendingExportFormat === 'pdf') {
@@ -1833,14 +1849,14 @@
           blob = await maybeEncryptBlob(blob, password);
           filename += '.enc';
           status.className = 'font-mono text-[11px] text-emerald-400 min-h-[16px]';
-          status.innerText = '✅ Archivo cifrado con AES-256-GCM. Guárdalo con su contraseña.';
+          status.innerText = '✅ Archivo cifrado con AES-256-GCM.';
         } else {
           status.className = 'font-mono text-[11px] text-emerald-400 min-h-[16px]';
           status.innerText = '✅ Documento generado. Descargando...';
         }
 
         downloadBlob(blob, filename);
-        setTimeout(closeExportModal, 800);
+        setTimeout(() => switchView('chat'), 800);
       } catch (err) {
         status.className = 'font-mono text-[11px] text-rose-400 min-h-[16px]';
         status.innerText = '❌ Error: ' + err.message;
