@@ -705,9 +705,9 @@
     }
 
     function showAuthScreen() {
-      document.getElementById('auth-screen').classList.remove('hidden');
-      document.getElementById('app-root').classList.add('hidden');
-    }
+  // Login desactivado: si algo llama a esto, entramos directos
+  restoreSession();
+}
 
     function showApp() {
       document.getElementById('auth-screen').classList.add('hidden');
@@ -788,20 +788,24 @@
     }
 
     function logout() {
-      localStorage.removeItem(SESSION_KEY);
-      currentUser = null;
-      conversationHistory = [];
-      showAuthScreen();
-    }
+  // Login desactivado: "Salir" solo recarga la app como usuario local
+  window.location.reload();
+}
 
     async function restoreSession() {
-      const email = localStorage.getItem(SESSION_KEY);
-      if (!email) { showAuthScreen(); return; }
-      const user = await getUser(email);
-      if (!user) { showAuthScreen(); return; }
-      currentUser = { email };
-      showApp();
+  // Login desactivado: entramos directos como usuario local
+  const email = localStorage.getItem(SESSION_KEY) || 'local@nexus.os';
+  currentUser = { email };
+  localStorage.setItem(SESSION_KEY, email);
+  // Aseguramos que el usuario existe en IndexedDB (sin contraseña real)
+  try {
+    const existing = await getUser(email);
+    if (!existing) {
+      await saveUser({ email, hash: 'local', salt: 'local', createdAt: Date.now() });
     }
+  } catch (e) {}
+  showApp();
+}
 
     function escapeHtml(str) {
       return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
