@@ -976,17 +976,19 @@
       renderSavedChats();
     }
 
-    function renderSavedChats() {
-      const list = document.getElementById('saved-chats-list');
-      if (!list) return;
-      if (!chats.length) { list.innerHTML = '<p class="font-mono text-[10px] text-indigo-300/40 text-center py-3">Sin sesiones aún.</p>'; return; }
-      list.innerHTML = chats.map(c => `
-        <button onclick="loadChat(${c.id})" class="w-full text-left crystal-card hover:border-purple-400/50 rounded-lg px-2.5 py-1.5 transition">
-          <p class="text-[11px] font-medium text-white truncate">${escapeHtml(c.title)}</p>
-          <p class="font-mono text-[9px] text-indigo-300/50">${new Date(c.updatedAt).toLocaleString('es-ES')}</p>
-        </button>
-      `).join('');
-    }
+   function deleteChat(id, event) {
+  if (event) event.stopPropagation();
+  const chat = chats.find(c => c.id === id);
+  if (!chat) return;
+  if (!confirm(`¿Eliminar la conversación "${chat.title}"?\n\nEsta acción no se puede deshacer.`)) return;
+  chats = chats.filter(c => c.id !== id);
+  localStorage.setItem('nexus_full_chats', JSON.stringify(chats));
+  // Si el chat borrado era el activo, creamos uno nuevo
+  if (currentChatId === id) {
+    startNewChat();
+  }
+  renderSavedChats();
+}
 
     function loadChat(id) {
       const chat = chats.find(c => c.id === id);
