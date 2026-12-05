@@ -976,19 +976,35 @@
       renderSavedChats();
     }
 
-   function deleteChat(id, event) {
-  if (event) event.stopPropagation();
-  const chat = chats.find(c => c.id === id);
-  if (!chat) return;
-  if (!confirm(`¿Eliminar la conversación "${chat.title}"?\n\nEsta acción no se puede deshacer.`)) return;
-  chats = chats.filter(c => c.id !== id);
-  localStorage.setItem('nexus_full_chats', JSON.stringify(chats));
-  // Si el chat borrado era el activo, creamos uno nuevo
-  if (currentChatId === id) {
-    startNewChat();
-  }
-  renderSavedChats();
-}
+    // ⬇️ ÚNICO CAMBIO: botón ✕ para eliminar cada conversación
+    function renderSavedChats() {
+      const list = document.getElementById('saved-chats-list');
+      if (!list) return;
+      if (!chats.length) { list.innerHTML = '<p class="font-mono text-[10px] text-indigo-300/40 text-center py-3">Sin sesiones aún.</p>'; return; }
+      list.innerHTML = chats.map(c => `
+        <div class="flex items-center gap-1 group">
+          <button onclick="loadChat(${c.id})" class="flex-1 text-left crystal-card hover:border-purple-400/50 rounded-lg px-2.5 py-1.5 transition min-w-0">
+            <p class="text-[11px] font-medium text-white truncate">${escapeHtml(c.title)}</p>
+            <p class="font-mono text-[9px] text-indigo-300/50">${new Date(c.updatedAt).toLocaleString('es-ES')}</p>
+          </button>
+          <button onclick="deleteChat(${c.id}, event)" title="Eliminar esta conversación" class="shrink-0 w-6 h-6 flex items-center justify-center rounded-md text-indigo-300/50 hover:text-rose-400 hover:bg-rose-500/15 transition opacity-0 group-hover:opacity-100 focus:opacity-100">✕</button>
+        </div>
+      `).join('');
+    }
+
+    // ⬇️ NUEVA función para eliminar una conversación
+    function deleteChat(id, event) {
+      if (event) event.stopPropagation();
+      const chat = chats.find(c => c.id === id);
+      if (!chat) return;
+      if (!confirm(`¿Eliminar la conversación "${chat.title}"?\n\nEsta acción no se puede deshacer.`)) return;
+      chats = chats.filter(c => c.id !== id);
+      localStorage.setItem('nexus_full_chats', JSON.stringify(chats));
+      if (currentChatId === id) {
+        startNewChat();
+      }
+      renderSavedChats();
+    }
 
     function loadChat(id) {
       const chat = chats.find(c => c.id === id);
