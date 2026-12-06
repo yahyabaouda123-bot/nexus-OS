@@ -179,6 +179,9 @@
         <button onclick="switchView('review')" id="nav-review" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-indigo-200/70 hover:bg-white/5 hover:text-white transition">
           <span class="flex items-center gap-2.5">⭐ Enviar Reseña</span>
         </button>
+        <button onclick="switchView('plans')" id="nav-plans" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-indigo-200/70 hover:bg-white/5 hover:text-white transition">
+          <span class="flex items-center gap-2.5">💳 Planes y Suscripción</span>
+        </button>
       </nav>
 
       <div class="pt-3 border-t border-indigo-300/15 space-y-2">
@@ -268,7 +271,7 @@
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <span id="trial-badge" class="font-mono text-[11px] px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-200 border border-purple-300/30 transition">PRUEBA: 15 DÍAS</span>
+        <button onclick="switchView('plans')" id="trial-badge" class="font-mono text-[11px] px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-200 border border-purple-300/30 transition hover:bg-purple-500/30">PRUEBA: 15 DÍAS</button>
         <button onclick="toggleTheme()" id="theme-toggle-btn" title="Cambiar entre tema oscuro y tema claro de cristal" class="font-mono text-[11px] px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-indigo-100 border border-indigo-300/25 transition">
           ☀️ CLARO
         </button>
@@ -463,36 +466,76 @@
           <button id="export-modal-btn" onclick="runExport()" class="flex-1 py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl">Generar y descargar</button>
           <button onclick="switchView('chat')" class="px-5 py-3 crystal-card hover:border-purple-400/50 text-indigo-100 font-mono text-xs uppercase rounded-xl transition">Cancelar</button>
         </div>
+      </div>
+    </section>
 
-        <!-- PLANES DE PRECIOS (visible para el cliente) -->
-        <div class="border-t border-indigo-300/15 pt-4 space-y-3">
-          <h3 class="font-display text-sm font-bold text-white tracking-wide">PLANES DISPONIBLES</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="crystal-card p-4 rounded-2xl border border-purple-300/30">
-              <p class="font-mono text-[10px] text-purple-300 uppercase">Plan Básico</p>
-              <p class="font-display text-2xl font-bold text-white mt-1">10 €<span class="text-xs font-normal text-indigo-300">/mes</span></p>
-              <ul class="mt-2 space-y-1 text-xs text-indigo-100/80">
-                <li>✅ Chat IA ultrarrápido</li>
-                <li>✅ PDF, Word y Excel profesionales</li>
-                <li>✅ Flashcards 3D</li>
-                <li>✅ Voz en vivo</li>
-                <li>✅ Todo local y cifrado</li>
-              </ul>
-            </div>
-            <div class="crystal-card p-4 rounded-2xl border-2 border-purple-400/60 relative">
-              <span class="absolute -top-2 right-3 bg-purple-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">RECOMENDADO</span>
-              <p class="font-mono text-[10px] text-purple-300 uppercase">Plan Pro</p>
-              <p class="font-display text-2xl font-bold text-white mt-1">15 €<span class="text-xs font-normal text-indigo-300">/mes</span></p>
-              <ul class="mt-2 space-y-1 text-xs text-indigo-100/80">
-                <li>✅ Todo lo del Básico</li>
-                <li>✅ Plantillas de documentos</li>
-                <li>✅ Historial de documentos</li>
-                <li>✅ Exportar conversaciones a PDF/Word</li>
-                <li>✅ Soporte prioritario</li>
-              </ul>
-            </div>
+    <section id="view-plans" class="hidden flex-1 overflow-y-auto p-6 relative z-10">
+      <div class="max-w-3xl mx-auto space-y-5">
+        <div class="border-b border-indigo-300/15 pb-4">
+          <h2 class="font-display text-lg font-bold text-white tracking-wide">PLANES Y SUSCRIPCIÓN</h2>
+          <p class="text-xs text-indigo-200/75 mt-1">Elige el plan que mejor se adapte a tu trabajo. Precio blindado para clientes fundadores.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="crystal-card p-5 rounded-2xl border border-purple-300/30 flex flex-col">
+            <p class="font-mono text-[10px] text-purple-300 uppercase">Plan Básico</p>
+            <p class="font-display text-3xl font-bold text-white mt-1">10 €<span class="text-sm font-normal text-indigo-300">/mes</span></p>
+            <p class="text-xs text-indigo-200/70 mt-2 mb-4">Para uso personal y profesional básico.</p>
+            <ul class="space-y-2 text-sm text-indigo-100/90 flex-1">
+              <li class="flex items-start gap-2">✅ Chat IA ultrarrápido</li>
+              <li class="flex items-start gap-2">✅ Generación de PDF, Word y Excel profesionales</li>
+              <li class="flex items-start gap-2">✅ Flashcards 3D para estudiar</li>
+              <li class="flex items-start gap-2">✅ Conversación por voz en vivo</li>
+              <li class="flex items-start gap-2">✅ Memoria persistente</li>
+              <li class="flex items-start gap-2">✅ Exportación cifrada AES-256</li>
+              <li class="flex items-start gap-2">✅ Todo local, sin nube</li>
+            </ul>
+            <button onclick="openPlanForm('basico')" class="w-full mt-4 py-2.5 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl transition">Solicitar Plan Básico</button>
           </div>
-          <p class="text-[10px] text-indigo-200/60 text-center mt-2">Precio blindado para clientes fundadores: 10 €/mes de por vida. Los nuevos clientes acceden a estos planes.</p>
+
+          <div class="crystal-card p-5 rounded-2xl border-2 border-purple-400/60 relative flex flex-col">
+            <span class="absolute -top-2 right-3 bg-purple-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">RECOMENDADO</span>
+            <p class="font-mono text-[10px] text-purple-300 uppercase">Plan Pro</p>
+            <p class="font-display text-3xl font-bold text-white mt-1">15 €<span class="text-sm font-normal text-indigo-300">/mes</span></p>
+            <p class="text-xs text-indigo-200/70 mt-2 mb-4">Para profesionales que necesitan más.</p>
+            <ul class="space-y-2 text-sm text-indigo-100/90 flex-1">
+              <li class="flex items-start gap-2">✅ Todo lo del Plan Básico</li>
+              <li class="flex items-start gap-2">✅ Plantillas de documentos (informe, carta, presupuesto)</li>
+              <li class="flex items-start gap-2">✅ Historial de documentos generados</li>
+              <li class="flex items-start gap-2">✅ Exportar conversaciones a PDF/Word</li>
+              <li class="flex items-start gap-2">✅ Soporte prioritario</li>
+              <li class="flex items-start gap-2">✅ Acceso anticipado a nuevas funciones</li>
+            </ul>
+            <button onclick="openPlanForm('pro')" class="w-full mt-4 py-2.5 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl transition">Solicitar Plan Pro</button>
+          </div>
+        </div>
+
+        <div class="crystal-card p-4 rounded-xl border border-emerald-400/30 bg-emerald-500/5">
+          <p class="text-xs text-emerald-200 font-mono">🔒 PRECIO BLINDADO PARA CLIENTES FUNDADORES: 10 €/mes de por vida. Los nuevos clientes acceden a los planes mostrados arriba.</p>
+        </div>
+
+        <div id="plan-form-container" class="hidden">
+          <div class="crystal-card p-6 rounded-2xl space-y-4 mt-4">
+            <h3 id="plan-form-title" class="font-display text-sm font-bold text-white tracking-wide">SOLICITAR PLAN</h3>
+            <p class="text-xs text-indigo-200/70">Rellena tus datos y nos pondremos en contacto contigo para gestionar el pago y la activación.</p>
+            <form action="https://formspree.io/f/xppdeezd" method="POST" class="space-y-3">
+              <input type="hidden" name="plan" id="plan-hidden-input" value="" />
+              <div>
+                <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Nombre</label>
+                <input type="text" name="nombre" required placeholder="Tu nombre" class="w-full bg-indigo-950/70 border border-indigo-300/25 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-purple-400" />
+              </div>
+              <div>
+                <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Apellidos</label>
+                <input type="text" name="apellidos" required placeholder="Tus apellidos" class="w-full bg-indigo-950/70 border border-indigo-300/25 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-purple-400" />
+              </div>
+              <div>
+                <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Correo electrónico</label>
+                <input type="email" name="email" required placeholder="tu@email.com" class="w-full bg-indigo-950/70 border border-indigo-300/25 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-purple-400" />
+              </div>
+              <p id="plan-form-status" class="font-mono text-[11px] text-indigo-300/70 min-h-[16px]"></p>
+              <button type="submit" class="w-full py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl">Enviar solicitud</button>
+            </form>
+          </div>
         </div>
       </div>
     </section>
@@ -696,13 +739,13 @@
       if (!badge) return;
       const status = getAccessStatus();
       if (status.mode === 'paid') {
-        badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 transition';
+        badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 transition hover:bg-emerald-500/30';
         badge.innerText = `✅ ACTIVO: ${status.daysLeft} DÍA${status.daysLeft === 1 ? '' : 'S'}`;
       } else if (status.expired) {
-        badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-200 border border-rose-400/40 transition';
+        badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-200 border border-rose-400/40 transition hover:bg-rose-500/30';
         badge.innerText = '⚠️ PRUEBA CADUCADA — CONTACTA PARA PAGAR';
       } else {
-        badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-200 border border-purple-300/30 transition';
+        badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-200 border border-purple-300/30 transition hover:bg-purple-500/30';
         badge.innerText = `PRUEBA: ${status.daysLeft} DÍA${status.daysLeft === 1 ? '' : 'S'}`;
       }
       return status;
@@ -810,7 +853,7 @@
       }
     }
 
-    // ===== RESTO DEL SISTEMA (sin login, usuario local) =====
+    // ===== RESTO DEL SISTEMA =====
     function showApp() {
       document.getElementById('app-root').classList.remove('hidden');
       if (currentUser) {
@@ -911,7 +954,7 @@
     }
 
     function switchView(view) {
-      ['chat', 'flashcards', 'memory', 'library', 'review', 'export'].forEach(v => {
+      ['chat', 'flashcards', 'memory', 'library', 'review', 'export', 'plans'].forEach(v => {
         const el = document.getElementById('view-' + v);
         const nav = document.getElementById('nav-' + v);
         if (el) el.classList.add('hidden');
@@ -921,6 +964,21 @@
       const targetNav = document.getElementById('nav-' + view);
       if (targetView) targetView.classList.remove('hidden');
       if (targetNav) targetNav.className = 'nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-blue-500/25 to-purple-500/25 text-white border border-purple-300/30 transition';
+      if (view === 'plans') {
+        document.getElementById('plan-form-container').classList.add('hidden');
+      }
+    }
+
+    function openPlanForm(plan) {
+      const container = document.getElementById('plan-form-container');
+      const title = document.getElementById('plan-form-title');
+      const hidden = document.getElementById('plan-hidden-input');
+      const planName = plan === 'pro' ? 'Plan Pro (15 €/mes)' : 'Plan Básico (10 €/mes)';
+      title.innerText = 'SOLICITAR ' + planName.toUpperCase();
+      hidden.value = planName;
+      document.getElementById('plan-form-status').innerText = '';
+      container.classList.remove('hidden');
+      container.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
     function showWelcomeMessage() {
@@ -1747,7 +1805,6 @@
       const { PDFDocument, rgb } = PDFLib;
       const pdfDoc = await PDFDocument.create();
       
-      // Fuente profesional con soporte completo de español
       pdfDoc.registerFontkit(fontkit);
       const fontUrl = 'https://pdf-lib.js.org/assets/ubuntu/Ubuntu-R.ttf';
       const fontBytes = await fetch(fontUrl).then(res => res.arrayBuffer());
