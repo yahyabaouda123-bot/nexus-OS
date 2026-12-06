@@ -13,7 +13,7 @@
                  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
                  font-src https://fonts.gstatic.com;
                  img-src 'self' data: blob: https:;
-                 connect-src 'self' https://api.groq.com https://generativelanguage.googleapis.com https://image.pollinations.ai https://formspree.io;
+                 connect-src 'self' https://api.groq.com https://nexus-proxy.nexus-os-proxy.workers.dev https://image.pollinations.ai https://formspree.io;
                  frame-src 'self' blob: data:;" />
 
   <title>NEXUS OS // Hyper-Speed Crystal Edition</title>
@@ -579,6 +579,7 @@
   <script>
     // ===== CONFIGURACIÓN =====
     const ACTIVATION_SECRET = 'NEXUS-OS-2026-SECRET-KEY-CAMBIAME';
+    const WORKER_BASE = 'https://nexus-proxy.nexus-os-proxy.workers.dev';
 
     // ===== ESTADO =====
     let currentChatId = Date.now();
@@ -1205,7 +1206,7 @@
         } else {
           let response = null;
           for (const model of GEMINI_MODELS) {
-            response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
+            response = await fetch(`${WORKER_BASE}/v1beta/models/${model}:generateContent`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ systemInstruction: { parts: [{ text: systemPrompt }] }, contents: recentContext, generationConfig: { maxOutputTokens: 250, temperature: 0.85 } })
@@ -1371,7 +1372,7 @@
           return;
         }
 
-        if (!apiKey) { openCustomizeModal(); return; }
+        if (!apiKey && !WORKER_BASE) { openCustomizeModal(); return; }
 
         const currentAttachment = attachedFile;
         const displayMsg = currentAttachment ? `[${currentAttachment.name}]\n${text}` : text;
@@ -1467,7 +1468,7 @@
             } else {
               let response = null;
               for (const model of GEMINI_MODELS) {
-                response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`, {
+                response = await fetch(`${WORKER_BASE}/v1beta/models/${model}:generateContent`, {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({
@@ -1547,7 +1548,7 @@
 
     async function generateFlashcards() {
       if (await blockIfExpired()) return;
-      if (!apiKey) { openCustomizeModal(); return; }
+      if (!apiKey && !WORKER_BASE) { openCustomizeModal(); return; }
       const topic = document.getElementById('flashcard-topic').value.trim();
       if (!topic) return;
       const grid = document.getElementById('flashcards-grid');
@@ -1565,7 +1566,7 @@
           const data = await res.json();
           raw = data.choices?.[0]?.message?.content || '[]';
         } else {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODELS[0]}:generateContent?key=${apiKey}`, {
+          const res = await fetch(`${WORKER_BASE}/v1beta/models/${GEMINI_MODELS[0]}:generateContent`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 900, temperature: 0.6 } })
@@ -1701,7 +1702,6 @@
       });
     }
 
-    // ===== MEJORAS EN DOCUMENTOS =====
     function parseTableRows(rowsRaw) {
       if (!rowsRaw) return [];
       return rowsRaw
@@ -1723,12 +1723,10 @@
       let page = pdfDoc.addPage(A4);
       let y = A4[1] - margin;
 
-      // Título
       const docTitle = title || 'Documento';
       page.drawText(docTitle, { x: margin, y, size: 18, font: fontBold, color: rgb(0.15, 0.15, 0.2) });
       y -= 24;
 
-      // Metadatos (solo si el cliente los ha rellenado)
       const metaLines = [];
       if (meta.author) metaLines.push(`Autor: ${meta.author}`);
       if (meta.subject) metaLines.push(`Asignatura: ${meta.subject}`);
@@ -1737,11 +1735,9 @@
         y -= 18;
       }
 
-      // Línea separadora
       page.drawLine({ start: { x: margin, y }, end: { x: A4[0] - margin, y }, thickness: 1, color: rgb(0.6, 0.6, 0.6) });
       y -= 20;
 
-      // Tabla real si hay filas
       const tableRows = parseTableRows(meta.rowsRaw || '');
       if (tableRows.length > 0) {
         const colCount = Math.max(...tableRows.map(r => r.length), 1);
@@ -1753,7 +1749,6 @@
           for (let c = 0; c < colCount; c++) {
             const cellText = row[c] || '';
             const cellFont = isHeader ? fontBold : font;
-            // Fondo de cabecera
             if (isHeader) {
               page.drawRectangle({
                 x: margin + c * colWidth,
@@ -1779,7 +1774,6 @@
         y -= 10;
       }
 
-      // Contenido libre
       if (text) {
         const lines = parseMarkdownLite(text);
         for (const parts of lines) {
@@ -1809,7 +1803,6 @@
       const tableRows = parseTableRows(meta.rowsRaw || '');
       const children = [];
 
-      // Título
       const docTitle = title || 'Documento';
       children.push(new Paragraph({
         children: [new TextRun({ text: docTitle, bold: true, size: 36, color: '1F2937' })],
@@ -1817,7 +1810,6 @@
         spacing: { after: 200 }
       }));
 
-      // Metadatos
       const metaLines = [];
       if (meta.author) metaLines.push(`Autor: ${meta.author}`);
       if (meta.subject) metaLines.push(`Asignatura: ${meta.subject}`);
@@ -1828,7 +1820,6 @@
         }));
       }
 
-      // Tabla real
       if (tableRows.length > 0) {
         const headerRow = new TableRow({
           tableHeader: true,
@@ -1859,7 +1850,6 @@
         children.push(new Paragraph({ text: '', spacing: { after: 200 } }));
       }
 
-      // Contenido libre
       if (text) {
         const lines = parseMarkdownLite(text);
         for (const parts of lines) {
@@ -1872,74 +1862,72 @@
       return await Packer.toBlob(doc);
     }
 
-   function generateXlsx({ title, author, subject, body, rowsRaw, sheetName }) {
-  const wb = XLSX.utils.book_new();
-  const safeSheetName = (sheetName || title || 'Hoja1').slice(0, 28).replace(/[\\/?*\[\]:]/g, '_') || 'Hoja1';
+    function generateXlsx({ title, author, subject, body, rowsRaw, sheetName }) {
+      const wb = XLSX.utils.book_new();
+      const safeSheetName = (sheetName || title || 'Hoja1').slice(0, 28).replace(/[\\/?*\[\]:]/g, '_') || 'Hoja1';
 
-  const tableRows = parseTableRows(rowsRaw);
+      const tableRows = parseTableRows(rowsRaw);
 
-  // Si hay filas de tabla, generamos tabla real con cabecera
-  if (tableRows.length > 0) {
-    const wsTable = XLSX.utils.aoa_to_sheet(tableRows);
-    const colCount = Math.max(...tableRows.map(r => r.length), 1);
-    wsTable['!cols'] = Array.from({ length: colCount }, (_, c) => {
-      const maxLen = Math.max(...tableRows.map(r => (r[c] || '').length), 10);
-      return { wch: Math.min(Math.max(maxLen + 2, 12), 60) };
-    });
-
-    const headerStyle = {
-      font: { bold: true, color: { rgb: 'FFFFFF' }, sz: 12 },
-      fill: { fgColor: { rgb: '4C1D95' } },
-      alignment: { horizontal: 'center', vertical: 'center' },
-      border: {
-        top: { style: 'thin', color: { rgb: 'CCCCCC' } },
-        bottom: { style: 'thin', color: { rgb: 'CCCCCC' } },
-        left: { style: 'thin', color: { rgb: 'CCCCCC' } },
-        right: { style: 'thin', color: { rgb: 'CCCCCC' } }
+      let tableData = [];
+      if (tableRows.length > 0) {
+        tableData = tableRows;
+      } else if (body) {
+        tableData = [['Contenido'], ...body.split('\n').map(l => [l])];
+      } else {
+        tableData = [['Contenido'], ['(vacío)']];
       }
-    };
-    const cellStyle = {
-      alignment: { vertical: 'top', wrapText: true },
-      border: {
-        top: { style: 'thin', color: { rgb: 'DDDDDD' } },
-        bottom: { style: 'thin', color: { rgb: 'DDDDDD' } },
-        left: { style: 'thin', color: { rgb: 'DDDDDD' } },
-        right: { style: 'thin', color: { rgb: 'DDDDDD' } }
-      }
-    };
 
-    const range = XLSX.utils.decode_range(wsTable['!ref']);
-    for (let R = range.s.r; R <= range.e.r; R++) {
-      for (let C = range.s.c; C <= range.e.c; C++) {
-        const cellAddr = XLSX.utils.encode_cell({ r: R, c: C });
-        if (!wsTable[cellAddr]) wsTable[cellAddr] = { t: 's', v: '' };
-        wsTable[cellAddr].s = R === 0 ? headerStyle : cellStyle;
-      }
-    }
+      const wsTable = XLSX.utils.aoa_to_sheet(tableData);
 
-    if (tableRows.length > 1) {
-      wsTable['!autofilter'] = {
-        ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: tableRows.length - 1, c: colCount - 1 } })
+      const colCount = Math.max(...tableData.map(r => r.length), 1);
+      wsTable['!cols'] = Array.from({ length: colCount }, (_, c) => {
+        const maxLen = Math.max(...tableData.map(r => (r[c] || '').length), 10);
+        return { wch: Math.min(Math.max(maxLen + 2, 12), 60) };
+      });
+
+      const headerStyle = {
+        font: { bold: true, color: { rgb: 'FFFFFF' }, sz: 12 },
+        fill: { fgColor: { rgb: '4C1D95' } },
+        alignment: { horizontal: 'center', vertical: 'center' },
+        border: {
+          top: { style: 'thin', color: { rgb: 'CCCCCC' } },
+          bottom: { style: 'thin', color: { rgb: 'CCCCCC' } },
+          left: { style: 'thin', color: { rgb: 'CCCCCC' } },
+          right: { style: 'thin', color: { rgb: 'CCCCCC' } }
+        }
       };
-      wsTable['!freeze'] = { xSplit: 0, ySplit: 1 };
+      const cellStyle = {
+        alignment: { vertical: 'top', wrapText: true },
+        border: {
+          top: { style: 'thin', color: { rgb: 'DDDDDD' } },
+          bottom: { style: 'thin', color: { rgb: 'DDDDDD' } },
+          left: { style: 'thin', color: { rgb: 'DDDDDD' } },
+          right: { style: 'thin', color: { rgb: 'DDDDDD' } }
+        }
+      };
+
+      const range = XLSX.utils.decode_range(wsTable['!ref']);
+      for (let R = range.s.r; R <= range.e.r; R++) {
+        for (let C = range.s.c; C <= range.e.c; C++) {
+          const cellAddr = XLSX.utils.encode_cell({ r: R, c: C });
+          if (!wsTable[cellAddr]) wsTable[cellAddr] = { t: 's', v: '' };
+          wsTable[cellAddr].s = R === 0 ? headerStyle : cellStyle;
+        }
+      }
+
+      if (tableData.length > 1) {
+        wsTable['!autofilter'] = {
+          ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: tableData.length - 1, c: colCount - 1 } })
+        };
+        wsTable['!freeze'] = { xSplit: 0, ySplit: 1 };
+      }
+
+      XLSX.utils.book_append_sheet(wb, wsTable, safeSheetName);
+
+      const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array', cellStyles: true });
+      return new Blob([wbout], { type: 'application/octet-stream' });
     }
 
-    XLSX.utils.book_append_sheet(wb, wsTable, safeSheetName);
-  } else if (body) {
-    // Sin filas de tabla: solo contenido, sin cabecera morada (no es tabla)
-    const bodyRows = body.split('\n').map(l => [l]);
-    const wsBody = XLSX.utils.aoa_to_sheet(bodyRows);
-    wsBody['!cols'] = [{ wch: 100 }];
-    XLSX.utils.book_append_sheet(wb, wsBody, safeSheetName);
-  } else {
-    const wsEmpty = XLSX.utils.aoa_to_sheet([['(vacío)']]);
-    wsEmpty['!cols'] = [{ wch: 40 }];
-    XLSX.utils.book_append_sheet(wb, wsEmpty, safeSheetName);
-  }
-
-  const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array', cellStyles: true });
-  return new Blob([wbout], { type: 'application/octet-stream' });
-}
     async function exportLastAs(format) {
       if (await blockIfExpired()) return;
       pendingExportFormat = format;
