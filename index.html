@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-     <meta http-equiv="Content-Security-Policy"
+  <meta http-equiv="Content-Security-Policy"
         content="default-src 'self';
                  object-src 'none';
                  base-uri 'self';
@@ -13,7 +13,7 @@
                  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com;
                  font-src https://fonts.gstatic.com;
                  img-src 'self' data: blob: https:;
-                 connect-src 'self' https://api.groq.com https://nexus-proxy.nexus-os-proxy.workers.dev https://image.pollinations.ai https://formspree.io https://cdnjs.cloudflare.com https://cdn.jsdelivr.net;
+                 connect-src 'self' https://api.groq.com https://nexus-proxy.nexus-os-proxy.workers.dev https://image.pollinations.ai https://formspree.io https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://pdf-lib.js.org;
                  frame-src 'self' blob: data:;" />
 
   <title>NEXUS OS // Hyper-Speed Crystal Edition</title>
@@ -23,6 +23,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://unpkg.com/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
   <script src="https://unpkg.com/docx@9/dist/index.iife.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 
@@ -461,6 +462,37 @@
         <div class="flex gap-2">
           <button id="export-modal-btn" onclick="runExport()" class="flex-1 py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl">Generar y descargar</button>
           <button onclick="switchView('chat')" class="px-5 py-3 crystal-card hover:border-purple-400/50 text-indigo-100 font-mono text-xs uppercase rounded-xl transition">Cancelar</button>
+        </div>
+
+        <!-- PLANES DE PRECIOS (visible para el cliente) -->
+        <div class="border-t border-indigo-300/15 pt-4 space-y-3">
+          <h3 class="font-display text-sm font-bold text-white tracking-wide">PLANES DISPONIBLES</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="crystal-card p-4 rounded-2xl border border-purple-300/30">
+              <p class="font-mono text-[10px] text-purple-300 uppercase">Plan Básico</p>
+              <p class="font-display text-2xl font-bold text-white mt-1">10 €<span class="text-xs font-normal text-indigo-300">/mes</span></p>
+              <ul class="mt-2 space-y-1 text-xs text-indigo-100/80">
+                <li>✅ Chat IA ultrarrápido</li>
+                <li>✅ PDF, Word y Excel profesionales</li>
+                <li>✅ Flashcards 3D</li>
+                <li>✅ Voz en vivo</li>
+                <li>✅ Todo local y cifrado</li>
+              </ul>
+            </div>
+            <div class="crystal-card p-4 rounded-2xl border-2 border-purple-400/60 relative">
+              <span class="absolute -top-2 right-3 bg-purple-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">RECOMENDADO</span>
+              <p class="font-mono text-[10px] text-purple-300 uppercase">Plan Pro</p>
+              <p class="font-display text-2xl font-bold text-white mt-1">15 €<span class="text-xs font-normal text-indigo-300">/mes</span></p>
+              <ul class="mt-2 space-y-1 text-xs text-indigo-100/80">
+                <li>✅ Todo lo del Básico</li>
+                <li>✅ Plantillas de documentos</li>
+                <li>✅ Historial de documentos</li>
+                <li>✅ Exportar conversaciones a PDF/Word</li>
+                <li>✅ Soporte prioritario</li>
+              </ul>
+            </div>
+          </div>
+          <p class="text-[10px] text-indigo-200/60 text-center mt-2">Precio blindado para clientes fundadores: 10 €/mes de por vida. Los nuevos clientes acceden a estos planes.</p>
         </div>
       </div>
     </section>
@@ -1712,10 +1744,19 @@
     }
 
     async function generatePdf(text, title, meta = {}) {
-      const { PDFDocument, StandardFonts, rgb } = PDFLib;
+      const { PDFDocument, rgb } = PDFLib;
       const pdfDoc = await PDFDocument.create();
-      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
-      const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+      
+      // Fuente profesional con soporte completo de español
+      pdfDoc.registerFontkit(fontkit);
+      const fontUrl = 'https://pdf-lib.js.org/assets/ubuntu/Ubuntu-R.ttf';
+      const fontBytes = await fetch(fontUrl).then(res => res.arrayBuffer());
+      const font = await pdfDoc.embedFont(fontBytes, { subset: true });
+      
+      const fontBoldUrl = 'https://pdf-lib.js.org/assets/ubuntu/Ubuntu-B.ttf';
+      const fontBoldBytes = await fetch(fontBoldUrl).then(res => res.arrayBuffer());
+      const fontBold = await pdfDoc.embedFont(fontBoldBytes, { subset: true });
+
       const A4 = [595.28, 841.89];
       const margin = 50;
       const fontSize = 11;
@@ -1731,7 +1772,7 @@
       if (meta.author) metaLines.push(`Autor: ${meta.author}`);
       if (meta.subject) metaLines.push(`Asignatura: ${meta.subject}`);
       if (metaLines.length) {
-        page.drawText(metaLines.join('  ·  '), { x: margin, y, size: 9, font, color: rgb(0.4, 0.4, 0.4) });
+        page.drawText(metaLines.join('  ·  '), { x: margin, y, size: 9, font: font, color: rgb(0.4, 0.4, 0.4) });
         y -= 18;
       }
 
