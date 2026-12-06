@@ -9,7 +9,7 @@
                  object-src 'none';
                  base-uri 'self';
                  form-action 'self' https://formspree.io;
-                 script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://unpkg.com https://cdn.sheetjs.com;
+                 script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://unpkg.com https://cdn.jsdelivr.net;
                  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
                  font-src https://fonts.gstatic.com;
                  img-src 'self' data: blob: https:;
@@ -24,7 +24,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
   <script src="https://unpkg.com/docx@9/dist/index.iife.js"></script>
-  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 
   <script>
     tailwind.config = {
@@ -578,7 +578,6 @@
 
   <script>
     // ===== CONFIGURACIÓN =====
-    // CAMBIA ESTA CLAVE POR UNA ÚNICA TUYA. Debe ser idéntica en generador.html
     const ACTIVATION_SECRET = 'NEXUS-OS-2026-SECRET-KEY-CAMBIAME';
 
     // ===== ESTADO =====
@@ -976,7 +975,6 @@
       renderSavedChats();
     }
 
-    // ⬇️ ÚNICO CAMBIO: botón ✕ para eliminar cada conversación
     function renderSavedChats() {
       const list = document.getElementById('saved-chats-list');
       if (!list) return;
@@ -992,7 +990,6 @@
       `).join('');
     }
 
-    // ⬇️ NUEVA función para eliminar una conversación
     function deleteChat(id, event) {
       if (event) event.stopPropagation();
       const chat = chats.find(c => c.id === id);
@@ -1704,7 +1701,17 @@
       });
     }
 
-    async function generatePdf(text, title = 'Documento Nexus OS') {
+    // ===== MEJORAS EN DOCUMENTOS =====
+    function parseTableRows(rowsRaw) {
+      if (!rowsRaw) return [];
+      return rowsRaw
+        .split('\n')
+        .map(l => l.trim())
+        .filter(Boolean)
+        .map(l => l.split('|').map(c => c.trim()));
+    }
+
+    async function generatePdf(text, title, meta = {}) {
       const { PDFDocument, StandardFonts, rgb } = PDFLib;
       const pdfDoc = await PDFDocument.create();
       const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
@@ -1716,95 +1723,223 @@
       let page = pdfDoc.addPage(A4);
       let y = A4[1] - margin;
 
-      page.drawText(title, { x: margin, y, size: 18, font: fontBold, color: rgb(0.25, 0.15, 0.6) });
-      y -= 30;
-      page.drawLine({ start: { x: margin, y }, end: { x: A4[0] - margin, y }, thickness: 1, color: rgb(0.6, 0.4, 0.9) });
+      // Título
+      const docTitle = title || 'Documento';
+      page.drawText(docTitle, { x: margin, y, size: 18, font: fontBold, color: rgb(0.15, 0.15, 0.2) });
+      y -= 24;
+
+      // Metadatos (solo si el cliente los ha rellenado)
+      const metaLines = [];
+      if (meta.author) metaLines.push(`Autor: ${meta.author}`);
+      if (meta.subject) metaLines.push(`Asignatura: ${meta.subject}`);
+      if (metaLines.length) {
+        page.drawText(metaLines.join('  ·  '), { x: margin, y, size: 9, font, color: rgb(0.4, 0.4, 0.4) });
+        y -= 18;
+      }
+
+      // Línea separadora
+      page.drawLine({ start: { x: margin, y }, end: { x: A4[0] - margin, y }, thickness: 1, color: rgb(0.6, 0.6, 0.6) });
       y -= 20;
 
-      const lines = parseMarkdownLite(text);
-      for (const parts of lines) {
-        if (y < margin + 20) { page = pdfDoc.addPage(A4); y = A4[1] - margin; }
-        let x = margin;
-        for (const p of parts) {
-          const useFont = p.bold ? fontBold : font;
-          const words = p.text.split(' ');
-          for (let i = 0; i < words.length; i++) {
-            const word = words[i] + (i < words.length - 1 ? ' ' : '');
-            const wWidth = useFont.widthOfTextAtSize(word, fontSize);
-            if (x + wWidth > A4[0] - margin) { x = margin; y -= lineHeight; if (y < margin + 20) { page = pdfDoc.addPage(A4); y = A4[1] - margin; } }
-            page.drawText(word, { x, y, size: fontSize, font: useFont, color: rgb(0.1, 0.1, 0.15) });
-            x += wWidth;
+      // Tabla real si hay filas
+      const tableRows = parseTableRows(meta.rowsRaw || '');
+      if (tableRows.length > 0) {
+        const colCount = Math.max(...tableRows.map(r => r.length), 1);
+        const colWidth = (A4[0] - margin * 2) / colCount;
+        for (let r = 0; r < tableRows.length; r++) {
+          const row = tableRows[r];
+          if (y < margin + 20) { page = pdfDoc.addPage(A4); y = A4[1] - margin; }
+          const isHeader = r === 0;
+          for (let c = 0; c < colCount; c++) {
+            const cellText = row[c] || '';
+            const cellFont = isHeader ? fontBold : font;
+            // Fondo de cabecera
+            if (isHeader) {
+              page.drawRectangle({
+                x: margin + c * colWidth,
+                y: y - 14,
+                width: colWidth,
+                height: 16,
+                color: rgb(0.92, 0.92, 0.96),
+                borderColor: rgb(0.75, 0.75, 0.8),
+                borderWidth: 0.5
+              });
+            }
+            page.drawText(cellText, {
+              x: margin + c * colWidth + 4,
+              y: y - 10,
+              size: 9,
+              font: cellFont,
+              color: rgb(0.1, 0.1, 0.15),
+              maxWidth: colWidth - 8
+            });
           }
+          y -= 18;
         }
-        y -= lineHeight;
+        y -= 10;
       }
+
+      // Contenido libre
+      if (text) {
+        const lines = parseMarkdownLite(text);
+        for (const parts of lines) {
+          if (y < margin + 20) { page = pdfDoc.addPage(A4); y = A4[1] - margin; }
+          let x = margin;
+          for (const p of parts) {
+            const useFont = p.bold ? fontBold : font;
+            const words = p.text.split(' ');
+            for (let i = 0; i < words.length; i++) {
+              const word = words[i] + (i < words.length - 1 ? ' ' : '');
+              const wWidth = useFont.widthOfTextAtSize(word, fontSize);
+              if (x + wWidth > A4[0] - margin) { x = margin; y -= lineHeight; if (y < margin + 20) { page = pdfDoc.addPage(A4); y = A4[1] - margin; } }
+              page.drawText(word, { x, y, size: fontSize, font: useFont, color: rgb(0.1, 0.1, 0.15) });
+              x += wWidth;
+            }
+          }
+          y -= lineHeight;
+        }
+      }
+
       const bytes = await pdfDoc.save();
       return new Blob([bytes], { type: 'application/pdf' });
     }
 
-    async function generateDocx(text, title = 'Documento Nexus OS') {
-      const { Document, Paragraph, TextRun, Packer, HeadingLevel, AlignmentType } = docx;
-      const lines = parseMarkdownLite(text);
-      const children = [
-        new Paragraph({
-          children: [new TextRun({ text: title, bold: true, size: 36, color: '4C1D95' })],
-          heading: HeadingLevel.HEADING_1,
-          alignment: AlignmentType.CENTER,
+    async function generateDocx(text, title, meta = {}) {
+      const { Document, Paragraph, TextRun, Packer, HeadingLevel, AlignmentType, Table, TableRow, TableCell, WidthType, BorderStyle } = docx;
+      const tableRows = parseTableRows(meta.rowsRaw || '');
+      const children = [];
+
+      // Título
+      const docTitle = title || 'Documento';
+      children.push(new Paragraph({
+        children: [new TextRun({ text: docTitle, bold: true, size: 36, color: '1F2937' })],
+        heading: HeadingLevel.HEADING_1,
+        spacing: { after: 200 }
+      }));
+
+      // Metadatos
+      const metaLines = [];
+      if (meta.author) metaLines.push(`Autor: ${meta.author}`);
+      if (meta.subject) metaLines.push(`Asignatura: ${meta.subject}`);
+      if (metaLines.length) {
+        children.push(new Paragraph({
+          children: [new TextRun({ text: metaLines.join('  ·  '), italic: true, size: 20, color: '666666' })],
           spacing: { after: 300 }
-        })
-      ];
-      for (const parts of lines) {
-        const runs = parts.map(p => new TextRun({ text: p.text, bold: p.bold, size: 22 }));
-        children.push(new Paragraph({ children: runs, spacing: { after: 80 } }));
+        }));
       }
+
+      // Tabla real
+      if (tableRows.length > 0) {
+        const headerRow = new TableRow({
+          tableHeader: true,
+          children: tableRows[0].map(cell => new TableCell({
+            children: [new Paragraph({ children: [new TextRun({ text: cell, bold: true, color: 'FFFFFF', size: 22 })], alignment: AlignmentType.CENTER })],
+            shading: { fill: '4C1D95' },
+            width: { size: 100 / tableRows[0].length, type: WidthType.PERCENTAGE }
+          }))
+        });
+        const dataRows = tableRows.slice(1).map(row => new TableRow({
+          children: row.map(cell => new TableCell({
+            children: [new Paragraph({ children: [new TextRun({ text: cell, size: 22 })] })],
+            width: { size: 100 / tableRows[0].length, type: WidthType.PERCENTAGE }
+          }))
+        }));
+        children.push(new Table({
+          rows: [headerRow, ...dataRows],
+          width: { size: 100, type: WidthType.PERCENTAGE },
+          borders: {
+            top: { style: BorderStyle.SINGLE, size: 4, color: 'CCCCCC' },
+            bottom: { style: BorderStyle.SINGLE, size: 4, color: 'CCCCCC' },
+            left: { style: BorderStyle.SINGLE, size: 4, color: 'CCCCCC' },
+            right: { style: BorderStyle.SINGLE, size: 4, color: 'CCCCCC' },
+            insideHorizontal: { style: BorderStyle.SINGLE, size: 2, color: 'DDDDDD' },
+            insideVertical: { style: BorderStyle.SINGLE, size: 2, color: 'DDDDDD' }
+          }
+        }));
+        children.push(new Paragraph({ text: '', spacing: { after: 200 } }));
+      }
+
+      // Contenido libre
+      if (text) {
+        const lines = parseMarkdownLite(text);
+        for (const parts of lines) {
+          const runs = parts.map(p => new TextRun({ text: p.text, bold: p.bold, size: 22 }));
+          children.push(new Paragraph({ children: runs, spacing: { after: 80 } }));
+        }
+      }
+
       const doc = new Document({ sections: [{ children }] });
       return await Packer.toBlob(doc);
     }
 
-    function generateXlsx({ title, author, subject, body, rowsRaw, sheetName }) {
-      const wb = XLSX.utils.book_new();
-      const safeSheetName = (sheetName || title || 'NexusOS').slice(0, 28).replace(/[\\/?*\[\]:]/g, '_');
+   function generateXlsx({ title, author, subject, body, rowsRaw, sheetName }) {
+  const wb = XLSX.utils.book_new();
+  const safeSheetName = (sheetName || title || 'Hoja1').slice(0, 28).replace(/[\\/?*\[\]:]/g, '_') || 'Hoja1';
 
-      const metaRows = [
-        ['Campo', 'Valor'],
-        ['Título', title || ''],
-        ['Autor', author || ''],
-        ['Asignatura', subject || ''],
-        ['Fecha', new Date().toLocaleString('es-ES')],
-        ['Generado por', 'Nexus OS']
-      ];
-      const wsMeta = XLSX.utils.aoa_to_sheet(metaRows);
-      wsMeta['!cols'] = [{ wch: 14 }, { wch: 60 }];
-      XLSX.utils.book_append_sheet(wb, wsMeta, 'Datos');
+  const tableRows = parseTableRows(rowsRaw);
 
-      let tableRows = [];
-      if (rowsRaw) {
-        tableRows = rowsRaw.split('\n').map(l => l.trim()).filter(Boolean).map(l => l.split('|').map(c => c.trim()));
-      } else if (body) {
-        tableRows = [['Contenido'], ...body.split('\n').map(l => [l])];
-      } else {
-        tableRows = [['Contenido'], ['(vacío)']];
+  // Si hay filas de tabla, generamos tabla real con cabecera
+  if (tableRows.length > 0) {
+    const wsTable = XLSX.utils.aoa_to_sheet(tableRows);
+    const colCount = Math.max(...tableRows.map(r => r.length), 1);
+    wsTable['!cols'] = Array.from({ length: colCount }, (_, c) => {
+      const maxLen = Math.max(...tableRows.map(r => (r[c] || '').length), 10);
+      return { wch: Math.min(Math.max(maxLen + 2, 12), 60) };
+    });
+
+    const headerStyle = {
+      font: { bold: true, color: { rgb: 'FFFFFF' }, sz: 12 },
+      fill: { fgColor: { rgb: '4C1D95' } },
+      alignment: { horizontal: 'center', vertical: 'center' },
+      border: {
+        top: { style: 'thin', color: { rgb: 'CCCCCC' } },
+        bottom: { style: 'thin', color: { rgb: 'CCCCCC' } },
+        left: { style: 'thin', color: { rgb: 'CCCCCC' } },
+        right: { style: 'thin', color: { rgb: 'CCCCCC' } }
       }
-
-      const wsTable = XLSX.utils.aoa_to_sheet(tableRows);
-      const colCount = Math.max(...tableRows.map(r => r.length), 1);
-      wsTable['!cols'] = Array.from({ length: colCount }, () => ({ wch: 22 }));
-      wsTable['!autofilter'] = {
-        ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: Math.max(tableRows.length - 1, 1), c: colCount - 1 } })
-      };
-      wsTable['!freeze'] = { xSplit: 0, ySplit: 1 };
-      XLSX.utils.book_append_sheet(wb, wsTable, safeSheetName || 'Tabla');
-
-      if (body && rowsRaw) {
-        const wsNotes = XLSX.utils.aoa_to_sheet([['Contenido / Notas'], ...body.split('\n').map(l => [l])]);
-        wsNotes['!cols'] = [{ wch: 100 }];
-        XLSX.utils.book_append_sheet(wb, wsNotes, 'Notas');
+    };
+    const cellStyle = {
+      alignment: { vertical: 'top', wrapText: true },
+      border: {
+        top: { style: 'thin', color: { rgb: 'DDDDDD' } },
+        bottom: { style: 'thin', color: { rgb: 'DDDDDD' } },
+        left: { style: 'thin', color: { rgb: 'DDDDDD' } },
+        right: { style: 'thin', color: { rgb: 'DDDDDD' } }
       }
+    };
 
-      const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
-      return new Blob([wbout], { type: 'application/octet-stream' });
+    const range = XLSX.utils.decode_range(wsTable['!ref']);
+    for (let R = range.s.r; R <= range.e.r; R++) {
+      for (let C = range.s.c; C <= range.e.c; C++) {
+        const cellAddr = XLSX.utils.encode_cell({ r: R, c: C });
+        if (!wsTable[cellAddr]) wsTable[cellAddr] = { t: 's', v: '' };
+        wsTable[cellAddr].s = R === 0 ? headerStyle : cellStyle;
+      }
     }
 
+    if (tableRows.length > 1) {
+      wsTable['!autofilter'] = {
+        ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: tableRows.length - 1, c: colCount - 1 } })
+      };
+      wsTable['!freeze'] = { xSplit: 0, ySplit: 1 };
+    }
+
+    XLSX.utils.book_append_sheet(wb, wsTable, safeSheetName);
+  } else if (body) {
+    // Sin filas de tabla: solo contenido, sin cabecera morada (no es tabla)
+    const bodyRows = body.split('\n').map(l => [l]);
+    const wsBody = XLSX.utils.aoa_to_sheet(bodyRows);
+    wsBody['!cols'] = [{ wch: 100 }];
+    XLSX.utils.book_append_sheet(wb, wsBody, safeSheetName);
+  } else {
+    const wsEmpty = XLSX.utils.aoa_to_sheet([['(vacío)']]);
+    wsEmpty['!cols'] = [{ wch: 40 }];
+    XLSX.utils.book_append_sheet(wb, wsEmpty, safeSheetName);
+  }
+
+  const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array', cellStyles: true });
+  return new Blob([wbout], { type: 'application/octet-stream' });
+}
     async function exportLastAs(format) {
       if (await blockIfExpired()) return;
       pendingExportFormat = format;
@@ -1844,19 +1979,19 @@
       status.innerText = '⏳ Generando documento...';
 
       try {
-        const docTitle = title || 'Documento Nexus OS';
-        const fullText = [author ? `Autor: ${author}` : '', subject ? `Asignatura: ${subject}` : '', body].filter(Boolean).join('\n\n');
+        const docTitle = title || 'Documento';
+        const fullText = body || '';
 
         let blob, filename;
         if (pendingExportFormat === 'pdf') {
-          blob = await generatePdf(fullText, docTitle);
-          filename = 'nexus-documento.pdf';
+          blob = await generatePdf(fullText, docTitle, { author, subject, rowsRaw });
+          filename = 'documento.pdf';
         } else if (pendingExportFormat === 'docx') {
-          blob = await generateDocx(fullText, docTitle);
-          filename = 'nexus-documento.docx';
+          blob = await generateDocx(fullText, docTitle, { author, subject, rowsRaw });
+          filename = 'documento.docx';
         } else if (pendingExportFormat === 'xlsx') {
           blob = generateXlsx({ title: docTitle, author, subject, body, rowsRaw, sheetName });
-          filename = 'nexus-datos.xlsx';
+          filename = 'documento.xlsx';
         } else {
           throw new Error('Formato no soportado');
         }
@@ -1921,7 +2056,7 @@
           baseName = baseName.replace(/\.[^.]+$/, '') + '.' + ext;
         }
         const blob = new Blob([plaintext], { type: 'application/octet-stream' });
-        downloadBlob(blob, baseName || 'nexus-descifrado.' + ext);
+        downloadBlob(blob, baseName || 'descifrado.' + ext);
         status.className = 'font-mono text-[11px] text-emerald-400 min-h-[16px]';
         status.innerText = `✅ Descifrado correcto. Descargado: ${baseName}`;
       } catch (err) {
