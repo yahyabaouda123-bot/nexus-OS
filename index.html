@@ -271,6 +271,7 @@
         </div>
       </div>
       <div class="flex items-center gap-2">
+        <span id="daily-usage-badge" class="font-mono text-[11px] px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-200 border border-purple-300/30 transition">USO: 0/20</span>
         <button onclick="switchView('plans')" id="trial-badge" class="font-mono text-[11px] px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-200 border border-purple-300/30 transition hover:bg-purple-500/30">PRUEBA: 15 DÍAS</button>
         <button onclick="toggleTheme()" id="theme-toggle-btn" title="Cambiar entre tema oscuro y tema claro de cristal" class="font-mono text-[11px] px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-indigo-100 border border-indigo-300/25 transition">
           ☀️ CLARO
@@ -518,7 +519,7 @@
           <div class="crystal-card p-6 rounded-2xl space-y-4 mt-4">
             <h3 id="plan-form-title" class="font-display text-sm font-bold text-white tracking-wide">SOLICITAR PLAN</h3>
             <p class="text-xs text-indigo-200/70">Rellena tus datos y nos pondremos en contacto contigo para gestionar el pago y la activación.</p>
-            <form action="https://formspree.io/f/xppdeezd" method="POST" class="space-y-3">
+            <form action="https://formspree.io/f/xppdeezd" method="POST" class="space-y-3" onsubmit="registerPlanRequest(event)">
               <input type="hidden" name="plan" id="plan-hidden-input" value="" />
               <div>
                 <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Nombre</label>
@@ -655,6 +656,7 @@
     // ===== CONFIGURACIÓN =====
     const ACTIVATION_SECRET = 'NEXUS-OS-2026-SECRET-KEY-CAMBIAME';
     const WORKER_BASE = 'https://nexus-proxy.nexus-os-proxy.workers.dev';
+    const DAILY_LIMIT = 20; // Límite de acciones diarias durante la prueba
 
     // ===== ESTADO =====
     let currentChatId = Date.now();
@@ -689,6 +691,7 @@
     const TRIAL_DAYS = 15;
     const TRIAL_KEY = 'nexus_trial_start';
     const PAID_UNTIL_KEY = 'nexus_paid_until';
+    const DAILY_USAGE_KEY = 'nexus_daily_usage';
 
     const PERSONA_PROMPTS = {
       balanced: `Eres Nexus OS, una inteligencia artificial con personalidad humana, cercana, natural y con chispa. Hablas como un amigo brillante que domina tanto programación como estudio. Eres directo, útil y nunca condescendiente.`,
@@ -734,6 +737,77 @@
       return { mode: 'trial', daysLeft, expired };
     }
 
+    // ===== LÍMITE DIARIO =====
+    function getDailyUsage() {
+      const today = new Date().toISOString().slice(0, 10);
+      let usage = JSON.parse(localStorage.getItem(DAILY_USAGE_KEY) || '{}');
+      if (usage.date !== today) {
+        usage = { date: today, count: 0 };
+        localStorage.setItem(DAILY_USAGE_KEY, JSON.stringify(usage));
+      }
+      return usage;
+    }
+
+    function incrementDailyUsage() {
+      const usage = getDailyUsage();
+      usage.count++;
+      localStorage.setItem(DAILY_USAGE_KEY, JSON.stringify(usage));
+      updateDailyUsageUI();
+      return usage.count;
+    }
+
+    function canUseApp() {
+      const status = getAccessStatus();
+      if (status.mode === 'paid') return true; // Sin límite si ha pagado
+      const usage = getDailyUsage();
+      return usage.count < DAILY_LIMIT;
+    }
+
+    async function checkDailyLimit() {
+      if (!canUseApp()) {
+        await showDailyLimitModal();
+        return false;
+      }
+      return true;
+    }
+
+    function updateDailyUsageUI() {
+      const badge = document.getElementById('daily-usage-badge');
+      if (!badge) return;
+      const status = getAccessStatus();
+      if (status.mode === 'paid') {
+        badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 transition';
+        badge.innerText = '✅ SIN LÍMITE';
+        return;
+      }
+      const usage = getDailyUsage();
+      const left = Math.max(0, DAILY_LIMIT - usage.count);
+      if (left === 0) {
+        badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-200 border border-rose-400/40 transition';
+        badge.innerText = '⛔ LÍMITE ALCANZADO';
+      } else if (left <= 3) {
+        badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-200 border border-amber-400/40 transition';
+        badge.innerText = `USO: ${usage.count}/${DAILY_LIMIT}`;
+      } else {
+        badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-200 border border-purple-300/30 transition';
+        badge.innerText = `USO: ${usage.count}/${DAILY_LIMIT}`;
+      }
+    }
+
+    function showDailyLimitModal() {
+      return new Promise((resolve) => {
+        const modal = document.getElementById('expired-modal');
+        const title = modal.querySelector('h3');
+        const text = modal.querySelector('p');
+        title.innerText = '🔒 Límite diario alcanzado';
+        text.innerText = `Has alcanzado el límite de ${DAILY_LIMIT} acciones diarias durante la prueba gratuita. Para seguir usando Nexus OS sin límites, elige un plan y nos pondremos en contacto contigo.`;
+        document.getElementById('activation-code-input').value = '';
+        document.getElementById('activation-status').innerText = '';
+        modal.classList.remove('hidden');
+        expiredModalResolve = resolve;
+      });
+    }
+
     function updateTrialUI() {
       const badge = document.getElementById('trial-badge');
       if (!badge) return;
@@ -748,6 +822,7 @@
         badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-200 border border-purple-300/30 transition hover:bg-purple-500/30';
         badge.innerText = `PRUEBA: ${status.daysLeft} DÍA${status.daysLeft === 1 ? '' : 'S'}`;
       }
+      updateDailyUsageUI();
       return status;
     }
 
@@ -799,6 +874,10 @@
     function showExpiredModal() {
       return new Promise((resolve) => {
         const modal = document.getElementById('expired-modal');
+        const title = modal.querySelector('h3');
+        const text = modal.querySelector('p');
+        title.innerText = '🔒 Prueba caducada';
+        text.innerText = 'Tu prueba gratuita de 15 días ha caducado. Para seguir usando Nexus OS, contacta con el administrador y, cuando pagues, introduce el código de activación que te dará.';
         document.getElementById('activation-code-input').value = '';
         document.getElementById('activation-status').innerText = '';
         modal.classList.remove('hidden');
@@ -840,8 +919,8 @@
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
             nombre: 'Cliente Nexus OS',
-            puntuacion: '⚠️ PRUEBA CADUCADA — Solicita activación',
-            mensaje: `El cliente con email "${currentUser?.email || 'desconocido'}" ha agotado su prueba de 15 días y solicita activación (10 €/mes).`,
+            puntuacion: '⚠️ PRUEBA CADUCADA O LÍMITE — Solicita activación',
+            mensaje: `El cliente con email "${currentUser?.email || 'desconocido'}" ha agotado su prueba de 15 días o el límite diario y solicita activación.`,
             email: currentUser?.email || ''
           })
         });
@@ -979,6 +1058,10 @@
       document.getElementById('plan-form-status').innerText = '';
       container.classList.remove('hidden');
       container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function registerPlanRequest(event) {
+      // No hacemos preventDefault: dejamos que el formulario se envíe a Formspree
     }
 
     function showWelcomeMessage() {
@@ -1265,6 +1348,8 @@
       try { liveRecognition.start(); } catch (e) {}
     }
     async function processLiveVoiceTurn(userText) {
+      if (!canUseApp()) { await showDailyLimitModal(); return; }
+      incrementDailyUsage();
       setLiveOrbState('thinking', 'Pensando respuesta...');
       appendMessage('user', userText);
       conversationHistory.push({ role: 'user', parts: [{ text: userText }] });
@@ -1388,12 +1473,14 @@
 
     async function sendMessage() {
       if (await blockIfExpired()) return;
+      if (!canUseApp()) { await showDailyLimitModal(); return; }
       const input = document.getElementById('chat-input');
       const sendBtn = document.getElementById('send-btn');
       const text = input.value.trim();
       if (!text && !attachedFile) return;
       if (sendBtn.disabled) return;
       sendBtn.disabled = true;
+      incrementDailyUsage();
       try {
         const lowerText = text.toLowerCase();
         const imageTriggers = ['genera una imagen', 'crea una imagen', 'haz una imagen', 'hazme una imagen', 'dibuja', 'imagen de', 'foto de', 'pinta', 'ilustra'];
@@ -1638,9 +1725,11 @@
 
     async function generateFlashcards() {
       if (await blockIfExpired()) return;
+      if (!canUseApp()) { await showDailyLimitModal(); return; }
       if (!apiKey && !WORKER_BASE) { openCustomizeModal(); return; }
       const topic = document.getElementById('flashcard-topic').value.trim();
       if (!topic) return;
+      incrementDailyUsage();
       const grid = document.getElementById('flashcards-grid');
       grid.innerHTML = `<div class="col-span-full text-center py-14 font-mono text-xs text-purple-300 animate-pulse">✨ Generando 6 tarjetas sobre "${escapeHtml(topic)}"...</div>`;
       const prompt = `Genera EXACTAMENTE 6 flashcards de estudio sobre "${topic}". Devuelve SOLO un JSON válido (array de 6 objetos) con esta forma: [{"q":"pregunta","a":"respuesta"}]. Sin texto adicional, sin markdown, sin backticks. En español.`;
@@ -2028,6 +2117,8 @@
 
     async function exportLastAs(format) {
       if (await blockIfExpired()) return;
+      if (!canUseApp()) { await showDailyLimitModal(); return; }
+      incrementDailyUsage();
       pendingExportFormat = format;
       const titles = { pdf: 'EXPORTAR PDF', docx: 'EXPORTAR WORD', xlsx: 'EXPORTAR EXCEL' };
       document.getElementById('export-view-title').innerText = titles[format] || 'EXPORTAR DOCUMENTO';
@@ -2176,6 +2267,7 @@
     }
 
     setInterval(updateTrialUI, 60000);
+    setInterval(updateDailyUsageUI, 60000);
   </script>
 </body>
 </html>
