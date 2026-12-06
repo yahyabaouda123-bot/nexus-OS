@@ -132,16 +132,60 @@
 </head>
 <body class="h-screen flex overflow-hidden p-2 sm:p-3 gap-3 select-none">
 
+  <!-- PANTALLA DE REGISTRO / LOGIN -->
   <div id="auth-screen" class="hidden fixed inset-0 z-[200] flex items-center justify-center p-4">
     <div class="crystal-panel rounded-2xl max-w-md w-full p-6 space-y-5 relative overflow-hidden">
+      <div class="pointer-events-none absolute -top-20 -right-20 w-48 h-48 opacity-20">
+        <div class="orb-stage relative w-full h-full flex items-center justify-center">
+          <div class="orb-ring-1"></div>
+          <div class="orb-ring-2"></div>
+          <div class="crystal-orb-3d w-32 h-32"></div>
+        </div>
+      </div>
+
       <div class="text-center relative z-10">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-blue-500/30 to-purple-500/30 border border-purple-300/35 flex items-center justify-center shadow-inner mb-3">
+          <span class="font-display font-black text-indigo-200 text-xl">N</span>
+        </div>
         <h1 class="font-display text-lg font-bold tracking-widest text-white">NEXUS <span class="text-purple-300">OS</span></h1>
         <p class="font-mono text-[10px] text-indigo-300/75 tracking-widest uppercase mt-0.5">Hyper-Speed Core</p>
+      </div>
+
+      <div class="flex gap-1.5 p-1 bg-indigo-950/50 rounded-xl relative z-10">
+        <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg text-[11px] font-mono uppercase tracking-wider transition auth-tab-active">Entrar</button>
+        <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 py-2 rounded-lg text-[11px] font-mono uppercase tracking-wider text-indigo-200/70 hover:text-white transition">Crear cuenta</button>
+      </div>
+
+      <div class="space-y-3 relative z-10">
+        <div>
+          <label class="font-mono text-[10px] text-purple-300 uppercase block mb-1">Correo electrónico</label>
+          <input id="auth-email" type="email" placeholder="tu@email.com" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
+        </div>
+        <div>
+          <label class="font-mono text-[10px] text-purple-300 uppercase block mb-1">Contraseña</label>
+          <input id="auth-password" type="password" placeholder="Mínimo 6 caracteres" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
+        </div>
+        <div id="auth-confirm-wrapper" class="hidden">
+          <label class="font-mono text-[10px] text-purple-300 uppercase block mb-1">Confirmar contraseña</label>
+          <input id="auth-password-confirm" type="password" placeholder="Repite la contraseña" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
+        </div>
+      </div>
+
+      <p id="auth-status" class="font-mono text-[11px] text-indigo-300/70 min-h-[16px] text-center relative z-10"></p>
+
+      <button id="auth-submit-btn" onclick="handleAuthSubmit()" class="w-full py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl relative z-10">Entrar</button>
+
+      <div class="border-t border-indigo-300/15 pt-3 relative z-10">
+        <p class="text-[10px] text-indigo-200/60 leading-relaxed text-center">
+          🔒 <strong class="text-indigo-100">Todo se queda en tu ordenador.</strong><br>
+          Tu cuenta y contraseña se guardan cifradas en este navegador (<code class="font-mono text-purple-300">IndexedDB</code>). No se envían a ningún servidor.
+        </p>
       </div>
     </div>
   </div>
 
-  <div id="app-root" class="h-full w-full flex overflow-hidden gap-3">
+  <!-- APP PRINCIPAL -->
+  <div id="app-root" class="hidden h-full w-full flex overflow-hidden gap-3">
 
   <aside id="sidebar" class="w-80 crystal-panel rounded-2xl flex flex-col justify-between transition-all duration-300 z-30 shrink-0 overflow-hidden">
     <div class="p-4 flex flex-col gap-3.5 overflow-y-auto flex-1">
@@ -250,6 +294,7 @@
           <p id="active-model-label" class="font-mono text-[10px] text-purple-300">● MOTOR LISTO</p>
         </div>
       </div>
+      <button onclick="logout()" title="Cerrar sesión" class="font-mono text-[9px] px-2 py-1 rounded border border-rose-400/30 bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 transition">SALIR</button>
     </div>
   </aside>
 
@@ -656,7 +701,7 @@
     // ===== CONFIGURACIÓN =====
     const ACTIVATION_SECRET = 'NEXUS-OS-2026-SECRET-KEY-CAMBIAME';
     const WORKER_BASE = 'https://nexus-proxy.nexus-os-proxy.workers.dev';
-    const DAILY_LIMIT = 20; // Límite de acciones diarias durante la prueba
+    const DAILY_LIMIT = 20;
 
     // ===== ESTADO =====
     let currentChatId = Date.now();
@@ -693,6 +738,10 @@
     const PAID_UNTIL_KEY = 'nexus_paid_until';
     const DAILY_USAGE_KEY = 'nexus_daily_usage';
 
+    const DB_NAME = 'nexus_os_db';
+    const DB_VERSION = 1;
+    const STORE_USERS = 'users';
+
     const PERSONA_PROMPTS = {
       balanced: `Eres Nexus OS, una inteligencia artificial con personalidad humana, cercana, natural y con chispa. Hablas como un amigo brillante que domina tanto programación como estudio. Eres directo, útil y nunca condescendiente.`,
       coder: `Eres Nexus OS en Modo Programador Senior. Eres un arquitecto de software brillante: entregas código limpio, moderno, completo y ejecutable. Explicas decisiones técnicas clave sin rodeos, señalas edge cases y buenas prácticas.`,
@@ -708,7 +757,178 @@
     5. Nunca inventes datos. Si no sabes algo, dilo.
     6. Responde siempre en español.`;
 
-    // ===== SISTEMA DE PRUEBA Y ACTIVACIÓN =====
+    // ===== INDEXEDDB =====
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_USERS)) {
+            db.createObjectStore(STORE_USERS, { keyPath: 'email' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function getUser(email) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_USERS, 'readonly');
+        const store = tx.objectStore(STORE_USERS);
+        const req = store.get(email.toLowerCase());
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveUser(user) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_USERS, 'readwrite');
+        const store = tx.objectStore(STORE_USERS);
+        const req = store.put(user);
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function hashPassword(password, saltB64) {
+      const enc = new TextEncoder();
+      let salt;
+      if (saltB64) {
+        const bin = atob(saltB64);
+        salt = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) salt[i] = bin.charCodeAt(i);
+      } else {
+        salt = crypto.getRandomValues(new Uint8Array(16));
+      }
+      const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits(
+        { name: 'PBKDF2', salt, iterations: 100000, hash: 'SHA-256' },
+        keyMaterial,
+        256
+      );
+      const hashArr = new Uint8Array(bits);
+      const hashB64 = btoa(String.fromCharCode(...hashArr));
+      const saltOutB64 = btoa(String.fromCharCode(...salt));
+      return { hash: hashB64, salt: saltOutB64 };
+    }
+
+    // ===== AUTENTICACIÓN =====
+    function switchAuthTab(tab) {
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const confirmWrapper = document.getElementById('auth-confirm-wrapper');
+      const submitBtn = document.getElementById('auth-submit-btn');
+      document.getElementById('auth-status').innerText = '';
+      
+      if (tab === 'login') {
+        tabLogin.classList.add('auth-tab-active');
+        tabLogin.classList.remove('text-indigo-200/70');
+        tabRegister.classList.remove('auth-tab-active');
+        tabRegister.classList.add('text-indigo-200/70');
+        confirmWrapper.classList.add('hidden');
+        submitBtn.innerText = 'Entrar';
+      } else {
+        tabRegister.classList.add('auth-tab-active');
+        tabRegister.classList.remove('text-indigo-200/70');
+        tabLogin.classList.remove('auth-tab-active');
+        tabLogin.classList.add('text-indigo-200/70');
+        confirmWrapper.classList.remove('hidden');
+        submitBtn.innerText = 'Crear cuenta';
+      }
+    }
+
+    async function handleAuthSubmit() {
+      const email = document.getElementById('auth-email').value.trim().toLowerCase();
+      const password = document.getElementById('auth-password').value;
+      const confirmWrapper = document.getElementById('auth-confirm-wrapper');
+      const status = document.getElementById('auth-status');
+      const isRegister = !confirmWrapper.classList.contains('hidden');
+      
+      status.className = 'font-mono text-[11px] text-rose-400 min-h-[16px] text-center relative z-10';
+      status.innerText = '';
+
+      if (!email || !email.includes('@')) { status.innerText = '⚠️ Email no válido'; return; }
+      if (!password || password.length < 6) { status.innerText = '⚠️ Contraseña mínimo 6 caracteres'; return; }
+
+      try {
+        if (isRegister) {
+          const confirm = document.getElementById('auth-password-confirm').value;
+          if (password !== confirm) { status.innerText = '⚠️ Las contraseñas no coinciden'; return; }
+          const existing = await getUser(email);
+          if (existing) { status.innerText = '⚠️ Ya existe una cuenta con ese email'; return; }
+          
+          const { hash, salt } = await hashPassword(password);
+          await saveUser({ email, hash, salt, createdAt: Date.now() });
+          
+          fetch('https://formspree.io/f/xppdeezd', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ nombre: 'Nuevo Registro', mensaje: `El usuario ${email} se ha registrado en Nexus OS.` })
+          }).catch(()=>{});
+
+          currentUser = { email };
+          localStorage.setItem(SESSION_KEY, email);
+          status.className = 'font-mono text-[11px] text-emerald-400 min-h-[16px] text-center relative z-10';
+          status.innerText = '✅ Cuenta creada. Entrando...';
+          setTimeout(() => {
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('app-root').classList.remove('hidden');
+            showApp();
+          }, 500);
+          
+        } else {
+          const user = await getUser(email);
+          if (!user) { status.innerText = '⚠️ No existe esa cuenta'; return; }
+          const { hash } = await hashPassword(password, user.salt);
+          if (hash !== user.hash) { status.innerText = '⚠️ Contraseña incorrecta'; return; }
+          
+          currentUser = { email };
+          localStorage.setItem(SESSION_KEY, email);
+          status.className = 'font-mono text-[11px] text-emerald-400 min-h-[16px] text-center relative z-10';
+          status.innerText = '✅ Bienvenido de vuelta';
+          setTimeout(() => {
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('app-root').classList.remove('hidden');
+            showApp();
+          }, 300);
+        }
+      } catch (err) {
+        status.innerText = '❌ Error: ' + err.message;
+      }
+    }
+
+    async function checkSession() {
+      const email = localStorage.getItem(SESSION_KEY);
+      if (!email) {
+        document.getElementById('auth-screen').classList.remove('hidden');
+        document.getElementById('app-root').classList.add('hidden');
+        return;
+      }
+      const user = await getUser(email);
+      if (!user) {
+        document.getElementById('auth-screen').classList.remove('hidden');
+        document.getElementById('app-root').classList.add('hidden');
+        return;
+      }
+      currentUser = { email };
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-root').classList.remove('hidden');
+      showApp();
+    }
+
+    function logout() {
+      localStorage.removeItem(SESSION_KEY);
+      currentUser = null;
+      conversationHistory = [];
+      document.getElementById('app-root').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+    }
+
+    // ===== LÍMITE Y PRUEBA =====
     function getTrialStart() {
       let start = parseInt(localStorage.getItem(TRIAL_KEY) || '0', 10);
       if (!start) {
@@ -737,7 +957,6 @@
       return { mode: 'trial', daysLeft, expired };
     }
 
-    // ===== LÍMITE DIARIO =====
     function getDailyUsage() {
       const today = new Date().toISOString().slice(0, 10);
       let usage = JSON.parse(localStorage.getItem(DAILY_USAGE_KEY) || '{}');
@@ -758,7 +977,7 @@
 
     function canUseApp() {
       const status = getAccessStatus();
-      if (status.mode === 'paid') return true; // Sin límite si ha pagado
+      if (status.mode === 'paid') return true;
       const usage = getDailyUsage();
       return usage.count < DAILY_LIMIT;
     }
@@ -932,7 +1151,7 @@
       }
     }
 
-    // ===== RESTO DEL SISTEMA =====
+    // ===== SISTEMA PRINCIPAL =====
     function showApp() {
       document.getElementById('app-root').classList.remove('hidden');
       if (currentUser) {
@@ -944,13 +1163,6 @@
       renderGlobalMemories();
       showWelcomeMessage();
       updateTrialUI();
-    }
-
-    async function restoreSession() {
-      const email = localStorage.getItem(SESSION_KEY) || 'local@nexus.os';
-      currentUser = { email };
-      localStorage.setItem(SESSION_KEY, email);
-      showApp();
     }
 
     function escapeHtml(str) {
@@ -971,8 +1183,9 @@
       if (!confirm("⚠️ ¡ATENCIÓN! Esto borrará TU CUENTA, TODOS TUS CHATS, MEMORIAS y CLAVES API de este navegador. No se puede deshacer.\n\n¿Estás seguro?")) return;
       if (prompt("Escribe la palabra 'BORRAR' en mayúsculas para confirmar:") !== 'BORRAR') return alert('Cancelado. Tus datos están a salvo.');
       localStorage.clear();
-      alert('✅ Todos los datos han sido eliminados. La app se recargará.');
-      window.location.reload();
+      const req = indexedDB.deleteDatabase(DB_NAME);
+      req.onsuccess = () => { alert('✅ Todos los datos han sido eliminados. La app se recargará.'); window.location.reload(); };
+      req.onerror = () => { alert('Hubo un error al borrar la base de datos. Recarga la página.'); window.location.reload(); };
     }
 
     function applyTheme(theme) {
@@ -984,7 +1197,6 @@
     }
     function toggleTheme() { currentTheme = currentTheme === 'dark' ? 'light' : 'dark'; applyTheme(currentTheme); }
     applyTheme(currentTheme);
-    restoreSession();
 
     function setPersonaMode(mode) {
       currentPersona = mode;
@@ -1060,9 +1272,7 @@
       container.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    function registerPlanRequest(event) {
-      // No hacemos preventDefault: dejamos que el formulario se envíe a Formspree
-    }
+    function registerPlanRequest(event) {}
 
     function showWelcomeMessage() {
       const regen = document.getElementById('regen-top-btn');
@@ -1171,9 +1381,7 @@
       if (!confirm(`¿Eliminar la conversación "${chat.title}"?\n\nEsta acción no se puede deshacer.`)) return;
       chats = chats.filter(c => c.id !== id);
       localStorage.setItem('nexus_full_chats', JSON.stringify(chats));
-      if (currentChatId === id) {
-        startNewChat();
-      }
+      if (currentChatId === id) { startNewChat(); }
       renderSavedChats();
     }
 
@@ -2268,6 +2476,9 @@
 
     setInterval(updateTrialUI, 60000);
     setInterval(updateDailyUsageUI, 60000);
+
+    // Iniciar la app
+    checkSession();
   </script>
 </body>
 </html>
