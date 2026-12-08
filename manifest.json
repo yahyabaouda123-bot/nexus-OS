@@ -1,0 +1,16 @@
+{
+  "name": "Nexus OS",
+  "short_name": "Nexus OS",
+  "start_url": "/nexus-OS/",
+  "display": "standalone",
+  "background_color": "#050924",
+  "theme_color": "#8b5cf6",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
