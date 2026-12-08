@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="es" class="dark">
 <head>
-  <link rel="manifest" href="manifest.json">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ENLACE AL MANIFEST PARA INSTALAR COMO APP -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#8b5cf6">
 
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'self';
@@ -137,16 +140,16 @@
 
       <div class="space-y-3 relative z-10">
         <div>
-          <label class="font-mono text-[10px] text-purple-300 uppercase block mb-1">Correo electrónico</label>
-          <input id="auth-email" type="email" placeholder="tu@email.com" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
+          <label for="auth-email" class="font-mono text-[10px] text-purple-300 uppercase block mb-1">Correo electrónico</label>
+          <input id="auth-email" type="email" autocomplete="email" placeholder="tu@email.com" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
         </div>
         <div>
-          <label class="font-mono text-[10px] text-purple-300 uppercase block mb-1">Contraseña</label>
-          <input id="auth-password" type="password" placeholder="Mínimo 6 caracteres" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
+          <label for="auth-password" class="font-mono text-[10px] text-purple-300 uppercase block mb-1">Contraseña</label>
+          <input id="auth-password" type="password" autocomplete="current-password" placeholder="Mínimo 6 caracteres" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
         </div>
         <div id="auth-confirm-wrapper" class="hidden">
-          <label class="font-mono text-[10px] text-purple-300 uppercase block mb-1">Confirmar contraseña</label>
-          <input id="auth-password-confirm" type="password" placeholder="Repite la contraseña" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
+          <label for="auth-password-confirm" class="font-mono text-[10px] text-purple-300 uppercase block mb-1">Confirmar contraseña</label>
+          <input id="auth-password-confirm" type="password" autocomplete="new-password" placeholder="Repite la contraseña" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
         </div>
       </div>
 
@@ -295,10 +298,116 @@
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <select id="language-select" onchange="changeLanguage(this.value)" class="bg-indigo-500/20 text-white text-[11px] font-mono rounded-xl px-2 py-1.5 border border-purple-300/30 outline-none cursor-pointer">
-          <option value="es" class="bg-indigo-950">🇪🇸 ES</option>
-          <option value="ar" class="bg-indigo-950">🇲🇦 AR</option>
-          <option value="fr" class="bg-indigo-950">🇫🇷 FR</option>
+        <!-- SELECTOR DE IDIOMAS GLOBAL -->
+        <select id="language-select" onchange="changeLanguage(this.value)" class="bg-indigo-500/20 text-white text-[11px] font-mono rounded-xl px-2 py-1.5 border border-purple-300/30 outline-none cursor-pointer max-w-[120px] truncate">
+          <option value="es" class="bg-indigo-950">🇪🇸 Español</option>
+          <option value="en" class="bg-indigo-950">🇬🇧 English</option>
+          <option value="fr" class="bg-indigo-950">🇫🇷 Français</option>
+          <option value="ar" class="bg-indigo-950">🇲🇦 العربية</option>
+          <option value="pt" class="bg-indigo-950">🇵🇹 Português</option>
+          <option value="de" class="bg-indigo-950">🇩🇪 Deutsch</option>
+          <option value="it" class="bg-indigo-950">🇮🇹 Italiano</option>
+          <option value="zh" class="bg-indigo-950">🇨🇳 中文</option>
+          <option value="ja" class="bg-indigo-950">🇯🇵 日本語</option>
+          <option value="ko" class="bg-indigo-950">🇰🇷 한국어</option>
+          <option value="ru" class="bg-indigo-950">🇷🇺 Русский</option>
+          <option value="hi" class="bg-indigo-950">🇮🇳 हिन्दी</option>
+          <option value="bn" class="bg-indigo-950">🇧🇩 বাংলা</option>
+          <option value="ur" class="bg-indigo-950">🇵🇰 اردو</option>
+          <option value="tr" class="bg-indigo-950">🇹🇷 Türkçe</option>
+          <option value="nl" class="bg-indigo-950">🇳🇱 Nederlands</option>
+          <option value="pl" class="bg-indigo-950">🇵🇱 Polski</option>
+          <option value="sv" class="bg-indigo-950">🇸🇪 Svenska</option>
+          <option value="da" class="bg-indigo-950">🇩🇰 Dansk</option>
+          <option value="no" class="bg-indigo-950">🇳🇴 Norsk</option>
+          <option value="fi" class="bg-indigo-950">🇫🇮 Suomi</option>
+          <option value="el" class="bg-indigo-950">🇬🇷 Ελληνικά</option>
+          <option value="he" class="bg-indigo-950">🇮🇱 עברית</option>
+          <option value="id" class="bg-indigo-950">🇮🇩 Bahasa Indonesia</option>
+          <option value="ms" class="bg-indigo-950">🇲🇾 Bahasa Melayu</option>
+          <option value="th" class="bg-indigo-950">🇹🇭 ไทย</option>
+          <option value="vi" class="bg-indigo-950">🇻🇳 Tiếng Việt</option>
+          <option value="uk" class="bg-indigo-950">🇺🇦 Українська</option>
+          <option value="ro" class="bg-indigo-950">🇷🇴 Română</option>
+          <option value="cs" class="bg-indigo-950">🇨🇿 Čeština</option>
+          <option value="hu" class="bg-indigo-950">🇭🇺 Magyar</option>
+          <option value="bg" class="bg-indigo-950">🇧🇬 Български</option>
+          <option value="sk" class="bg-indigo-950">🇸🇰 Slovenčina</option>
+          <option value="hr" class="bg-indigo-950">🇭🇷 Hrvatski</option>
+          <option value="sr" class="bg-indigo-950">🇷🇸 Српски</option>
+          <option value="fa" class="bg-indigo-950">🇮🇷 فارسی</option>
+          <option value="sw" class="bg-indigo-950">🇰🇪 Kiswahili</option>
+          <option value="af" class="bg-indigo-950">🇿🇦 Afrikaans</option>
+          <option value="am" class="bg-indigo-950">🇪🇹 አማርኛ</option>
+          <option value="hy" class="bg-indigo-950">🇦🇲 Հայերեն</option>
+          <option value="az" class="bg-indigo-950">🇦🇿 Azərbaycan dili</option>
+          <option value="eu" class="bg-indigo-950">🇪🇸 Euskara</option>
+          <option value="be" class="bg-indigo-950">🇧🇾 Беларуская</option>
+          <option value="bs" class="bg-indigo-950">🇧🇦 Bosanski</option>
+          <option value="ca" class="bg-indigo-950">🇪🇸 Català</option>
+          <option value="ceb" class="bg-indigo-950">🇵🇭 Cebuano</option>
+          <option value="co" class="bg-indigo-950">🇫🇷 Corsu</option>
+          <option value="eo" class="bg-indigo-950">🌍 Esperanto</option>
+          <option value="et" class="bg-indigo-950">🇪🇪 Eesti</option>
+          <option value="fil" class="bg-indigo-950">🇵🇭 Filipino</option>
+          <option value="fy" class="bg-indigo-950">🇳🇱 Frysk</option>
+          <option value="ga" class="bg-indigo-950">🇮🇪 Gaeilge</option>
+          <option value="gd" class="bg-indigo-950">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Gàidhlig</option>
+          <option value="gl" class="bg-indigo-950">🇪🇸 Galego</option>
+          <option value="gu" class="bg-indigo-950">🇮🇳 ગુજરાતી</option>
+          <option value="ha" class="bg-indigo-950">🇳🇬 Hausa</option>
+          <option value="haw" class="bg-indigo-950">🇺🇸 ʻŌlelo Hawaiʻi</option>
+          <option value="hmn" class="bg-indigo-950">🇱🇦 Hmong</option>
+          <option value="ig" class="bg-indigo-950">🇳🇬 Igbo</option>
+          <option value="is" class="bg-indigo-950">🇮🇸 Íslenska</option>
+          <option value="jv" class="bg-indigo-950">🇮🇩 Jawa</option>
+          <option value="ka" class="bg-indigo-950">🇬🇪 ქართული</option>
+          <option value="kk" class="bg-indigo-950">🇰🇿 Қазақ тілі</option>
+          <option value="km" class="bg-indigo-950">🇰🇭 ខ្មែរ</option>
+          <option value="kn" class="bg-indigo-950">🇮🇳 ಕನ್ನಡ</option>
+          <option value="ku" class="bg-indigo-950">🇮🇶 Kurdî</option>
+          <option value="ky" class="bg-indigo-950">🇰🇬 Кыргызча</option>
+          <option value="la" class="bg-indigo-950">🏛️ Latina</option>
+          <option value="lb" class="bg-indigo-950">🇱🇺 Lëtzebuergesch</option>
+          <option value="lo" class="bg-indigo-950">🇱🇦 ລາວ</option>
+          <option value="lt" class="bg-indigo-950">🇱🇹 Lietuvių</option>
+          <option value="lv" class="bg-indigo-950">🇱🇻 Latviešu</option>
+          <option value="mg" class="bg-indigo-950">🇲🇬 Malagasy</option>
+          <option value="mi" class="bg-indigo-950">🇳🇿 Māori</option>
+          <option value="mk" class="bg-indigo-950">🇲🇰 Македонски</option>
+          <option value="ml" class="bg-indigo-950">🇮🇳 മലയാളം</option>
+          <option value="mn" class="bg-indigo-950">🇲🇳 Монгол</option>
+          <option value="mr" class="bg-indigo-950">🇮🇳 मराठी</option>
+          <option value="mt" class="bg-indigo-950">🇲🇹 Malti</option>
+          <option value="my" class="bg-indigo-950">🇲🇲 ဗမာ</option>
+          <option value="ne" class="bg-indigo-950">🇳🇵 नेपाली</option>
+          <option value="ny" class="bg-indigo-950">🇲🇼 Chichewa</option>
+          <option value="or" class="bg-indigo-950">🇮🇳 ଓଡ଼ିଆ</option>
+          <option value="pa" class="bg-indigo-950">🇮🇳 ਪੰਜਾਬੀ</option>
+          <option value="ps" class="bg-indigo-950">🇦🇫 پښتو</option>
+          <option value="rw" class="bg-indigo-950">🇷🇼 Kinyarwanda</option>
+          <option value="sd" class="bg-indigo-950">🇵🇰 سنڌي</option>
+          <option value="si" class="bg-indigo-950">🇱🇰 සිංහල</option>
+          <option value="sl" class="bg-indigo-950">🇸🇮 Slovenščina</option>
+          <option value="sm" class="bg-indigo-950">🇼🇸 Gagana Samoa</option>
+          <option value="sn" class="bg-indigo-950">🇿🇼 chiShona</option>
+          <option value="so" class="bg-indigo-950">🇸🇴 Soomaali</option>
+          <option value="sq" class="bg-indigo-950">🇦🇱 Shqip</option>
+          <option value="st" class="bg-indigo-950">🇱🇸 Sesotho</option>
+          <option value="su" class="bg-indigo-950">🇮🇩 Basa Sunda</option>
+          <option value="ta" class="bg-indigo-950">🇮🇳 தமிழ்</option>
+          <option value="te" class="bg-indigo-950">🇮🇳 తెలుగు</option>
+          <option value="tg" class="bg-indigo-950">🇹🇯 Тоҷикӣ</option>
+          <option value="tk" class="bg-indigo-950">🇹🇲 Türkmen</option>
+          <option value="tl" class="bg-indigo-950">🇵🇭 Tagalog</option>
+          <option value="tt" class="bg-indigo-950">🇷🇺 Татарча</option>
+          <option value="ug" class="bg-indigo-950">🇨🇳 ئۇيغۇرچە</option>
+          <option value="uz" class="bg-indigo-950">🇺🇿 Oʻzbek</option>
+          <option value="cy" class="bg-indigo-950">🏴󠁧󠁢󠁷󠁬󠁳󠁿 Cymraeg</option>
+          <option value="xh" class="bg-indigo-950">🇿🇦 isiXhosa</option>
+          <option value="yi" class="bg-indigo-950">🇮🇱 ייִדיש</option>
+          <option value="yo" class="bg-indigo-950">🇳🇬 Yorùbá</option>
+          <option value="zu" class="bg-indigo-950">🇿🇦 isiZulu</option>
         </select>
         <span id="daily-usage-badge" class="font-mono text-[11px] px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-200 border border-purple-300/30 transition">USO: 0/5</span>
         <button onclick="switchView('plans')" id="trial-badge" class="font-mono text-[11px] px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-200 border border-purple-300/30 transition hover:bg-purple-500/30">PRUEBA: 15 DÍAS</button>
@@ -681,6 +790,15 @@
   </div>
 
   <script>
+    // REGISTRO DEL SERVICE WORKER PARA INSTALAR COMO APP
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/nexus-OS/service-worker.js')
+          .then(reg => console.log('Service Worker registrado', reg))
+          .catch(err => console.log('Error al registrar', err));
+      });
+    }
+
     // ===== CONFIGURACIÓN =====
     const ACTIVATION_SECRET = 'NEXUS-OS-2026-SECRET-KEY-CAMBIAME';
     const WORKER_BASE = 'https://nexus-proxy.nexus-os-proxy.workers.dev';
@@ -742,8 +860,31 @@
     5. Nunca inventes datos. Si no sabes algo, dilo.`;
 
     function getLanguageInstruction() {
-      const langMap = { 'es': 'español', 'ar': 'árabe estándar', 'fr': 'francés' };
-      return `\n\nIMPORTANTE: El usuario ha seleccionado el idioma ${langMap[currentLanguage]}. Debes responder SIEMPRE y ÚNICAMENTE en este idioma.`;
+      const langMap = { 
+        'es': 'español', 'en': 'inglés', 'fr': 'francés', 'ar': 'árabe estándar', 'pt': 'portugués',
+        'de': 'alemán', 'it': 'italiano', 'zh': 'chino simplificado', 'ja': 'japonés', 'ko': 'coreano',
+        'ru': 'ruso', 'hi': 'hindi', 'bn': 'bengalí', 'ur': 'urdu', 'tr': 'turco', 'nl': 'neerlandés',
+        'pl': 'polaco', 'sv': 'sueco', 'da': 'danés', 'no': 'noruego', 'fi': 'finlandés', 'el': 'griego',
+        'he': 'hebreo', 'id': 'indonesio', 'ms': 'malayo', 'th': 'tailandés', 'vi': 'vietnamita',
+        'uk': 'ucraniano', 'ro': 'rumano', 'cs': 'checo', 'hu': 'húngaro', 'bg': 'búlgaro',
+        'sk': 'eslovaco', 'hr': 'croata', 'sr': 'serbio', 'fa': 'persa', 'sw': 'suajili',
+        'af': 'afrikáans', 'am': 'amárico', 'hy': 'armenio', 'az': 'azerí', 'eu': 'euskera',
+        'be': 'bielorruso', 'bs': 'bosnio', 'ca': 'catalán', 'ceb': 'cebuano', 'co': 'corso',
+        'eo': 'esperanto', 'et': 'estonio', 'fil': 'filipino', 'fy': 'frisón', 'ga': 'irlandés',
+        'gd': 'gaélico escocés', 'gl': 'gallego', 'gu': 'guyaratí', 'ha': 'hausa', 'haw': 'hawaiano',
+        'hmn': 'hmong', 'ig': 'igbo', 'is': 'islandés', 'jv': 'javanés', 'ka': 'georgiano',
+        'kk': 'kazajo', 'km': 'jemer', 'kn': 'canarés', 'ku': 'kurdo', 'ky': 'kirguís',
+        'la': 'latín', 'lb': 'luxemburgués', 'lo': 'lao', 'lt': 'lituano', 'lv': 'letón',
+        'mg': 'malgache', 'mi': 'maorí', 'mk': 'macedonio', 'ml': 'malayalam', 'mn': 'mongol',
+        'mr': 'maratí', 'mt': 'maltés', 'my': 'birmano', 'ne': 'nepalí', 'ny': 'chichewa',
+        'or': 'oriya', 'pa': 'punyabí', 'ps': 'pastún', 'rw': 'kinyarwanda', 'sd': 'sindhi',
+        'si': 'cingalés', 'sl': 'esloveno', 'sm': 'samoano', 'sn': 'shona', 'so': 'somalí',
+        'sq': 'albanés', 'st': 'sesoto', 'su': 'sundanés', 'ta': 'tamil', 'te': 'telugu',
+        'tg': 'tayiko', 'tk': 'turkmeno', 'tl': 'tagalo', 'tt': 'tártaro', 'ug': 'uigur',
+        'uz': 'uzbeko', 'cy': 'galés', 'xh': 'xhosa', 'yi': 'yidis', 'yo': 'yoruba', 'zu': 'zulú'
+      };
+      const langName = langMap[currentLanguage] || 'español';
+      return `\n\nIMPORTANTE: El usuario ha seleccionado el idioma ${langName}. Debes responder SIEMPRE y ÚNICAMENTE en este idioma.`;
     }
 
     // ===== INDEXEDDB =====
@@ -1168,7 +1309,7 @@
     function loadHumanVoices() {
       const voices = window.speechSynthesis.getVoices();
       if (!voices.length) return;
-      const langCode = currentLanguage === 'ar' ? 'ar' : (currentLanguage === 'fr' ? 'fr' : 'es');
+      const langCode = currentLanguage.substring(0, 2); 
       const filtered = voices.filter(v => v.lang.toLowerCase().startsWith(langCode));
       bestSpanishVoice = filtered[0] || voices.find(v => v.lang.startsWith('es')) || voices[0];
     }
@@ -1470,7 +1611,7 @@
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) return alert('Usa Chrome o Edge para hablar por voz.');
       const recognition = new SpeechRecognition();
-      recognition.lang = currentLanguage === 'ar' ? 'ar-SA' : (currentLanguage === 'fr' ? 'fr-FR' : 'es-ES');
+      recognition.lang = currentLanguage === 'ar' ? 'ar-SA' : (currentLanguage === 'fr' ? 'fr-FR' : (currentLanguage === 'en' ? 'en-US' : 'es-ES'));
       const micBtn = document.getElementById('mic-btn');
       recognition.onstart = () => micBtn.classList.add('text-rose-400', 'recording-pulse');
       recognition.onresult = (e) => { document.getElementById('chat-input').value = e.results[0][0].transcript; };
@@ -1486,7 +1627,7 @@
       const cleanText = wrapper.querySelector('.ai-text-content').innerText.replace(/[*#_`~]/g, '').replace(/\s+/g, ' ').trim();
       const utterance = new SpeechSynthesisUtterance(cleanText);
       if (bestSpanishVoice) utterance.voice = bestSpanishVoice;
-      utterance.lang = currentLanguage === 'ar' ? 'ar-SA' : (currentLanguage === 'fr' ? 'fr-FR' : 'es-ES');
+      utterance.lang = currentLanguage === 'ar' ? 'ar-SA' : (currentLanguage === 'fr' ? 'fr-FR' : (currentLanguage === 'en' ? 'en-US' : 'es-ES'));
       utterance.rate = 1.02; utterance.pitch = 1.0;
       btn.innerHTML = '⏹️ DETENER';
       utterance.onend = () => { btn.innerHTML = '🔊 ESCUCHAR'; };
@@ -1530,7 +1671,7 @@
       if (!isLiveMode || isLiveMuted) return;
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       liveRecognition = new SpeechRecognition();
-      liveRecognition.lang = currentLanguage === 'ar' ? 'ar-SA' : (currentLanguage === 'fr' ? 'fr-FR' : 'es-ES');
+      liveRecognition.lang = currentLanguage === 'ar' ? 'ar-SA' : (currentLanguage === 'fr' ? 'fr-FR' : (currentLanguage === 'en' ? 'en-US' : 'es-ES'));
       liveRecognition.interimResults = true; liveRecognition.continuous = false;
       let finalTranscript = '';
       liveRecognition.onstart = () => setLiveOrbState('listening', 'Escuchando... habla ahora');
@@ -1617,7 +1758,7 @@
       const cleanText = text.replace(/[*#_`~]/g, '').replace(/\s+/g, ' ').trim();
       const utterance = new SpeechSynthesisUtterance(cleanText);
       if (bestSpanishVoice) utterance.voice = bestSpanishVoice;
-      utterance.lang = currentLanguage === 'ar' ? 'ar-SA' : (currentLanguage === 'fr' ? 'fr-FR' : 'es-ES');
+      utterance.lang = currentLanguage === 'ar' ? 'ar-SA' : (currentLanguage === 'fr' ? 'fr-FR' : (currentLanguage === 'en' ? 'en-US' : 'es-ES'));
       utterance.rate = 1.04; utterance.pitch = 1.0;
       setLiveOrbState('speaking', 'Nexus OS hablando...');
       utterance.onend = () => { if (isLiveMode && !isLiveMuted) listenNextLiveTurn(); };
@@ -1938,7 +2079,7 @@
       incrementDailyUsage();
       const grid = document.getElementById('flashcards-grid');
       grid.innerHTML = `<div class="col-span-full text-center py-14 font-mono text-xs text-purple-300 animate-pulse">✨ Generando 6 tarjetas sobre "${escapeHtml(topic)}"...</div>`;
-      const prompt = `Genera EXACTAMENTE 6 flashcards de estudio sobre "${topic}". Devuelve SOLO un JSON válido (array de 6 objetos) con esta forma: [{"q":"pregunta","a":"respuesta"}]. Sin texto adicional, sin markdown, sin backticks. En ${currentLanguage === 'ar' ? 'árabe' : (currentLanguage === 'fr' ? 'francés' : 'español')}.`;
+      const prompt = `Genera EXACTAMENTE 6 flashcards de estudio sobre "${topic}". Devuelve SOLO un JSON válido (array de 6 objetos) con esta forma: [{"q":"pregunta","a":"respuesta"}]. Sin texto adicional, sin markdown, sin backticks. En ${currentLanguage === 'ar' ? 'árabe' : (currentLanguage === 'fr' ? 'francés' : (currentLanguage === 'en' ? 'inglés' : 'español'))}.`;
       try {
         let raw = '';
         if (isGroqKey(apiKey)) {
@@ -2400,7 +2541,6 @@
       }
     }
 
-    // Función extra: Traducir el último documento (Añadida para superar a ChatGPT)
     async function translateLastDocument() {
       if (!conversationHistory.length) return alert('No hay texto para traducir.');
       const lastAiMsg = [...conversationHistory].reverse().find(t => t.role === 'model');
@@ -2412,7 +2552,7 @@
       btn.innerHTML = '⏳ Traduciendo...';
       btn.disabled = true;
 
-      const targetLang = currentLanguage === 'ar' ? 'árabe' : (currentLanguage === 'fr' ? 'francés' : 'inglés');
+      const targetLang = currentLanguage === 'ar' ? 'árabe' : (currentLanguage === 'fr' ? 'francés' : (currentLanguage === 'en' ? 'inglés' : 'español'));
       const prompt = `Traduce el siguiente texto al ${targetLang}. Devuelve SOLO la traducción, sin comentarios:\n\n${textToTranslate}`;
 
       try {
@@ -2528,14 +2668,5 @@
     // Iniciar la app
     checkSession();
   </script>
-  <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/nexus-OS/service-worker.js')
-        .then(reg => console.log('Service Worker registrado', reg))
-        .catch(err => console.log('Error al registrar', err));
-    });
-  }
-</script>
 </body>
 </html>
