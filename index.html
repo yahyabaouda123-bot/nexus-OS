@@ -26,11 +26,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-  <script src="https://unpkg.com/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js"></script>
-  <script src="https://unpkg.com/docx@9/dist/index.iife.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
-
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -113,6 +108,15 @@
   </style>
 </head>
 <body class="h-screen flex overflow-hidden p-2 sm:p-3 gap-3 select-none">
+
+  <!-- PANTALLA DE CARGA (SPLASH SCREEN) -->
+  <div id="loading-screen" class="fixed inset-0 z-[300] bg-[#050924] flex flex-col items-center justify-center transition-opacity duration-500">
+    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/30 to-purple-500/30 border border-purple-300/35 flex items-center justify-center shadow-inner mb-4 animate-pulse">
+      <span class="font-display font-black text-indigo-200 text-2xl">N</span>
+    </div>
+    <h1 class="font-display text-xl font-bold tracking-widest text-white mb-2">NEXUS <span class="text-purple-300">OS</span></h1>
+    <p class="font-mono text-[10px] text-indigo-300/75 tracking-widest uppercase animate-pulse">Iniciando Hyper-Speed Core...</p>
+  </div>
 
   <!-- PANTALLA DE REGISTRO / LOGIN -->
   <div id="auth-screen" class="hidden fixed inset-0 z-[200] flex items-center justify-center p-4">
@@ -790,7 +794,7 @@
   </div>
 
   <script>
-    // REGISTRO DEL SERVICE WORKER PARA INSTALAR COMO APP
+    // REGISTRO DEL SERVICE WORKER
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/nexus-OS/service-worker.js')
@@ -1032,6 +1036,15 @@
     }
 
     async function checkSession() {
+      // Ocultar pantalla de carga en cuanto sepamos si hay sesión o no
+      setTimeout(() => {
+        const loader = document.getElementById('loading-screen');
+        if (loader) {
+          loader.style.opacity = '0';
+          setTimeout(() => loader.remove(), 500);
+        }
+      }, 300);
+
       const email = localStorage.getItem(SESSION_KEY);
       if (!email) {
         document.getElementById('auth-screen').classList.remove('hidden');
@@ -1635,7 +1648,8 @@
       window.speechSynthesis.speak(utterance);
     }
 
-    function startLiveConversation() 
+    function startLiveConversation() {
+      // ELIMINADA LA COMPROBACIÓN DE API KEY
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) return alert('Tu navegador no soporta reconocimiento de voz continuo. Usa Chrome.');
       window.speechSynthesis.cancel();
@@ -2236,6 +2250,21 @@
         .map(l => l.split('|').map(c => c.trim()));
     }
 
+    // ===== CARGA DE LIBRERÍAS PESADAS (LAZY LOADING) =====
+    async function loadExportLibraries() {
+      if (window.PDFLib) return; // Si ya están cargadas, no hace nada
+      
+      return new Promise((resolve, reject) => {
+        let loaded = 0;
+        const check = () => { if (++loaded === 4) resolve(); };
+        
+        const s1 = document.createElement('script'); s1.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js'; s1.onload = check; document.head.appendChild(s1);
+        const s2 = document.createElement('script'); s2.src = 'https://unpkg.com/@pdf-lib/fontkit@1.1.1/dist/fontkit.umd.min.js'; s2.onload = check; document.head.appendChild(s2);
+        const s3 = document.createElement('script'); s3.src = 'https://unpkg.com/docx@9/dist/index.iife.js'; s3.onload = check; document.head.appendChild(s3);
+        const s4 = document.createElement('script'); s4.src = 'https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js'; s4.onload = check; document.head.appendChild(s4);
+      });
+    }
+
     async function generatePdf(text, title, meta = {}) {
       const { PDFDocument, rgb } = PDFLib;
       const pdfDoc = await PDFDocument.create();
@@ -2499,9 +2528,11 @@
       btn.disabled = true;
       btn.innerText = 'Generando...';
       status.className = 'font-mono text-[11px] text-purple-300 min-h-[16px]';
-      status.innerText = '⏳ Generando documento...';
+      status.innerText = '⏳ Cargando librerías y generando documento...';
 
       try {
+        await loadExportLibraries(); // Cargamos las librerías en este momento (Lazy Loading)
+        
         const docTitle = title || 'Documento';
         const fullText = body || '';
 
