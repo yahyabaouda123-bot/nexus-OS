@@ -48,8 +48,21 @@
       color: #f1f5f9;
       transition: background 0.4s ease, color 0.3s ease;
     }
-    .crystal-panel { background: rgba(13, 16, 44, 0.64); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(167, 139, 250, 0.24); box-shadow: 0 14px 44px rgba(3, 5, 22, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12); transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
-    .crystal-card { background: linear-gradient(145deg, rgba(28, 36, 82, 0.58), rgba(22, 14, 52, 0.78)); backdrop-filter: blur(14px); border: 1px solid rgba(139, 92, 246, 0.24); box-shadow: 0 8px 28px rgba(4, 6, 24, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08); transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease; }
+    .crystal-panel {
+      background: rgba(13, 16, 44, 0.64);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(167, 139, 250, 0.24);
+      box-shadow: 0 14px 44px rgba(3, 5, 22, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .crystal-card {
+      background: linear-gradient(145deg, rgba(28, 36, 82, 0.58), rgba(22, 14, 52, 0.78));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(139, 92, 246, 0.24);
+      box-shadow: 0 8px 28px rgba(4, 6, 24, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
     html.light body { background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 48%, #dbeafe 85%, #f3e8ff 100%); color: #1e1b4b; }
     html.light .crystal-panel { background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(139, 92, 246, 0.28); box-shadow: 0 14px 40px rgba(99, 102, 241, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9); }
     html.light .crystal-card { background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(243, 238, 255, 0.78)); border: 1px solid rgba(129, 140, 248, 0.32); box-shadow: 0 6px 20px rgba(79, 70, 229, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95); }
@@ -76,8 +89,17 @@
     .gradient-btn:hover:not(:disabled) { box-shadow: 0 0 32px rgba(168, 85, 247, 0.75); filter: brightness(1.08); }
     .gradient-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .orb-stage { perspective: 900px; }
-    .crystal-orb-3d { position: relative; border-radius: 50%; background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.92) 0%, rgba(147, 197, 253, 0.62) 14%, rgba(99, 102, 241, 0.5) 38%, rgba(139, 92, 246, 0.7) 68%, rgba(26, 12, 66, 0.95) 100%); box-shadow: inset -16px -16px 34px rgba(12, 8, 42, 0.88), inset 12px 12px 26px rgba(191, 219, 254, 0.7), 0 0 40px rgba(99, 102, 241, 0.52), 0 0 80px rgba(168, 85, 247, 0.36); animation: orbFloat 5.5s ease-in-out infinite, orbHuePulse 8s ease-in-out infinite; transform-style: preserve-3d; transition: transform 0.3s ease, box-shadow 0.3s ease; }
-    html.light .crystal-orb-3d { background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.98) 0%, rgba(191, 219, 254, 0.85) 18%, rgba(129, 140, 248, 0.65) 45%, rgba(168, 85, 247, 0.72) 75%, rgba(76, 29, 149, 0.85) 100%); box-shadow: inset -12px -12px 26px rgba(91, 33, 182, 0.45), inset 12px 12px 26px rgba(255, 255, 255, 0.95), 0 0 45px rgba(99, 102, 241, 0.38), 0 0 85px rgba(192, 132, 252, 0.32); }
+    .crystal-orb-3d {
+      position: relative; border-radius: 50%;
+      background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.92) 0%, rgba(147, 197, 253, 0.62) 14%, rgba(99, 102, 241, 0.5) 38%, rgba(139, 92, 246, 0.7) 68%, rgba(26, 12, 66, 0.95) 100%);
+      box-shadow: inset -16px -16px 34px rgba(12, 8, 42, 0.88), inset 12px 12px 26px rgba(191, 219, 254, 0.7), 0 0 40px rgba(99, 102, 241, 0.52), 0 0 80px rgba(168, 85, 247, 0.36);
+      animation: orbFloat 5.5s ease-in-out infinite, orbHuePulse 8s ease-in-out infinite;
+      transform-style: preserve-3d; transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    html.light .crystal-orb-3d {
+      background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.98) 0%, rgba(191, 219, 254, 0.85) 18%, rgba(129, 140, 248, 0.65) 45%, rgba(168, 85, 247, 0.72) 75%, rgba(76, 29, 149, 0.85) 100%);
+      box-shadow: inset -12px -12px 26px rgba(91, 33, 182, 0.45), inset 12px 12px 26px rgba(255, 255, 255, 0.95), 0 0 45px rgba(99, 102, 241, 0.38), 0 0 85px rgba(192, 132, 252, 0.32);
+    }
     .crystal-orb-3d::before { content: ''; position: absolute; top: 11%; left: 17%; width: 34%; height: 20%; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(255,255,255,0)); transform: rotate(-28deg); filter: blur(1px); }
     .crystal-orb-3d::after { content: ''; position: absolute; inset: 14%; border-radius: 50%; background: conic-gradient(from 0deg, transparent, rgba(96, 165, 250, 0.65), rgba(192, 132, 252, 0.8), transparent); filter: blur(8px); animation: orbCoreSpin 6s linear infinite; }
     .orb-ring-1 { position: absolute; inset: -14%; border-radius: 50%; border: 1.5px solid rgba(147, 197, 253, 0.45); border-top-color: rgba(168, 85, 247, 0.92); transform: rotateX(72deg) rotateY(-18deg); animation: ringSpin1 6.5s linear infinite; pointer-events: none; }
@@ -100,10 +122,48 @@
     @keyframes pulse-red { 0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); } 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); } }
     .typing-cursor::after { content: '▊'; display: inline-block; margin-left: 3px; color: #a855f7; text-shadow: 0 0 8px #a855f7; animation: blink 0.9s infinite; }
     @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-    .perspective { perspective: 1000px; }
-    .preserve-3d { transform-style: preserve-3d; transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
-    .rotate-y-180 { transform: rotateY(180deg); }
-    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    
+    /* CSS DE FLASHCARDS 3D NIVEL APPLE */
+    .flashcard-container {
+      perspective: 1500px;
+      height: 14rem;
+      cursor: pointer;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform-style: preserve-3d;
+    }
+    .flashcard-container.is-flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-front, .flashcard-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 30px rgba(4, 6, 24, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+    .flashcard-front {
+      background: linear-gradient(135deg, rgba(30, 41, 89, 0.9) 0%, rgba(15, 23, 42, 0.9) 100%);
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(135deg, rgba(76, 29, 149, 0.8) 0%, rgba(30, 58, 138, 0.8) 100%);
+      border-color: rgba(168, 85, 247, 0.5);
+      box-shadow: 0 10px 30px rgba(76, 29, 149, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
     .drop-zone-active { border-color: rgba(168,85,247,0.9) !important; background: rgba(168,85,247,0.12) !important; }
     .auth-tab-active { background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 52%, #c084fc 100%); color: #fff; box-shadow: 0 0 22px rgba(139, 92, 246, 0.45); }
   </style>
@@ -237,10 +297,16 @@
         </div>
       </div>
 
-      <button onclick="openCustomizeModal()" class="w-full py-2.5 px-3 crystal-card hover:border-purple-400/50 rounded-xl text-xs font-medium text-indigo-100 flex items-center justify-between transition">
-        <span class="flex items-center gap-2">⚙️ Servidor & API Key</span>
-        <span id="api-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
-      </button>
+      <!-- BOTONERA DE AJUSTES Y CONFIGURACIÓN -->
+      <div class="space-y-2 mt-2">
+        <button onclick="openSettingsModal()" class="w-full py-2.5 px-3 crystal-card hover:border-purple-400/50 rounded-xl text-xs font-medium text-indigo-100 flex items-center justify-between transition">
+          <span class="flex items-center gap-2">🎛️ Personalidad IA</span>
+        </button>
+        <button onclick="openCustomizeModal()" class="w-full py-2.5 px-3 crystal-card hover:border-purple-400/50 rounded-xl text-xs font-medium text-indigo-100 flex items-center justify-between transition">
+          <span class="flex items-center gap-2">⚙️ Servidor & API Key</span>
+          <span id="api-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+        </button>
+      </div>
 
       <div class="pt-2 border-t border-indigo-300/15 space-y-1.5">
         <div class="flex items-center justify-between">
@@ -445,7 +511,7 @@
             <p class="text-xs text-indigo-200/75 mt-1">Rellena los campos y genera el archivo. No se exporta la conversación.</p>
           </div>
           <button onclick="translateLastDocument()" class="px-4 py-2 crystal-card hover:border-purple-400/50 text-indigo-100 font-mono text-[10px] uppercase rounded-xl transition flex items-center gap-2">
-            🌐 Traducir último documento
+            🌐 Traducir último doc
           </button>
         </div>
 
@@ -528,9 +594,9 @@
             <p class="text-xs text-indigo-200/70 mt-2 mb-4">Para profesionales que necesitan más.</p>
             <ul class="space-y-2 text-sm text-indigo-100/90 flex-1">
               <li class="flex items-start gap-2">✅ Todo lo del Plan Básico</li>
-              <li class="flex items-start gap-2">✅ Plantillas de documentos (informe, carta, presupuesto)</li>
+              <li class="flex items-start gap-2">✅ Personalidad de IA configurable (tono, longitud)</li>
+              <li class="flex items-start gap-2">✅ Traducción de documentos a Árabe y Francés</li>
               <li class="flex items-start gap-2">✅ Historial de documentos generados</li>
-              <li class="flex items-start gap-2">✅ Exportar conversaciones a PDF/Word</li>
               <li class="flex items-start gap-2">✅ Soporte prioritario</li>
               <li class="flex items-start gap-2">✅ Acceso anticipado a nuevas funciones</li>
             </ul>
@@ -634,6 +700,49 @@
     </div>
   </div>
 
+  <!-- MODAL DE AJUSTES DE PERSONALIDAD -->
+  <div id="settings-modal" class="hidden fixed inset-0 bg-indigo-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <div class="crystal-panel rounded-2xl max-w-lg w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-indigo-300/15 pb-3">
+        <h3 class="font-display text-sm font-bold text-white tracking-wider uppercase">🎛️ Personalidad de la IA</h3>
+        <button onclick="document.getElementById('settings-modal').classList.add('hidden')" class="text-indigo-200 hover:text-white">✕</button>
+      </div>
+      
+      <div class="space-y-4">
+        <div>
+          <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Longitud de respuesta</label>
+          <select id="persona-length" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+            <option value="concise">⚡ Súper Corta (Directo al grano)</option>
+            <option value="normal" selected>📝 Normal (Equilibrado)</option>
+            <option value="detailed">📚 Detallada (Explicación profunda)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Tono de voz</label>
+          <select id="persona-tone" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+            <option value="professional" selected>💼 Profesional (Serio y formal)</option>
+            <option value="funny">😄 Divertido (Con humor y chispa)</option>
+            <option value="empathetic">🤝 Empático (Cercano y comprensivo)</option>
+            <option value="sarcastic">😏 Sarcástico (Con ironía)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Formato de salida</label>
+          <select id="persona-format" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
+            <option value="text" selected>📄 Texto normal</option>
+            <option value="bullets">📌 Puntos clave (Bullets)</option>
+            <option value="stepbystep">🪜 Paso a paso (Tutorial)</option>
+            <option value="table">📊 Tabla (Comparativa)</option>
+          </select>
+        </div>
+      </div>
+
+      <button onclick="saveAdvancedSettings()" class="w-full py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl">Guardar Preferencias</button>
+    </div>
+  </div>
+
   <div id="decrypt-modal" class="hidden fixed inset-0 bg-indigo-950/85 backdrop-blur-md z-50 flex items-center justify-center p-4">
     <div class="crystal-panel rounded-2xl max-w-md w-full p-6 space-y-4">
       <div class="flex justify-between items-center border-b border-indigo-300/15 pb-3">
@@ -695,6 +804,12 @@
     let currentTheme = localStorage.getItem('nexus_theme') || 'dark';
     let currentPersona = 'balanced';
     let currentLanguage = localStorage.getItem('nexus_language') || 'es';
+    
+    // Variables de Personalidad
+    let personaLength = localStorage.getItem('nexus_persona_length') || 'normal';
+    let personaTone = localStorage.getItem('nexus_persona_tone') || 'professional';
+    let personaFormat = localStorage.getItem('nexus_persona_format') || 'text';
+
     let abortController = null;
     let masteredCards = new Set();
     let bestSpanishVoice = null;
@@ -735,14 +850,37 @@
     const BASE_RULES = `
     REGLAS OBLIGATORIAS:
     1. PROHIBIDO usar almohadillas (#) para títulos. Usa **negrita** o saltos de línea limpios.
-    2. TONO humano, cercano, con empatía real. Nada de robótico.
-    3. VE AL GRANO. Sin relleno, sin disculpas innecesarias.
-    4. Si pides documento largo, estructura con negritas y saltos de línea.
-    5. Nunca inventes datos. Si no sabes algo, dilo.`;
+    2. Nunca inventes datos. Si no sabes algo, dilo.
+    3. Si pides documento largo, estructura con negritas y saltos de línea.`;
 
-    function getLanguageInstruction() {
+    function getAdvancedPrompt() {
       const langMap = { 'es': 'español', 'ar': 'árabe estándar', 'fr': 'francés' };
-      return `\n\nIMPORTANTE: El usuario ha seleccionado el idioma ${langMap[currentLanguage]}. Debes responder SIEMPRE y ÚNICAMENTE en este idioma.`;
+      
+      const lengths = {
+        'concise': 'Responde de forma SÚPER CORTA. Ve directo al grano, sin saludos ni relleno. Máximo 2 o 3 frases.',
+        'normal': 'Responde de forma equilibrada. Explica lo necesario sin ser demasiado largo.',
+        'detailed': 'Responde de forma MUY DETALLADA. Da ejemplos, contexto y explicaciones profundas.'
+      };
+
+      const tones = {
+        'professional': 'Mantén un tono formal, serio y corporativo. Eres un experto.',
+        'funny': 'Usa un tono divertido, con humor y chispa. Usa emojis si hace falta.',
+        'empathetic': 'Usa un tono muy cercano, empático y comprensivo. Como un amigo.',
+        'sarcastic': 'Usa un tono ligeramente sarcástico e irónico, pero útil.'
+      };
+
+      const formats = {
+        'text': 'Usa párrafos de texto normales.',
+        'bullets': 'Usa listas de puntos clave (bullet points) para estructurar la respuesta.',
+        'stepbystep': 'Estructura la respuesta como un tutorial paso a paso (Paso 1, Paso 2...).',
+        'table': 'Intenta responder usando una tabla comparativa si es posible.'
+      };
+
+      return `\n\nREGLAS DE PERSONALIDAD:
+      - IDIOMA: Responde SIEMPRE en ${langMap[currentLanguage]}.
+      - LONGITUD: ${lengths[personaLength]}
+      - TONO: ${tones[personaTone]}
+      - FORMATO: ${formats[personaFormat]}`;
     }
 
     // ===== INDEXEDDB =====
@@ -1269,6 +1407,26 @@
 
     function registerPlanRequest(event) {}
 
+    // ===== FUNCIONES DE AJUSTES DE PERSONALIDAD =====
+    function openSettingsModal() {
+      document.getElementById('persona-length').value = personaLength;
+      document.getElementById('persona-tone').value = personaTone;
+      document.getElementById('persona-format').value = personaFormat;
+      document.getElementById('settings-modal').classList.remove('hidden');
+    }
+
+    function saveAdvancedSettings() {
+      personaLength = document.getElementById('persona-length').value;
+      personaTone = document.getElementById('persona-tone').value;
+      personaFormat = document.getElementById('persona-format').value;
+      
+      localStorage.setItem('nexus_persona_length', personaLength);
+      localStorage.setItem('nexus_persona_tone', personaTone);
+      localStorage.setItem('nexus_persona_format', personaFormat);
+      
+      document.getElementById('settings-modal').classList.add('hidden');
+    }
+
     function showWelcomeMessage() {
       const regen = document.getElementById('regen-top-btn');
       if (regen) regen.classList.add('hidden');
@@ -1566,7 +1724,7 @@
       1. Responde de forma súper natural, cercana y conversacional.
       2. Sé breve y dinámico (máximo 2 o 3 frases claras por turno).
       3. Prohibido usar almohadillas (#), asteriscos (*) ni bloques de código largos.`;
-      const systemPrompt = PERSONA_PROMPTS[currentPersona] + memoryBlock + voiceRules + getLanguageInstruction();
+      const systemPrompt = PERSONA_PROMPTS[currentPersona] + memoryBlock + voiceRules + getAdvancedPrompt();
       let replyText = '';
       try {
         if (isGroqKey(apiKey)) {
@@ -1796,7 +1954,9 @@
       const aiBubble = createStreamingAiBubble();
       const textContainer = aiBubble.querySelector('.ai-text-content');
       const memoryBlock = globalMemories.length ? `\nMEMORIA PERSISTENTE: ${globalMemories.join(' | ')}` : '';
-      const systemPrompt = PERSONA_PROMPTS[currentPersona] + memoryBlock + BASE_RULES + getLanguageInstruction();
+      
+      // INYECCIÓN DEL PROMPT AVANZADO
+      const systemPrompt = PERSONA_PROMPTS[currentPersona] + memoryBlock + BASE_RULES + getAdvancedPrompt();
 
       const recentContext = buildSmartContext();
       const latencyBadge = document.getElementById('latency-badge');
@@ -1965,22 +2125,18 @@
         document.getElementById('flashcards-score').classList.remove('hidden');
         document.getElementById('mastered-count').innerText = '0';
         
-        // CORRECCIÓN DE FLASHCARDS 3D AQUÍ
+        // NUEVO CÓDIGO DE FLASHCARDS 3D NIVEL APPLE
         grid.innerHTML = parsed.map((c, i) => `
-          <div class="perspective" style="perspective: 1000px;">
-            <div class="crystal-card rounded-2xl p-4 h-48 cursor-pointer relative" 
-                 style="transform-style: preserve-3d; transition: transform 0.6s;"
-                 onclick="this.style.transform = this.style.transform === 'rotateY(180deg)' ? 'rotateY(0deg)' : 'rotateY(180deg)'">
-              <div class="absolute inset-0 p-4 flex flex-col justify-between rounded-2xl" 
-                   style="backface-visibility: hidden; -webkit-backface-visibility: hidden; background: inherit;">
+          <div class="flashcard-container" onclick="this.classList.toggle('is-flipped')">
+            <div class="flashcard-inner">
+              <div class="flashcard-front">
                 <span class="font-mono text-[10px] text-purple-300">TARJETA ${i + 1} · PREGUNTA</span>
-                <p class="text-sm text-white font-semibold">${escapeHtml(c.q)}</p>
+                <p class="text-sm text-white font-semibold my-auto">${escapeHtml(c.q)}</p>
                 <span class="font-mono text-[9px] text-indigo-300/60">Click para girar ↻</span>
               </div>
-              <div class="absolute inset-0 p-4 flex flex-col justify-between rounded-2xl bg-gradient-to-br from-purple-500/20 to-blue-500/20" 
-                   style="backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: rotateY(180deg);">
+              <div class="flashcard-back">
                 <span class="font-mono text-[10px] text-blue-300">RESPUESTA</span>
-                <p class="text-sm text-white">${escapeHtml(c.a)}</p>
+                <p class="text-sm text-white my-auto">${escapeHtml(c.a)}</p>
                 <button onclick="event.stopPropagation(); markCardMastered(${i}, this)" class="self-end font-mono text-[10px] px-2 py-0.5 rounded bg-emerald-500/30 text-emerald-100 border border-emerald-400/40">✓ Dominada</button>
               </div>
             </div>
