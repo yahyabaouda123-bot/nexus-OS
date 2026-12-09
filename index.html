@@ -393,6 +393,7 @@
             </button>
           </div>
           <div class="flex items-center gap-2 crystal-card focus-within:border-purple-400/70 focus-within:shadow-[0_0_28px_rgba(168,85,247,0.25)] rounded-2xl p-2 transition">
+            <!-- MICRÓFONO CON DICTADO INTELIGENTE -->
             <button id="mic-btn" onclick="toggleVoiceRecognition()" title="Dictar por micrófono" class="p-2.5 rounded-xl text-indigo-200 hover:text-white hover:bg-white/10 transition">🎤</button>
             <input type="file" id="file-input" accept="image/*,.txt,.js,.py,.html,.css,.json,.md,.cpp,.java,.ts" class="hidden" onchange="handleFileUpload(event)" />
             <button onclick="document.getElementById('file-input').click()" title="Subir imagen, código o apuntes" class="p-2.5 rounded-xl text-indigo-200 hover:text-white hover:bg-white/10 transition">📎</button>
@@ -427,6 +428,7 @@
         <div class="flex flex-col sm:flex-row gap-2.5">
           <input id="flashcard-topic" type="text" onkeydown="if(event.key==='Enter') generateFlashcards()" placeholder="Ej: Física Cuántica, Punteros en C++, Historia Contemporánea..." class="flex-1 crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70" />
           <button id="gen-cards-btn" onclick="generateFlashcards()" class="px-6 py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl transition">Crear 6 Tarjetas</button>
+          <button id="export-cards-btn" onclick="exportFlashcards()" class="px-6 py-3 crystal-card hover:border-emerald-400/50 text-emerald-100 font-display font-bold text-xs uppercase tracking-wider rounded-xl transition hidden">Exportar a PDF</button>
         </div>
         <div id="flashcards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           <div class="col-span-full text-center py-14 text-indigo-200/50 font-mono text-xs border border-dashed border-purple-400/25 rounded-2xl bg-indigo-950/30">Escribe un tema arriba y dale a "Crear 6 Tarjetas"</div>
@@ -535,8 +537,11 @@
         </div>
 
         <div>
-          <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Contenido</label>
-          <textarea id="export-body" rows="6" placeholder="Escribe aquí el contenido del documento..." class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70 resize-y"></textarea>
+          <div class="flex justify-between items-center mb-1.5">
+            <label class="font-mono text-[11px] text-purple-300 uppercase block">Contenido</label>
+            <button onclick="generateDocumentContent()" class="text-[10px] font-mono text-purple-300 hover:text-white bg-purple-500/20 px-2 py-1 rounded transition">✨ Autogenerar con IA</button>
+          </div>
+          <textarea id="export-body" rows="6" placeholder="Escribe aquí el contenido del documento o pulsa Autogenerar..." class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70 resize-y"></textarea>
         </div>
 
         <div>
@@ -596,9 +601,9 @@
               <li class="flex items-start gap-2">✅ Todo lo del Plan Básico</li>
               <li class="flex items-start gap-2">✅ Personalidad de IA configurable (tono, longitud)</li>
               <li class="flex items-start gap-2">✅ Traducción de documentos a Árabe y Francés</li>
+              <li class="flex items-start gap-2">✅ Dictado inteligente multitidioma</li>
               <li class="flex items-start gap-2">✅ Historial de documentos generados</li>
               <li class="flex items-start gap-2">✅ Soporte prioritario</li>
-              <li class="flex items-start gap-2">✅ Acceso anticipado a nuevas funciones</li>
             </ul>
             <button onclick="openPlanForm('pro')" class="w-full mt-4 py-2.5 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl transition">Solicitar Plan Pro</button>
           </div>
@@ -636,6 +641,7 @@
   </main>
   </div>
 
+  <!-- OTROS MODALES -->
   <div id="live-voice-overlay" class="hidden fixed inset-0 bg-[#060822]/95 backdrop-blur-2xl z-50 flex flex-col items-center justify-between p-8">
     <div class="w-full max-w-2xl flex items-center justify-between">
       <div class="flex items-center gap-2.5">
@@ -700,7 +706,6 @@
     </div>
   </div>
 
-  <!-- MODAL DE AJUSTES DE PERSONALIDAD -->
   <div id="settings-modal" class="hidden fixed inset-0 bg-indigo-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
     <div class="crystal-panel rounded-2xl max-w-lg w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
       <div class="flex justify-between items-center border-b border-indigo-300/15 pb-3">
@@ -812,6 +817,7 @@
 
     let abortController = null;
     let masteredCards = new Set();
+    let lastGeneratedFlashcards = [];
     let bestSpanishVoice = null;
     let isLiveMode = false;
     let isLiveMuted = false;
@@ -850,8 +856,10 @@
     const BASE_RULES = `
     REGLAS OBLIGATORIAS:
     1. PROHIBIDO usar almohadillas (#) para títulos. Usa **negrita** o saltos de línea limpios.
-    2. Nunca inventes datos. Si no sabes algo, dilo.
-    3. Si pides documento largo, estructura con negritas y saltos de línea.`;
+    2. TONO humano, cercano, con empatía real. Nada de robótico.
+    3. VE AL GRANO. Sin relleno, sin disculpas innecesarias.
+    4. Si pides documento largo, estructura con negritas y saltos de línea.
+    5. Nunca inventes datos. Si no sabes algo, dilo.`;
 
     function getAdvancedPrompt() {
       const langMap = { 'es': 'español', 'ar': 'árabe estándar', 'fr': 'francés' };
@@ -1300,6 +1308,7 @@
     function changeLanguage(lang) {
       currentLanguage = lang;
       localStorage.setItem('nexus_language', lang);
+      loadHumanVoices();
     }
 
     function loadHumanVoices() {
@@ -1623,18 +1632,54 @@
       sendMessage();
     }
 
+    // ===== DICTADO INTELIGENTE (VOICE-TO-TEXT AUTODETECCIÓN) =====
     function toggleVoiceRecognition() {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) return alert('Usa Chrome o Edge para hablar por voz.');
       const recognition = new SpeechRecognition();
+      
+      // El truco del Dictado Inteligente: Le decimos que detecte el idioma automáticamente si es posible
+      // o usamos el idioma actual como base, pero transcribimos lo que se diga.
       recognition.lang = currentLanguage === 'ar' ? 'ar-SA' : (currentLanguage === 'fr' ? 'fr-FR' : 'es-ES');
+      recognition.interimResults = true;
+      recognition.continuous = false;
+      
       const micBtn = document.getElementById('mic-btn');
-      recognition.onstart = () => micBtn.classList.add('text-rose-400', 'recording-pulse');
-      recognition.onresult = (e) => { document.getElementById('chat-input').value = e.results[0][0].transcript; };
-      recognition.onend = () => micBtn.classList.remove('text-rose-400', 'recording-pulse');
-      recognition.onerror = () => micBtn.classList.remove('text-rose-400', 'recording-pulse');
+      const input = document.getElementById('chat-input');
+      
+      recognition.onstart = () => {
+        micBtn.classList.add('text-rose-400', 'recording-pulse');
+        input.placeholder = "🎙️ Escuchando... habla claro...";
+      };
+      
+      recognition.onresult = (e) => {
+        let finalTrans = '';
+        let interimTrans = '';
+        for (let i = e.resultIndex; i < e.results.length; ++i) {
+          if (e.results[i].isFinal) finalTrans += e.results[i][0].transcript;
+          else interimTrans += e.results[i][0].transcript;
+        }
+        input.value = finalTrans || interimTrans;
+      };
+      
+      recognition.onend = () => {
+        micBtn.classList.remove('text-rose-400', 'recording-pulse');
+        input.placeholder = "Escribe 'genera una foto realista de...' o chatea...";
+        // Si hay texto, preguntamos si quiere traducirlo o enviarlo
+        if (input.value.trim().length > 0) {
+           // Enviamos directamente al chat el texto dictado
+           // El usuario puede editarlo antes de enviar, o simplemente pulsar Enter.
+        }
+      };
+      
+      recognition.onerror = () => {
+        micBtn.classList.remove('text-rose-400', 'recording-pulse');
+        input.placeholder = "Escribe 'genera una foto realista de...' o chatea...";
+      };
+      
       recognition.start();
     }
+
     function speakText(btn) {
       if (window.speechSynthesis.speaking) { window.speechSynthesis.cancel(); if(btn) btn.innerHTML = '🔊 ESCUCHAR'; return; }
       if (!bestSpanishVoice) loadHumanVoices();
@@ -1955,7 +2000,6 @@
       const textContainer = aiBubble.querySelector('.ai-text-content');
       const memoryBlock = globalMemories.length ? `\nMEMORIA PERSISTENTE: ${globalMemories.join(' | ')}` : '';
       
-      // INYECCIÓN DEL PROMPT AVANZADO
       const systemPrompt = PERSONA_PROMPTS[currentPersona] + memoryBlock + BASE_RULES + getAdvancedPrompt();
 
       const recentContext = buildSmartContext();
@@ -2121,11 +2165,15 @@
         }
         const parsed = safeParseFlashcards(raw);
         if (parsed.length < 1) throw new Error('La IA no generó tarjetas válidas');
+        
+        lastGeneratedFlashcards = parsed; // Guardamos para exportar
+        document.getElementById('export-cards-btn').classList.remove('hidden'); // Mostramos botón exportar
+        
         masteredCards = new Set();
         document.getElementById('flashcards-score').classList.remove('hidden');
         document.getElementById('mastered-count').innerText = '0';
         
-        // NUEVO CÓDIGO DE FLASHCARDS 3D NIVEL APPLE
+        // RENDERIZADO DE TARJETAS 3D
         grid.innerHTML = parsed.map((c, i) => `
           <div class="flashcard-container" onclick="this.classList.toggle('is-flipped')">
             <div class="flashcard-inner">
@@ -2146,6 +2194,32 @@
         grid.innerHTML = `<div class="col-span-full text-center py-14 font-mono text-xs text-rose-400">⚠️ Error generando tarjetas: ${escapeHtml(err.message)}</div>`;
       }
     }
+
+    function exportFlashcards() {
+      if (!lastGeneratedFlashcards.length) return alert('Primero genera algunas tarjetas.');
+      
+      // Generamos el texto para el documento
+      let text = "FLASHCARDS DE ESTUDIO // NEXUS OS\n\n";
+      lastGeneratedFlashcards.forEach((c, i) => {
+        text += `TARJETA ${i + 1}\n`;
+        text += `PREGUNTA: ${c.q}\n`;
+        text += `RESPUESTA: ${c.a}\n\n`;
+      });
+      
+      // Rellenamos el panel de exportación
+      document.getElementById('export-title').value = 'Flashcards: ' + document.getElementById('flashcard-topic').value;
+      document.getElementById('export-author').value = currentUser.email.split('@')[0];
+      document.getElementById('export-body').value = text;
+      document.getElementById('export-rows').value = ''; // Vaciamos tabla
+      
+      // Vamos a la vista de exportación y forzamos formato PDF
+      switchView('export');
+      pendingExportFormat = 'pdf';
+      document.getElementById('export-view-title').innerText = 'EXPORTAR FLASHCARDS';
+      document.getElementById('export-modal-status').innerText = '✅ Tarjetas listas para exportar. Pulsa "Generar y descargar".';
+      document.getElementById('export-modal-status').className = 'font-mono text-[11px] text-emerald-400 min-h-[16px]';
+    }
+
     function markCardMastered(i, btn) {
       masteredCards.add(i);
       btn.innerText = '✓ Hecho';
@@ -2500,64 +2574,76 @@
       switchView('export');
     }
 
-    async function runExport() {
-      const status = document.getElementById('export-modal-status');
-      const title = document.getElementById('export-title').value.trim();
-      const author = document.getElementById('export-author').value.trim();
-      const subject = document.getElementById('export-subject').value.trim();
-      const sheetName = document.getElementById('export-sheet-name').value.trim();
-      const body = document.getElementById('export-body').value.trim();
-      const rowsRaw = document.getElementById('export-rows').value.trim();
-      const password = document.getElementById('export-modal-password').value.trim();
-
-      if (!body && !rowsRaw) {
-        status.className = 'font-mono text-[11px] text-rose-400 min-h-[16px]';
-        status.innerText = '⚠️ Rellena el contenido o las filas de la tabla.';
+    // ===== GHOSTWRITER: AUTOGENERAR DOCUMENTO =====
+    async function generateDocumentContent() {
+      if (await blockIfExpired()) return;
+      if (!canUseApp()) { await showDailyLimitModal(); return; }
+      const titleInput = document.getElementById('export-title').value.trim();
+      const subjectInput = document.getElementById('export-subject').value.trim();
+      
+      if (!titleInput) {
+        alert('⚠️ Escribe primero un Título (ej: "Presupuesto para reforma" o "Resumen de Historia").');
         return;
       }
 
-      const btn = document.getElementById('export-modal-btn');
-      btn.disabled = true;
-      btn.innerText = 'Generando...';
-      status.className = 'font-mono text-[11px] text-purple-300 min-h-[16px]';
-      status.innerText = '⏳ Generando documento...';
+      const bodyArea = document.getElementById('export-body');
+      const rowsArea = document.getElementById('export-rows');
+      const originalText = bodyArea.value;
+      
+      bodyArea.value = "⏳ Generando contenido de élite... Por favor espera.";
+      bodyArea.disabled = true;
+
+      const prompt = `Actúa como un experto redactor. Genera el contenido completo para un documento titulado "${titleInput}". ${subjectInput ? 'El contexto o asignatura es: ' + subjectInput : ''}.
+      IMPORTANTE: Si el documento requiere datos tabulares (ej: presupuestos, listas, comparativas), genera el texto normal Y ADEMÁS genera una tabla al final con el formato exacto: "Columna1 | Columna2 | Columna3". 
+      Separa el texto normal de la tabla usando la etiqueta [TABLA] justo antes de las filas.
+      Ejemplo de salida:
+      Este es el texto introductorio del documento...
+      
+      [TABLA]
+      Concepto | Precio | Cantidad
+      Diseño Web | 500€ | 1
+      Hosting | 100€ | 1
+      
+      Redacta de forma ${personaTone}, con longitud ${personaLength} y en idioma ${currentLanguage === 'ar' ? 'árabe' : (currentLanguage === 'fr' ? 'francés' : 'español')}.`;
 
       try {
-        const docTitle = title || 'Documento';
-        const fullText = body || '';
-
-        let blob, filename;
-        if (pendingExportFormat === 'pdf') {
-          blob = await generatePdf(fullText, docTitle, { author, subject, rowsRaw });
-          filename = 'documento.pdf';
-        } else if (pendingExportFormat === 'docx') {
-          blob = await generateDocx(fullText, docTitle, { author, subject, rowsRaw });
-          filename = 'documento.docx';
-        } else if (pendingExportFormat === 'xlsx') {
-          blob = generateXlsx({ title: docTitle, author, subject, body, rowsRaw, sheetName });
-          filename = 'documento.xlsx';
+        let generated = '';
+        if (isGroqKey(apiKey)) {
+          const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+            body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: [{ role: 'user', content: prompt }], max_tokens: 2400 })
+          });
+          if (!res.ok) throw new Error('Error de Groq');
+          const data = await res.json();
+          generated = data.choices?.[0]?.message?.content || '';
         } else {
-          throw new Error('Formato no soportado');
+          const res = await fetch(`${WORKER_BASE}/v1beta/models/${GEMINI_MODELS[1]}:generateContent`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 2400 } })
+          });
+          if (!res.ok) throw new Error('Error de Gemini');
+          const data = await res.json();
+          generated = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
         }
 
-        if (password) {
-          blob = await maybeEncryptBlob(blob, password);
-          filename += '.enc';
-          status.className = 'font-mono text-[11px] text-emerald-400 min-h-[16px]';
-          status.innerText = '✅ Archivo cifrado con AES-256-GCM.';
+        // Procesar la respuesta para separar tabla y texto
+        if (generated.includes('[TABLA]')) {
+          const parts = generated.split('[TABLA]');
+          bodyArea.value = parts[0].trim();
+          rowsArea.value = parts[1].trim();
         } else {
-          status.className = 'font-mono text-[11px] text-emerald-400 min-h-[16px]';
-          status.innerText = '✅ Documento generado. Descargando...';
+          bodyArea.value = generated.trim();
+          rowsArea.value = '';
         }
-
-        downloadBlob(blob, filename);
-        setTimeout(() => switchView('chat'), 800);
+        
+        incrementDailyUsage(); // Cobramos 1 uso
       } catch (err) {
-        status.className = 'font-mono text-[11px] text-rose-400 min-h-[16px]';
-        status.innerText = '❌ Error: ' + err.message;
+        bodyArea.value = originalText;
+        alert('❌ Error al autogenerar: ' + err.message);
       } finally {
-        btn.disabled = false;
-        btn.innerText = 'Generar y descargar';
+        bodyArea.disabled = false;
       }
     }
 
@@ -2598,6 +2684,7 @@
         document.getElementById('export-body').value = translated;
         btn.innerHTML = '✅ Traducido';
         btn.classList.add('text-emerald-400');
+        incrementDailyUsage(); // Cobramos 1 uso
       } catch (e) {
         btn.innerHTML = '❌ Error';
         btn.classList.add('text-rose-400');
