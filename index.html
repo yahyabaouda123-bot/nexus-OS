@@ -123,54 +123,19 @@
     .typing-cursor::after { content: '▊'; display: inline-block; margin-left: 3px; color: #a855f7; text-shadow: 0 0 8px #a855f7; animation: blink 0.9s infinite; }
     @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     
-    /* CSS DE FLASHCARDS 3D NIVEL APPLE */
-    .flashcard-container {
-      perspective: 1500px;
-      height: 14rem;
-      cursor: pointer;
-    }
-    .flashcard-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      text-align: center;
-      transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      transform-style: preserve-3d;
-    }
-    .flashcard-container.is-flipped .flashcard-inner {
-      transform: rotateY(180deg);
-    }
-    .flashcard-front, .flashcard-back {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      -webkit-backface-visibility: hidden;
-      backface-visibility: hidden;
-      border-radius: 1.25rem;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 10px 30px rgba(4, 6, 24, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(139, 92, 246, 0.3);
-    }
-    .flashcard-front {
-      background: linear-gradient(135deg, rgba(30, 41, 89, 0.9) 0%, rgba(15, 23, 42, 0.9) 100%);
-    }
-    .flashcard-back {
-      transform: rotateY(180deg);
-      background: linear-gradient(135deg, rgba(76, 29, 149, 0.8) 0%, rgba(30, 58, 138, 0.8) 100%);
-      border-color: rgba(168, 85, 247, 0.5);
-      box-shadow: 0 10px 30px rgba(76, 29, 149, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    }
-
+    .flashcard-container { perspective: 1500px; height: 14rem; cursor: pointer; }
+    .flashcard-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-style: preserve-3d; }
+    .flashcard-container.is-flipped .flashcard-inner { transform: rotateY(180deg); }
+    .flashcard-front, .flashcard-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 1.25rem; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 10px 30px rgba(4, 6, 24, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1); border: 1px solid rgba(139, 92, 246, 0.3); }
+    .flashcard-front { background: linear-gradient(135deg, rgba(30, 41, 89, 0.9) 0%, rgba(15, 23, 42, 0.9) 100%); }
+    .flashcard-back { transform: rotateY(180deg); background: linear-gradient(135deg, rgba(76, 29, 149, 0.8) 0%, rgba(30, 58, 138, 0.8) 100%); border-color: rgba(168, 85, 247, 0.5); box-shadow: 0 10px 30px rgba(76, 29, 149, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
     .drop-zone-active { border-color: rgba(168,85,247,0.9) !important; background: rgba(168,85,247,0.12) !important; }
     .auth-tab-active { background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 52%, #c084fc 100%); color: #fff; box-shadow: 0 0 22px rgba(139, 92, 246, 0.45); }
   </style>
 </head>
 <body class="h-screen flex overflow-hidden p-2 sm:p-3 gap-3 select-none">
 
-  <!-- PANTALLA DE REGISTRO / LOGIN -->
+  <!-- REGISTRO / LOGIN -->
   <div id="auth-screen" class="hidden fixed inset-0 z-[200] flex items-center justify-center p-4">
     <div class="crystal-panel rounded-2xl max-w-md w-full p-6 space-y-5 relative overflow-hidden">
       <div class="pointer-events-none absolute -top-20 -right-20 w-48 h-48 opacity-20">
@@ -180,7 +145,6 @@
           <div class="crystal-orb-3d w-32 h-32"></div>
         </div>
       </div>
-
       <div class="text-center relative z-10">
         <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-blue-500/30 to-purple-500/30 border border-purple-300/35 flex items-center justify-center shadow-inner mb-3">
           <span class="font-display font-black text-indigo-200 text-xl">N</span>
@@ -188,12 +152,10 @@
         <h1 class="font-display text-lg font-bold tracking-widest text-white">NEXUS <span class="text-purple-300">OS</span></h1>
         <p class="font-mono text-[10px] text-indigo-300/75 tracking-widest uppercase mt-0.5">Hyper-Speed Core</p>
       </div>
-
       <div class="flex gap-1.5 p-1 bg-indigo-950/50 rounded-xl relative z-10">
         <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg text-[11px] font-mono uppercase tracking-wider transition auth-tab-active">Entrar</button>
         <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 py-2 rounded-lg text-[11px] font-mono uppercase tracking-wider text-indigo-200/70 hover:text-white transition">Crear cuenta</button>
       </div>
-
       <div class="space-y-3 relative z-10">
         <div>
           <label class="font-mono text-[10px] text-purple-300 uppercase block mb-1">Correo electrónico</label>
@@ -208,11 +170,8 @@
           <input id="auth-password-confirm" type="password" placeholder="Repite la contraseña" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
         </div>
       </div>
-
       <p id="auth-status" class="font-mono text-[11px] text-indigo-300/70 min-h-[16px] text-center relative z-10"></p>
-
       <button id="auth-submit-btn" onclick="handleAuthSubmit()" class="w-full py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl relative z-10">Entrar</button>
-
       <div class="border-t border-indigo-300/15 pt-3 relative z-10">
         <p class="text-[10px] text-indigo-200/60 leading-relaxed text-center">
           🔒 <strong class="text-indigo-100">Todo se queda en tu ordenador.</strong><br>
@@ -297,7 +256,6 @@
         </div>
       </div>
 
-      <!-- BOTONERA DE AJUSTES Y CONFIGURACIÓN -->
       <div class="space-y-2 mt-2">
         <button onclick="openSettingsModal()" class="w-full py-2.5 px-3 crystal-card hover:border-purple-400/50 rounded-xl text-xs font-medium text-indigo-100 flex items-center justify-between transition">
           <span class="flex items-center gap-2">🎛️ Personalidad IA</span>
@@ -318,10 +276,7 @@
           <button onclick="exportLastAs('docx')" title="Generar Word (.docx) en tu dispositivo" class="crystal-card hover:border-indigo-400/50 rounded-lg py-1.5 text-[10px] font-mono text-indigo-100 transition">📝 WORD</button>
           <button onclick="exportLastAs('xlsx')" title="Generar Excel (.xlsx) en tu dispositivo" class="crystal-card hover:border-emerald-400/50 rounded-lg py-1.5 text-[10px] font-mono text-indigo-100 transition">📊 EXCEL</button>
         </div>
-        <button onclick="openDecryptModal()" title="Recuperar un archivo .enc sin conexión"
-                class="w-full text-[9px] font-mono text-indigo-300/60 hover:text-purple-300 transition py-0.5">
-          ¿Tienes un archivo .enc? Descífralo aquí →
-        </button>
+        <button onclick="openDecryptModal()" title="Recuperar un archivo .enc sin conexión" class="w-full text-[9px] font-mono text-indigo-300/60 hover:text-purple-300 transition py-0.5">¿Tienes un archivo .enc? Descífralo aquí →</button>
       </div>
 
       <div class="pt-2 border-t border-indigo-300/15 flex-1 min-h-[80px] flex flex-col">
@@ -360,10 +315,19 @@
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <select id="language-select" onchange="changeLanguage(this.value)" class="bg-indigo-500/20 text-white text-[11px] font-mono rounded-xl px-2 py-1.5 border border-purple-300/30 outline-none cursor-pointer">
+        <select id="language-select" onchange="changeLanguage(this.value)" class="bg-indigo-500/20 text-white text-[11px] font-mono rounded-xl px-2 py-1.5 border border-purple-300/30 outline-none cursor-pointer max-w-[100px]">
           <option value="es" class="bg-indigo-950">🇪🇸 ES</option>
+          <option value="en" class="bg-indigo-950">🇬🇧 EN</option>
           <option value="ar" class="bg-indigo-950">🇲🇦 AR</option>
           <option value="fr" class="bg-indigo-950">🇫🇷 FR</option>
+          <option value="de" class="bg-indigo-950">🇩🇪 DE</option>
+          <option value="it" class="bg-indigo-950">🇮🇹 IT</option>
+          <option value="pt" class="bg-indigo-950">🇵🇹 PT</option>
+          <option value="ru" class="bg-indigo-950">🇷🇺 RU</option>
+          <option value="zh" class="bg-indigo-950">🇨🇳 ZH</option>
+          <option value="ja" class="bg-indigo-950">🇯🇵 JA</option>
+          <option value="hi" class="bg-indigo-950">🇮🇳 HI</option>
+          <option value="tr" class="bg-indigo-950">🇹🇷 TR</option>
         </select>
         <span id="daily-usage-badge" class="font-mono text-[11px] px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-200 border border-purple-300/30 transition">USO: 0/5</span>
         <button onclick="switchView('plans')" id="trial-badge" class="font-mono text-[11px] px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-200 border border-purple-300/30 transition hover:bg-purple-500/30">PRUEBA: 15 DÍAS</button>
@@ -387,13 +351,13 @@
               <button onclick="setPersonaMode('coder')" id="mode-coder" class="mode-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/5 text-indigo-200/70 hover:text-white border border-white/10 transition">💻 Programador Pro</button>
               <button onclick="setPersonaMode('tutor')" id="mode-tutor" class="mode-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/5 text-indigo-200/70 hover:text-white border border-white/10 transition">🎓 Tutor Estudio</button>
               <button onclick="setPersonaMode('office')" id="mode-office" class="mode-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/5 text-indigo-200/70 hover:text-white border border-white/10 transition">💼 Oficina Pro</button>
+              <button onclick="setPersonaMode('meeting')" id="mode-meeting" class="mode-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/5 text-indigo-200/70 hover:text-white border border-white/10 transition">🎙️ Reunión</button>
             </div>
             <button onclick="regenerateLastResponse()" id="regen-top-btn" class="hidden font-mono text-[10px] text-purple-300 hover:text-white transition">
               ↻ Regenerar última respuesta
             </button>
           </div>
           <div class="flex items-center gap-2 crystal-card focus-within:border-purple-400/70 focus-within:shadow-[0_0_28px_rgba(168,85,247,0.25)] rounded-2xl p-2 transition">
-            <!-- MICRÓFONO CON DICTADO INTELIGENTE -->
             <button id="mic-btn" onclick="toggleVoiceRecognition()" title="Dictar por micrófono" class="p-2.5 rounded-xl text-indigo-200 hover:text-white hover:bg-white/10 transition">🎤</button>
             <input type="file" id="file-input" accept="image/*,.txt,.js,.py,.html,.css,.json,.md,.cpp,.java,.ts" class="hidden" onchange="handleFileUpload(event)" />
             <button onclick="document.getElementById('file-input').click()" title="Subir imagen, código o apuntes" class="p-2.5 rounded-xl text-indigo-200 hover:text-white hover:bg-white/10 transition">📎</button>
@@ -539,7 +503,7 @@
         <div>
           <div class="flex justify-between items-center mb-1.5">
             <label class="font-mono text-[11px] text-purple-300 uppercase block">Contenido</label>
-            <button onclick="generateDocumentContent()" class="text-[10px] font-mono text-purple-300 hover:text-white bg-purple-500/20 px-2 py-1 rounded transition">✨ Autogenerar con IA</button>
+            <button onclick="generateDocumentContent()" class="text-[10px] font-mono text-purple-300 hover:text-white bg-purple-500/20 px-2 py-1 rounded transition">✨ Autogenerar con IA (PRO)</button>
           </div>
           <textarea id="export-body" rows="6" placeholder="Escribe aquí el contenido del documento o pulsa Autogenerar..." class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70 resize-y"></textarea>
         </div>
@@ -600,9 +564,10 @@
             <ul class="space-y-2 text-sm text-indigo-100/90 flex-1">
               <li class="flex items-start gap-2">✅ Todo lo del Plan Básico</li>
               <li class="flex items-start gap-2">✅ Personalidad de IA configurable (tono, longitud)</li>
-              <li class="flex items-start gap-2">✅ Traducción de documentos a Árabe y Francés</li>
+              <li class="flex items-start gap-2">✅ Traducción de documentos a +90 idiomas</li>
+              <li class="flex items-start gap-2">✅ Ghostwriter (Autogenerar documentos con IA)</li>
               <li class="flex items-start gap-2">✅ Dictado inteligente multitidioma</li>
-              <li class="flex items-start gap-2">✅ Historial de documentos generados</li>
+              <li class="flex items-start gap-2">✅ Modo Reunión (Resumen de transcripciones)</li>
               <li class="flex items-start gap-2">✅ Soporte prioritario</li>
             </ul>
             <button onclick="openPlanForm('pro')" class="w-full mt-4 py-2.5 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl transition">Solicitar Plan Pro</button>
@@ -641,7 +606,7 @@
   </main>
   </div>
 
-  <!-- OTROS MODALES -->
+  <!-- MODALES -->
   <div id="live-voice-overlay" class="hidden fixed inset-0 bg-[#060822]/95 backdrop-blur-2xl z-50 flex flex-col items-center justify-between p-8">
     <div class="w-full max-w-2xl flex items-center justify-between">
       <div class="flex items-center gap-2.5">
@@ -786,7 +751,7 @@
       </button>
       <div class="border-t border-indigo-300/15 pt-3">
         <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Código de activación</label>
-        <input id="activation-code-input" type="text" placeholder="NEXUS-20260315-A1B2C3D4E5F6" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono uppercase" />
+        <input id="activation-code-input" type="text" placeholder="NEXUS-PRO-20260315-A1B2C3D4E5F6" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono uppercase" />
       </div>
       <p id="activation-status" class="font-mono text-[11px] text-indigo-300/70 min-h-[16px]"></p>
       <button id="activation-btn" onclick="submitActivationCode()" class="w-full py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl">Activar</button>
@@ -810,7 +775,6 @@
     let currentPersona = 'balanced';
     let currentLanguage = localStorage.getItem('nexus_language') || 'es';
     
-    // Variables de Personalidad
     let personaLength = localStorage.getItem('nexus_persona_length') || 'normal';
     let personaTone = localStorage.getItem('nexus_persona_tone') || 'professional';
     let personaFormat = localStorage.getItem('nexus_persona_format') || 'text';
@@ -850,7 +814,8 @@
       balanced: `Eres Nexus OS, una inteligencia artificial con personalidad humana, cercana, natural y con chispa. Hablas como un amigo brillante que domina tanto programación como estudio. Eres directo, útil y nunca condescendiente.`,
       coder: `Eres Nexus OS en Modo Programador Senior. Eres un arquitecto de software brillante: entregas código limpio, moderno, completo y ejecutable. Explicas decisiones técnicas clave sin rodeos, señalas edge cases y buenas prácticas.`,
       tutor: `Eres Nexus OS en Modo Tutor de Estudio. Explicas cualquier materia de forma clara, visual y memorable con ejemplos cotidianos. Aplicas Pomodoro, Active Recall y Repetición Espaciada cuando tiene sentido pedagógico.`,
-      office: `Eres Nexus OS en Modo Oficina Pro. Eres un asistente administrativo y ejecutivo de élite. Tu especialidad es redactar correos formales, cartas de presentación, presupuestos detallados, facturas y documentos corporativos con un tono profesional y persuasivo. Si te piden tablas para Excel, devuélvelas en formato "Columna1 | Columna2".`
+      office: `Eres Nexus OS en Modo Oficina Pro. Eres un asistente administrativo y ejecutivo de élite. Tu especialidad es redactar correos formales, cartas de presentación, presupuestos detallados, facturas y documentos corporativos con un tono profesional y persuasivo. Si te piden tablas para Excel, devuélvelas en formato "Columna1 | Columna2".`,
+      meeting: `Eres Nexus OS en Modo Reunión. El usuario te pegará una transcripción o notas de una reunión. Tu trabajo es resumirla y estructurarla en: 1. Puntos clave, 2. Tareas pendientes (con responsables si los hay), 3. Próximos pasos. Sé muy conciso y profesional.`
     };
 
     const BASE_RULES = `
@@ -859,10 +824,15 @@
     2. TONO humano, cercano, con empatía real. Nada de robótico.
     3. VE AL GRANO. Sin relleno, sin disculpas innecesarias.
     4. Si pides documento largo, estructura con negritas y saltos de línea.
-    5. Nunca inventes datos. Si no sabes algo, dilo.`;
+    5. Nunca inventes datos. Si no sabes algo, dilo.
+    6. Si generas una tabla, usa EXACTAMENTE el formato: "Columna1 | Columna2 | Columna3" en líneas separadas.`;
 
     function getAdvancedPrompt() {
-      const langMap = { 'es': 'español', 'ar': 'árabe estándar', 'fr': 'francés' };
+      const langMap = { 
+        'es': 'español', 'en': 'inglés', 'ar': 'árabe estándar', 'fr': 'francés',
+        'de': 'alemán', 'it': 'italiano', 'pt': 'portugués', 'ru': 'ruso',
+        'zh': 'chino mandarín', 'ja': 'japonés', 'hi': 'hindi', 'tr': 'turco'
+      };
       
       const lengths = {
         'concise': 'Responde de forma SÚPER CORTA. Ve directo al grano, sin saludos ni relleno. Máximo 2 o 3 frases.',
@@ -885,7 +855,7 @@
       };
 
       return `\n\nREGLAS DE PERSONALIDAD:
-      - IDIOMA: Responde SIEMPRE en ${langMap[currentLanguage]}.
+      - IDIOMA: Responde SIEMPRE y ÚNICAMENTE en ${langMap[currentLanguage] || 'español'}.
       - LONGITUD: ${lengths[personaLength]}
       - TONO: ${tones[personaTone]}
       - FORMATO: ${formats[personaFormat]}`;
@@ -1062,7 +1032,7 @@
       document.getElementById('auth-screen').classList.remove('hidden');
     }
 
-    // ===== LÍMITE Y PRUEBA =====
+    // ===== LÍMITES Y CREADOR =====
     function getTrialStart() {
       let start = parseInt(localStorage.getItem(TRIAL_KEY) || '0', 10);
       if (!start) {
@@ -1077,18 +1047,23 @@
     }
 
     function getAccessStatus() {
+      const planType = localStorage.getItem('nexus_plan_type');
+      if (planType === 'creator') {
+        return { mode: 'paid', daysLeft: 9999, expired: false, plan: 'creator' };
+      }
+      
       const now = Date.now();
       const paidUntil = getPaidUntil();
       if (paidUntil > now) {
         const daysLeft = Math.ceil((paidUntil - now) / (1000 * 60 * 60 * 24));
-        return { mode: 'paid', daysLeft, expired: false };
+        return { mode: 'paid', daysLeft, expired: false, plan: planType };
       }
       const start = getTrialStart();
       const elapsedMs = now - start;
       const elapsedDays = elapsedMs / (1000 * 60 * 60 * 24);
       const daysLeft = Math.max(0, Math.ceil(TRIAL_DAYS - elapsedDays));
       const expired = elapsedDays >= TRIAL_DAYS;
-      return { mode: 'trial', daysLeft, expired };
+      return { mode: 'trial', daysLeft, expired, plan: 'trial' };
     }
 
     function getDailyUsage() {
@@ -1110,6 +1085,9 @@
     }
 
     function canUseApp() {
+      const planType = localStorage.getItem('nexus_plan_type');
+      if (planType === 'creator' || planType === 'pro') return true;
+      
       const status = getAccessStatus();
       if (status.mode === 'paid') return true;
       const usage = getDailyUsage();
@@ -1127,6 +1105,19 @@
     function updateDailyUsageUI() {
       const badge = document.getElementById('daily-usage-badge');
       if (!badge) return;
+      const planType = localStorage.getItem('nexus_plan_type');
+      
+      if (planType === 'creator') {
+        badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-yellow-500/20 text-yellow-300 border border-yellow-400/50 transition';
+        badge.innerText = '♾️ SIN LÍMITE';
+        return;
+      }
+      if (planType === 'pro') {
+        badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 transition';
+        badge.innerText = '✅ SIN LÍMITE';
+        return;
+      }
+
       const status = getAccessStatus();
       if (status.mode === 'paid') {
         badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 transition';
@@ -1165,9 +1156,14 @@
       const badge = document.getElementById('trial-badge');
       if (!badge) return;
       const status = getAccessStatus();
-      if (status.mode === 'paid') {
+      const planType = localStorage.getItem('nexus_plan_type');
+      
+      if (planType === 'creator') {
+        badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-yellow-500/20 text-yellow-300 border border-yellow-400/50 transition shadow-[0_0_15px_rgba(234,179,8,0.3)]';
+        badge.innerText = '👑 MODO CREADOR';
+      } else if (status.mode === 'paid') {
         badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 transition hover:bg-emerald-500/30';
-        badge.innerText = `✅ ACTIVO: ${status.daysLeft} DÍA${status.daysLeft === 1 ? '' : 'S'}`;
+        badge.innerText = `✅ ${planType === 'pro' ? 'PLAN PRO' : 'PLAN BÁSICO'}: ${status.daysLeft} DÍA${status.daysLeft === 1 ? '' : 'S'}`;
       } else if (status.expired) {
         badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-200 border border-rose-400/40 transition hover:bg-rose-500/30';
         badge.innerText = '⚠️ PRUEBA CADUCADA — CONTACTA PARA PAGAR';
@@ -1180,6 +1176,8 @@
     }
 
     function isAccessBlocked() {
+      const planType = localStorage.getItem('nexus_plan_type');
+      if (planType === 'creator' || planType === 'pro') return false;
       const status = getAccessStatus();
       return status.mode === 'trial' && status.expired;
     }
@@ -1201,27 +1199,45 @@
 
     async function validateActivationCode(code, email) {
       const clean = (code || '').trim().toUpperCase();
-      const match = clean.match(/^NEXUS-(\d{8})-([A-F0-9]{12})$/);
+      
+      const creatorMatch = clean.match(/^NEXUS-CREATOR-SUPREME-([A-F0-9]{16})$/);
+      if (creatorMatch) {
+        const sig = creatorMatch[1];
+        const payload = `${email.toLowerCase()}|CREATOR|PERMANENT`;
+        const expectedSig = (await hmacSha256Hex(ACTIVATION_SECRET, payload)).slice(0, 16).toUpperCase();
+        if (expectedSig !== sig) return { ok: false, reason: 'Código de creador inválido para este email.' };
+        return { ok: true, expiresAt: Date.now() + (100 * 365 * 24 * 60 * 60 * 1000), plan: 'creator' };
+      }
+
+      const match = clean.match(/^NEXUS-(BASIC|PRO)-(\d{8})-([A-F0-9]{12})$/);
       if (!match) return { ok: false, reason: 'Formato de código inválido.' };
-      const [, dateStr, sig] = match;
+      
+      const [, planType, dateStr, sig] = match;
       const y = parseInt(dateStr.slice(0, 4), 10);
       const m = parseInt(dateStr.slice(4, 6), 10) - 1;
       const d = parseInt(dateStr.slice(6, 8), 10);
       const expiresAt = Date.UTC(y, m, d, 23, 59, 59);
+      
       if (Date.now() > expiresAt) return { ok: false, reason: 'El código ha caducado.' };
-      const payload = `${email.toLowerCase()}|${expiresAt}`;
+      
+      const payload = `${email.toLowerCase()}|${expiresAt}|${planType.toLowerCase()}`;
       const expectedSig = (await hmacSha256Hex(ACTIVATION_SECRET, payload)).slice(0, 12).toUpperCase();
+      
       if (expectedSig !== sig) return { ok: false, reason: 'Código no válido para esta cuenta.' };
-      return { ok: true, expiresAt };
+      
+      return { ok: true, expiresAt, plan: planType.toLowerCase() };
     }
 
     async function activateWithCode(code) {
       if (!currentUser) return { ok: false, reason: 'No hay usuario activo.' };
       const result = await validateActivationCode(code, currentUser.email);
       if (!result.ok) return result;
+      
       localStorage.setItem(PAID_UNTIL_KEY, String(result.expiresAt));
+      localStorage.setItem('nexus_plan_type', result.plan);
+      
       updateTrialUI();
-      return { ok: true, expiresAt: result.expiresAt };
+      return { ok: true, expiresAt: result.expiresAt, plan: result.plan };
     }
 
     function showExpiredModal() {
@@ -1254,8 +1270,8 @@
       btn.disabled = false;
       if (result.ok) {
         status.className = 'font-mono text-[11px] text-emerald-400 min-h-[16px]';
-        status.innerText = `✅ Código válido. Activo hasta ${new Date(result.expiresAt).toLocaleDateString('es-ES')}.`;
-        setTimeout(() => { closeExpiredModal(); }, 1500);
+        status.innerText = `✅ Código válido. Plan ${result.plan.toUpperCase()} activado hasta ${new Date(result.expiresAt).toLocaleDateString('es-ES')}.`;
+        setTimeout(() => { closeExpiredModal(); }, 2000);
       } else {
         status.className = 'font-mono text-[11px] text-rose-400 min-h-[16px]';
         status.innerText = '❌ ' + result.reason;
@@ -1311,10 +1327,19 @@
       loadHumanVoices();
     }
 
+    function getVoiceCode() {
+      const map = {
+        'es': 'es-ES', 'en': 'en-US', 'ar': 'ar-SA', 'fr': 'fr-FR',
+        'de': 'de-DE', 'it': 'it-IT', 'pt': 'pt-PT', 'ru': 'ru-RU',
+        'zh': 'zh-CN', 'ja': 'ja-JP', 'hi': 'hi-IN', 'tr': 'tr-TR'
+      };
+      return map[currentLanguage] || 'es-ES';
+    }
+
     function loadHumanVoices() {
       const voices = window.speechSynthesis.getVoices();
       if (!voices.length) return;
-      const langCode = currentLanguage === 'ar' ? 'ar' : (currentLanguage === 'fr' ? 'fr' : 'es');
+      const langCode = getVoiceCode().split('-')[0];
       const filtered = voices.filter(v => v.lang.toLowerCase().startsWith(langCode));
       bestSpanishVoice = filtered[0] || voices.find(v => v.lang.startsWith('es')) || voices[0];
     }
@@ -1342,7 +1367,7 @@
 
     function setPersonaMode(mode) {
       currentPersona = mode;
-      ['balanced', 'coder', 'tutor', 'office'].forEach(m => {
+      ['balanced', 'coder', 'tutor', 'office', 'meeting'].forEach(m => {
         const btn = document.getElementById('mode-' + m);
         if (!btn) return;
         btn.className = m === mode ? 'mode-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-purple-500/30 text-white border border-purple-300/40 transition' : 'mode-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/5 text-indigo-200/70 hover:text-white border border-white/10 transition';
@@ -1416,7 +1441,6 @@
 
     function registerPlanRequest(event) {}
 
-    // ===== FUNCIONES DE AJUSTES DE PERSONALIDAD =====
     function openSettingsModal() {
       document.getElementById('persona-length').value = personaLength;
       document.getElementById('persona-tone').value = personaTone;
@@ -1493,6 +1517,7 @@
           <div class="mt-2 flex items-center gap-3 opacity-0 transition-opacity duration-300 ai-actions">
             <button onclick="copyAiResponse(this)" class="text-[10px] font-mono text-indigo-300 hover:text-white transition flex items-center gap-1">📋 COPIAR</button>
             <button onclick="speakText(this)" class="text-[10px] font-mono text-indigo-300 hover:text-white transition flex items-center gap-1">🔊 ESCUCHAR</button>
+            <button onclick="extractTableToExcel(this)" class="hidden text-[10px] font-mono text-emerald-300 hover:text-white transition flex items-center gap-1 bg-emerald-500/10 px-2 py-0.5 rounded">📊 EXPORTAR TABLA A EXCEL</button>
           </div>
         </div>`;
       container.appendChild(wrap);
@@ -1509,6 +1534,30 @@
         btn.classList.add('text-emerald-400');
         setTimeout(() => { btn.innerHTML = originalText; btn.classList.remove('text-emerald-400'); }, 2000);
       });
+    }
+
+    // NUEVO: Detector de tablas en el chat para exportar directo
+    function extractTableToExcel(btn) {
+      const wrapper = btn.closest('.ai-bubble-wrapper');
+      const text = wrapper.querySelector('.ai-text-content').innerText;
+      
+      const lines = text.split('\n');
+      const tableLines = lines.filter(l => l.includes('|'));
+      
+      if (tableLines.length < 2) {
+        alert('No se ha detectado una tabla válida en este mensaje.');
+        return;
+      }
+
+      document.getElementById('export-rows').value = tableLines.join('\n');
+      document.getElementById('export-title').value = 'Tabla extraída de Nexus OS';
+      document.getElementById('export-body').value = 'Datos extraídos automáticamente de la conversación.';
+      
+      switchView('export');
+      pendingExportFormat = 'xlsx';
+      document.getElementById('export-view-title').innerText = 'EXPORTAR TABLA A EXCEL';
+      document.getElementById('export-modal-status').innerText = '✅ Tabla lista. Pulsa "Generar y descargar".';
+      document.getElementById('export-modal-status').className = 'font-mono text-[11px] text-emerald-400 min-h-[16px]';
     }
 
     function saveCurrentChat(titleHint) {
@@ -1632,15 +1681,12 @@
       sendMessage();
     }
 
-    // ===== DICTADO INTELIGENTE (VOICE-TO-TEXT AUTODETECCIÓN) =====
     function toggleVoiceRecognition() {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) return alert('Usa Chrome o Edge para hablar por voz.');
       const recognition = new SpeechRecognition();
       
-      // El truco del Dictado Inteligente: Le decimos que detecte el idioma automáticamente si es posible
-      // o usamos el idioma actual como base, pero transcribimos lo que se diga.
-      recognition.lang = currentLanguage === 'ar' ? 'ar-SA' : (currentLanguage === 'fr' ? 'fr-FR' : 'es-ES');
+      recognition.lang = getVoiceCode();
       recognition.interimResults = true;
       recognition.continuous = false;
       
@@ -1665,11 +1711,6 @@
       recognition.onend = () => {
         micBtn.classList.remove('text-rose-400', 'recording-pulse');
         input.placeholder = "Escribe 'genera una foto realista de...' o chatea...";
-        // Si hay texto, preguntamos si quiere traducirlo o enviarlo
-        if (input.value.trim().length > 0) {
-           // Enviamos directamente al chat el texto dictado
-           // El usuario puede editarlo antes de enviar, o simplemente pulsar Enter.
-        }
       };
       
       recognition.onerror = () => {
@@ -1688,7 +1729,7 @@
       const cleanText = wrapper.querySelector('.ai-text-content').innerText.replace(/[*#_`~]/g, '').replace(/\s+/g, ' ').trim();
       const utterance = new SpeechSynthesisUtterance(cleanText);
       if (bestSpanishVoice) utterance.voice = bestSpanishVoice;
-      utterance.lang = currentLanguage === 'ar' ? 'ar-SA' : (currentLanguage === 'fr' ? 'fr-FR' : 'es-ES');
+      utterance.lang = getVoiceCode();
       utterance.rate = 1.02; utterance.pitch = 1.0;
       btn.innerHTML = '⏹️ DETENER';
       utterance.onend = () => { btn.innerHTML = '🔊 ESCUCHAR'; };
@@ -1732,7 +1773,7 @@
       if (!isLiveMode || isLiveMuted) return;
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       liveRecognition = new SpeechRecognition();
-      liveRecognition.lang = currentLanguage === 'ar' ? 'ar-SA' : (currentLanguage === 'fr' ? 'fr-FR' : 'es-ES');
+      liveRecognition.lang = getVoiceCode();
       liveRecognition.interimResults = true; liveRecognition.continuous = false;
       let finalTranscript = '';
       liveRecognition.onstart = () => setLiveOrbState('listening', 'Escuchando... habla ahora');
@@ -1819,7 +1860,7 @@
       const cleanText = text.replace(/[*#_`~]/g, '').replace(/\s+/g, ' ').trim();
       const utterance = new SpeechSynthesisUtterance(cleanText);
       if (bestSpanishVoice) utterance.voice = bestSpanishVoice;
-      utterance.lang = currentLanguage === 'ar' ? 'ar-SA' : (currentLanguage === 'fr' ? 'fr-FR' : 'es-ES');
+      utterance.lang = getVoiceCode();
       utterance.rate = 1.04; utterance.pitch = 1.0;
       setLiveOrbState('speaking', 'Nexus OS hablando...');
       utterance.onend = () => { if (isLiveMode && !isLiveMuted) listenNextLiveTurn(); };
@@ -2108,6 +2149,12 @@
           saveCurrentChat(titleHint);
           document.getElementById('regen-top-btn').classList.remove('hidden');
           aiBubble.querySelector('.ai-actions').style.opacity = '1';
+          
+          // Detección de tabla para mostrar el botón de exportar
+          if (fullText.includes('|')) {
+            const btnExportTable = aiBubble.querySelector('.ai-actions button:nth-child(3)');
+            if (btnExportTable) btnExportTable.classList.remove('hidden');
+          }
         }
       } finally {
         clearTimeout(timeoutId);
@@ -2166,14 +2213,13 @@
         const parsed = safeParseFlashcards(raw);
         if (parsed.length < 1) throw new Error('La IA no generó tarjetas válidas');
         
-        lastGeneratedFlashcards = parsed; // Guardamos para exportar
-        document.getElementById('export-cards-btn').classList.remove('hidden'); // Mostramos botón exportar
+        lastGeneratedFlashcards = parsed; 
+        document.getElementById('export-cards-btn').classList.remove('hidden'); 
         
         masteredCards = new Set();
         document.getElementById('flashcards-score').classList.remove('hidden');
         document.getElementById('mastered-count').innerText = '0';
         
-        // RENDERIZADO DE TARJETAS 3D
         grid.innerHTML = parsed.map((c, i) => `
           <div class="flashcard-container" onclick="this.classList.toggle('is-flipped')">
             <div class="flashcard-inner">
@@ -2198,7 +2244,6 @@
     function exportFlashcards() {
       if (!lastGeneratedFlashcards.length) return alert('Primero genera algunas tarjetas.');
       
-      // Generamos el texto para el documento
       let text = "FLASHCARDS DE ESTUDIO // NEXUS OS\n\n";
       lastGeneratedFlashcards.forEach((c, i) => {
         text += `TARJETA ${i + 1}\n`;
@@ -2206,13 +2251,11 @@
         text += `RESPUESTA: ${c.a}\n\n`;
       });
       
-      // Rellenamos el panel de exportación
       document.getElementById('export-title').value = 'Flashcards: ' + document.getElementById('flashcard-topic').value;
       document.getElementById('export-author').value = currentUser.email.split('@')[0];
       document.getElementById('export-body').value = text;
-      document.getElementById('export-rows').value = ''; // Vaciamos tabla
+      document.getElementById('export-rows').value = ''; 
       
-      // Vamos a la vista de exportación y forzamos formato PDF
       switchView('export');
       pendingExportFormat = 'pdf';
       document.getElementById('export-view-title').innerText = 'EXPORTAR FLASHCARDS';
@@ -2574,9 +2617,15 @@
       switchView('export');
     }
 
-    // ===== GHOSTWRITER: AUTOGENERAR DOCUMENTO =====
     async function generateDocumentContent() {
       if (await blockIfExpired()) return;
+      
+      const planType = localStorage.getItem('nexus_plan_type');
+      if (planType !== 'pro' && planType !== 'creator') {
+        alert('⚠️ La función "Autogenerar con IA" es exclusiva del Plan Pro (15€). Contacta con el administrador para mejorar tu plan.');
+        return;
+      }
+
       if (!canUseApp()) { await showDailyLimitModal(); return; }
       const titleInput = document.getElementById('export-title').value.trim();
       const subjectInput = document.getElementById('export-subject').value.trim();
@@ -2628,7 +2677,6 @@
           generated = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
         }
 
-        // Procesar la respuesta para separar tabla y texto
         if (generated.includes('[TABLA]')) {
           const parts = generated.split('[TABLA]');
           bodyArea.value = parts[0].trim();
@@ -2638,7 +2686,7 @@
           rowsArea.value = '';
         }
         
-        incrementDailyUsage(); // Cobramos 1 uso
+        incrementDailyUsage();
       } catch (err) {
         bodyArea.value = originalText;
         alert('❌ Error al autogenerar: ' + err.message);
@@ -2648,6 +2696,12 @@
     }
 
     async function translateLastDocument() {
+      const planType = localStorage.getItem('nexus_plan_type');
+      if (planType !== 'pro' && planType !== 'creator') {
+        alert('⚠️ La función "Traducir documento" es exclusiva del Plan Pro (15€). Contacta con el administrador para mejorar tu plan.');
+        return;
+      }
+
       if (!conversationHistory.length) return alert('No hay texto para traducir.');
       const lastAiMsg = [...conversationHistory].reverse().find(t => t.role === 'model');
       if (!lastAiMsg) return alert('No hay respuesta de la IA para traducir.');
@@ -2684,7 +2738,7 @@
         document.getElementById('export-body').value = translated;
         btn.innerHTML = '✅ Traducido';
         btn.classList.add('text-emerald-400');
-        incrementDailyUsage(); // Cobramos 1 uso
+        incrementDailyUsage();
       } catch (e) {
         btn.innerHTML = '❌ Error';
         btn.classList.add('text-rose-400');
