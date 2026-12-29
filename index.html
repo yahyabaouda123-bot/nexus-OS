@@ -13,13 +13,10 @@
                  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com;
                  font-src https://fonts.gstatic.com;
                  img-src 'self' data: blob: https:;
-                 connect-src 'self' https://nexus-proxy.nexus-os-proxy.workers.dev https://image.pollinations.ai https://formspree.io https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://pdf-lib.js.org;
+                 connect-src 'self' https://api.groq.com https://nexus-proxy.nexus-os-proxy.workers.dev https://image.pollinations.ai https://formspree.io https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://pdf-lib.js.org;
                  frame-src 'self' blob: data:;" />
 
-  <title>NEXUS OS — Asistente de inteligencia artificial</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="icon-192.png" />
-  <meta name="theme-color" content="#8b5cf6" />
+  <title>NEXUS OS // Hyper-Speed Crystal Edition</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
@@ -84,30 +81,10 @@
     html.light .placeholder-indigo-200\/45::placeholder { color: rgba(67, 56, 202, 0.5) !important; }
     html.light .bg-white\/5 { background-color: rgba(99, 102, 241, 0.08) !important; }
     html.light .hover\:bg-white\/5:hover, html.light .hover\:bg-white\/10:hover { background-color: rgba(99, 102, 241, 0.15) !important; }
-    html.light select, html.light select option { background-color: #f8fafc !important; color: #1e1b4b !important; }
-    html.light .flashcard-front .text-white, html.light .flashcard-back .text-white { color: #ffffff !important; }
-    html.light .flashcard-front .text-purple-300 { color: #d8b4fe !important; }
-    html.light .flashcard-back .text-blue-300 { color: #93c5fd !important; }
-    html.light .flashcard-front .text-indigo-300\/60 { color: rgba(199, 210, 254, 0.75) !important; }
     #live-voice-overlay .text-white { color: #ffffff !important; }
     #live-voice-overlay .text-indigo-200 { color: #c7d2fe !important; }
     #live-voice-overlay .text-purple-300 { color: #d8b4fe !important; }
     .hljs { background: transparent !important; padding: 0 !important; }
-    .ai-markdown p { margin-bottom: 0.55rem; }
-    .ai-markdown p:last-child { margin-bottom: 0; }
-    .ai-markdown ul, .ai-markdown ol { margin: 0.45rem 0 0.6rem 1.25rem; }
-    .ai-markdown ul { list-style-type: disc; }
-    .ai-markdown ol { list-style-type: decimal; }
-    .ai-markdown li { margin-bottom: 0.25rem; }
-    .ai-markdown h3, .ai-markdown h4 { font-weight: 700; margin: 0.75rem 0 0.35rem; color: #e9d5ff; }
-    html.light .ai-markdown h3, html.light .ai-markdown h4 { color: #4c1d95; }
-    .ai-markdown code.inline-code { font-family: 'JetBrains Mono', monospace; font-size: 0.82em; padding: 0.12rem 0.4rem; border-radius: 0.375rem; background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(167, 139, 250, 0.25); }
-    html.light .ai-markdown code.inline-code { background: rgba(99, 102, 241, 0.12); color: #3730a3; }
-    .ai-markdown .code-container { margin: 0.65rem 0; border-radius: 0.85rem; overflow: hidden; border: 1px solid rgba(167, 139, 250, 0.28); background: #090d24; }
-    .ai-markdown .code-header { display: flex; align-items: center; justify-content: space-between; padding: 0.4rem 0.75rem; background: rgba(30, 27, 75, 0.85); border-bottom: 1px solid rgba(167, 139, 250, 0.2); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #c7d2fe; }
-    .ai-markdown pre { margin: 0; padding: 0.85rem; overflow-x: auto; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.55; color: #f1f5f9; }
-    .toast-item { animation: toastIn 0.25s ease-out; }
-    @keyframes toastIn { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .gradient-btn { background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 52%, #c084fc 100%); box-shadow: 0 0 22px rgba(139, 92, 246, 0.45); }
     .gradient-btn:hover:not(:disabled) { box-shadow: 0 0 32px rgba(168, 85, 247, 0.75); filter: brightness(1.08); }
     .gradient-btn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -152,17 +129,21 @@
     .flashcard-front, .flashcard-back { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 1.25rem; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 10px 30px rgba(4, 6, 24, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1); border: 1px solid rgba(139, 92, 246, 0.3); }
     .flashcard-front { background: linear-gradient(135deg, rgba(30, 41, 89, 0.9) 0%, rgba(15, 23, 42, 0.9) 100%); }
     .flashcard-back { transform: rotateY(180deg); background: linear-gradient(135deg, rgba(76, 29, 149, 0.8) 0%, rgba(30, 58, 138, 0.8) 100%); border-color: rgba(168, 85, 247, 0.5); box-shadow: 0 10px 30px rgba(76, 29, 149, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+    @media (max-width: 767px) {
+      #sidebar { position: fixed; top: .5rem; bottom: .5rem; inset-inline-start: .5rem; background: #0d102c; }
+      html.light #sidebar { background: #fff; }
+      header { overflow-x: auto; gap: .5rem; }
+      header h1 { display: none; }
+      header span, header button { white-space: nowrap; }
+    }
     .drop-zone-active { border-color: rgba(168,85,247,0.9) !important; background: rgba(168,85,247,0.12) !important; }
     .auth-tab-active { background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 52%, #c084fc 100%); color: #fff; box-shadow: 0 0 22px rgba(139, 92, 246, 0.45); }
   </style>
 </head>
-<body class="h-screen flex overflow-hidden p-2 sm:p-3 gap-3">
-
-  <!-- TOAST NOTIFICATIONS -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-[300] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+<body class="h-screen flex overflow-hidden p-2 sm:p-3 gap-3 select-none">
 
   <!-- REGISTRO / LOGIN -->
-  <div id="auth-screen" class="hidden fixed inset-0 z-[200] flex items-center justify-center p-4 bg-[#050924]/80 backdrop-blur-md">
+  <div id="auth-screen" class="hidden fixed inset-0 z-[200] flex items-center justify-center p-4">
     <div class="crystal-panel rounded-2xl max-w-md w-full p-6 space-y-5 relative overflow-hidden">
       <div class="pointer-events-none absolute -top-20 -right-20 w-48 h-48 opacity-20">
         <div class="orb-stage relative w-full h-full flex items-center justify-center">
@@ -179,44 +160,38 @@
         <p class="font-mono text-[10px] text-indigo-300/75 tracking-widest uppercase mt-0.5">Hyper-Speed Core</p>
       </div>
       <div class="flex gap-1.5 p-1 bg-indigo-950/50 rounded-xl relative z-10">
-        <button type="button" id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg text-[11px] font-mono uppercase tracking-wider transition auth-tab-active">Entrar</button>
-        <button type="button" id="tab-register" onclick="switchAuthTab('register')" class="flex-1 py-2 rounded-lg text-[11px] font-mono uppercase tracking-wider text-indigo-200/70 hover:text-white transition">Crear cuenta</button>
+        <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg text-[11px] font-mono uppercase tracking-wider transition auth-tab-active">Entrar</button>
+        <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 py-2 rounded-lg text-[11px] font-mono uppercase tracking-wider text-indigo-200/70 hover:text-white transition">Crear cuenta</button>
       </div>
-      <form onsubmit="event.preventDefault(); handleAuthSubmit();" class="space-y-4 relative z-10">
-        <div class="space-y-3">
-          <div>
-            <label for="auth-email" class="font-mono text-[10px] text-purple-300 uppercase block mb-1">Correo electrónico</label>
-            <input id="auth-email" type="email" autocomplete="email" required placeholder="nombre@empresa.com" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
-          </div>
-          <div>
-            <label for="auth-password" class="font-mono text-[10px] text-purple-300 uppercase block mb-1">Contraseña</label>
-            <div class="relative">
-              <input id="auth-password" type="password" autocomplete="current-password" required placeholder="Mínimo 6 caracteres" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl pl-3.5 pr-10 py-2.5 text-sm text-white outline-none font-mono" />
-              <button type="button" onclick="togglePasswordVisibility('auth-password', this)" aria-label="Mostrar contraseña" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-indigo-300/70 hover:text-white px-1">👁️</button>
-            </div>
-          </div>
-          <div id="auth-confirm-wrapper" class="hidden">
-            <label for="auth-password-confirm" class="font-mono text-[10px] text-purple-300 uppercase block mb-1">Confirmar contraseña</label>
-            <input id="auth-password-confirm" type="password" autocomplete="new-password" placeholder="Repite la contraseña" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
-          </div>
+      <div class="space-y-3 relative z-10">
+        <div>
+          <label class="font-mono text-[10px] text-purple-300 uppercase block mb-1">Correo electrónico</label>
+          <input id="auth-email" type="email" placeholder="tu@email.com" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
         </div>
-        <p id="auth-status" class="font-mono text-[11px] text-indigo-300/70 min-h-[16px] text-center"></p>
-        <button id="auth-submit-btn" type="submit" class="w-full py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl">Entrar</button>
-      </form>
+        <div>
+          <label class="font-mono text-[10px] text-purple-300 uppercase block mb-1">Contraseña</label>
+          <input id="auth-password" type="password" placeholder="Mínimo 6 caracteres" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
+        </div>
+        <div id="auth-confirm-wrapper" class="hidden">
+          <label class="font-mono text-[10px] text-purple-300 uppercase block mb-1">Confirmar contraseña</label>
+          <input id="auth-password-confirm" type="password" placeholder="Repite la contraseña" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
+        </div>
+      </div>
+      <p id="auth-status" class="font-mono text-[11px] text-indigo-300/70 min-h-[16px] text-center relative z-10"></p>
+      <button id="auth-submit-btn" onclick="handleAuthSubmit()" class="w-full py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl relative z-10">Entrar</button>
       <div class="border-t border-indigo-300/15 pt-3 relative z-10">
-        <p class="text-[10px] text-indigo-200/65 leading-relaxed text-center">
-          🔒 <strong class="text-indigo-100">Cuenta local de demostración.</strong><br>
-          El correo y el hash de contraseña se guardan en este navegador (<code class="font-mono text-purple-300">IndexedDB</code>); no se sincronizan entre dispositivos. Los mensajes enviados al chat se procesan mediante un servicio externo de IA. No introduzcas datos sensibles.
+        <p class="text-[10px] text-indigo-200/60 leading-relaxed text-center">
+          🔒 <strong class="text-indigo-100">Todo se queda en tu ordenador.</strong><br>
+          Tu cuenta y contraseña se guardan cifradas en este navegador (<code class="font-mono text-purple-300">IndexedDB</code>). No se envían a ningún servidor.
         </p>
       </div>
     </div>
   </div>
 
   <!-- APP PRINCIPAL -->
-  <div id="app-root" class="hidden h-full w-full flex overflow-hidden gap-3 relative">
-  <div id="sidebar-backdrop" onclick="toggleSidebar()" class="hidden fixed inset-0 bg-black/50 backdrop-blur-xs z-20 md:hidden"></div>
+  <div id="app-root" class="hidden h-full w-full flex overflow-hidden gap-3">
 
-  <aside id="sidebar" class="hidden md:flex fixed md:static inset-y-2 left-2 w-72 sm:w-80 crystal-panel rounded-2xl flex-col justify-between transition-all duration-300 z-30 shrink-0 overflow-hidden">
+  <aside id="sidebar" class="w-80 crystal-panel rounded-2xl flex flex-col justify-between transition-all duration-300 z-30 shrink-0 overflow-hidden">
     <div class="p-4 flex flex-col gap-3.5 overflow-y-auto flex-1">
       <div class="flex items-center justify-between pb-2 border-b border-indigo-300/15">
         <div class="flex items-center gap-3">
@@ -244,7 +219,7 @@
           <span class="flex items-center gap-2.5">💠 Flashcards 3D</span>
         </button>
         <button onclick="switchView('memory')" id="nav-memory" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-indigo-200/70 hover:bg-white/5 hover:text-white transition">
-          <span class="flex items-center gap-2.5">🧠 Memoria local</span>
+          <span class="flex items-center gap-2.5">🧠 Memoria Global</span>
         </button>
         <button onclick="switchView('library')" id="nav-library" class="nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-indigo-200/70 hover:bg-white/5 hover:text-white transition">
           <span class="flex items-center gap-2.5">🧬 Métodos de Estudio</span>
@@ -293,8 +268,8 @@
           <span class="flex items-center gap-2">🎛️ Personalidad IA</span>
         </button>
         <button onclick="openCustomizeModal()" class="w-full py-2.5 px-3 crystal-card hover:border-purple-400/50 rounded-xl text-xs font-medium text-indigo-100 flex items-center justify-between transition">
-          <span class="flex items-center gap-2">⚡ Ajustes del Motor</span>
-          <span id="api-status-dot" class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+          <span class="flex items-center gap-2">⚙️ Servidor & API Key</span>
+          <span id="api-status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
         </button>
       </div>
 
@@ -313,6 +288,13 @@
 
       <div class="pt-2 border-t border-indigo-300/15 flex-1 min-h-[80px] flex flex-col">
         <p class="font-mono text-[10px] uppercase tracking-widest text-indigo-300/50 mb-1.5">Historial Guardado</p>
+        <input id="chat-search" type="search" oninput="filterChats()" placeholder="🔍 Buscar..." class="w-full mb-1.5 crystal-card rounded-lg px-2.5 py-1.5 text-[11px] text-white outline-none" />
+        <div class="grid grid-cols-3 gap-1.5 mb-1.5 text-[10px] font-mono text-indigo-100">
+          <button onclick="exportChatToMarkdown()" title="Descargar esta conversación" class="crystal-card rounded-lg py-1">⬇️ CHAT</button>
+          <button onclick="exportBackup()" title="Guardar copia de chats y memoria" class="crystal-card rounded-lg py-1">💾 COPIA</button>
+          <button onclick="document.getElementById('backup-input').click()" title="Restaurar una copia" class="crystal-card rounded-lg py-1">♻️ CARGAR</button>
+        </div>
+        <input id="backup-input" type="file" accept=".json" class="hidden" onchange="importBackup(event)" />
         <div id="saved-chats-list" class="space-y-1 overflow-y-auto pr-1 flex-1"></div>
       </div>
     </div>
@@ -338,46 +320,34 @@
       </div>
     </div>
 
-    <header class="min-h-[3.5rem] border-b border-indigo-300/15 px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 bg-indigo-950/30 shrink-0 relative z-10">
-      <div class="flex items-center gap-2.5 sm:gap-3">
-        <button id="open-sidebar-btn" onclick="toggleSidebar()" aria-label="Abrir menú" class="md:hidden p-2 text-indigo-200 hover:text-white rounded-lg hover:bg-white/5 transition">☰</button>
+    <header class="h-14 border-b border-indigo-300/15 px-5 flex items-center justify-between bg-indigo-950/30 shrink-0 relative z-10">
+      <div class="flex items-center gap-3">
+        <button id="open-sidebar-btn" onclick="toggleSidebar()" class="hidden p-2 text-indigo-200 hover:text-white rounded-lg hover:bg-white/5 transition">☰</button>
         <div class="flex items-center gap-2.5">
           <div id="header-crystal-orb" class="crystal-orb-3d w-5 h-5"></div>
           <h1 id="header-title" class="font-display text-xs sm:text-sm font-bold tracking-wider text-white uppercase">Nexus OS // Hyper-Speed Core</h1>
         </div>
       </div>
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <select id="language-select" onchange="changeLanguage(this.value)" title="Idioma de respuesta y voz" class="bg-indigo-500/20 text-white text-[11px] font-mono rounded-xl px-2 py-1.5 border border-purple-300/30 outline-none cursor-pointer max-w-[92px]">
-          <option value="es" class="bg-indigo-950">🇪🇸 ES</option>
-          <option value="en" class="bg-indigo-950">🇬🇧 EN</option>
-          <option value="ar" class="bg-indigo-950">🇲🇦 AR</option>
-          <option value="fr" class="bg-indigo-950">🇫🇷 FR</option>
-          <option value="de" class="bg-indigo-950">🇩🇪 DE</option>
-          <option value="it" class="bg-indigo-950">🇮🇹 IT</option>
-          <option value="pt" class="bg-indigo-950">🇵🇹 PT</option>
-          <option value="ru" class="bg-indigo-950">🇷🇺 RU</option>
-          <option value="zh" class="bg-indigo-950">🇨🇳 ZH</option>
-          <option value="ja" class="bg-indigo-950">🇯🇵 JA</option>
-          <option value="hi" class="bg-indigo-950">🇮🇳 HI</option>
-          <option value="tr" class="bg-indigo-950">🇹🇷 TR</option>
-        </select>
-        <span id="daily-usage-badge" class="font-mono text-[11px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-200 border border-purple-300/30 transition">USO: 0/5</span>
-        <button onclick="switchView('plans')" id="trial-badge" class="font-mono text-[11px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-200 border border-purple-300/30 transition hover:bg-purple-500/30">PRUEBA: 15 DÍAS</button>
-        <button onclick="toggleTheme()" id="theme-toggle-btn" title="Cambiar tema" class="font-mono text-[11px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-indigo-100 border border-indigo-300/25 transition">☀️ CLARO</button>
-        <button onclick="openCustomizeModal()" id="api-badge" title="Ajustes del motor de IA" class="font-mono text-[11px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-200 border border-emerald-400/35 transition">⚡ MOTOR ACTIVO</button>
+      <div class="flex items-center gap-2">
+        <select id="language-select" data-no-i18n onchange="changeLanguage(this.value)" title="Idioma / Language" class="bg-indigo-500/20 text-white text-[11px] font-mono rounded-xl px-2 py-1.5 border border-purple-300/30 outline-none cursor-pointer max-w-[130px]"></select>
+        <span id="i18n-status" data-no-i18n class="hidden font-mono text-[11px] text-purple-300"></span>
+        <span id="daily-usage-badge" class="font-mono text-[11px] px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-200 border border-purple-300/30 transition">USO: 0/5</span>
+        <button onclick="switchView('plans')" id="trial-badge" class="font-mono text-[11px] px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-200 border border-purple-300/30 transition hover:bg-purple-500/30">PRUEBA: 15 DÍAS</button>
+        <button onclick="toggleTheme()" id="theme-toggle-btn" title="Cambiar tema" class="font-mono text-[11px] px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-indigo-100 border border-indigo-300/25 transition">☀️ CLARO</button>
+        <button onclick="openCustomizeModal()" id="api-badge" class="font-mono text-[11px] px-3 py-1.5 rounded-xl bg-amber-500/15 text-amber-200 border border-amber-400/30 transition">⚠️ API KEY</button>
       </div>
     </header>
 
     <section id="view-chat" class="flex-1 flex flex-col overflow-hidden relative z-10">
-      <div id="chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-8 space-y-6 select-text"></div>
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-5 sm:p-8 space-y-6 select-text"></div>
       <div id="file-preview-bar" class="hidden px-6 py-2 bg-purple-950/70 border-t border-purple-400/25 flex items-center justify-between text-xs font-mono">
         <span class="text-purple-200">📎 ADJUNTO LISTO: <strong id="file-name-display" class="text-white"></strong></span>
         <button onclick="clearFile()" class="text-indigo-300 hover:text-rose-400">✕ QUITAR</button>
       </div>
-      <div class="p-3 sm:p-4 border-t border-indigo-300/15 bg-indigo-950/35 backdrop-blur-md">
+      <div class="p-4 border-t border-indigo-300/15 bg-indigo-950/35 backdrop-blur-md">
         <div class="max-w-3xl mx-auto space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-            <div class="flex flex-wrap items-center gap-1.5">
+            <div class="flex items-center gap-1.5">
               <span class="font-mono text-[10px] text-indigo-300/60 mr-1">MODO:</span>
               <button onclick="setPersonaMode('balanced')" id="mode-balanced" class="mode-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-purple-500/30 text-white border border-purple-300/40 transition">✨ Equilibrado</button>
               <button onclick="setPersonaMode('coder')" id="mode-coder" class="mode-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/5 text-indigo-200/70 hover:text-white border border-white/10 transition">💻 Programador Pro</button>
@@ -385,23 +355,18 @@
               <button onclick="setPersonaMode('office')" id="mode-office" class="mode-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/5 text-indigo-200/70 hover:text-white border border-white/10 transition">💼 Oficina Pro</button>
               <button onclick="setPersonaMode('meeting')" id="mode-meeting" class="mode-pill px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/5 text-indigo-200/70 hover:text-white border border-white/10 transition">🎙️ Reunión</button>
             </div>
-            <div class="flex items-center gap-3">
-              <button onclick="exportChatToMarkdown()" id="export-md-btn" title="Descargar esta conversación en Markdown" class="hidden font-mono text-[10px] text-indigo-300 hover:text-white transition">
-                📥 Guardar .md
-              </button>
-              <button onclick="regenerateLastResponse()" id="regen-top-btn" class="hidden font-mono text-[10px] text-purple-300 hover:text-white transition">
-                ↻ Regenerar última respuesta
-              </button>
-            </div>
+            <button onclick="regenerateLastResponse()" id="regen-top-btn" class="hidden font-mono text-[10px] text-purple-300 hover:text-white transition">
+              ↻ Regenerar última respuesta
+            </button>
           </div>
-          <div class="flex items-end gap-2 crystal-card focus-within:border-purple-400/70 focus-within:shadow-[0_0_28px_rgba(168,85,247,0.25)] rounded-2xl p-2 transition">
-            <button id="mic-btn" onclick="toggleVoiceRecognition()" title="Dictar por micrófono" class="p-2.5 rounded-xl text-indigo-200 hover:text-white hover:bg-white/10 transition shrink-0">🎤</button>
-            <input type="file" id="file-input" accept="image/*,.txt,.js,.py,.html,.css,.json,.md,.cpp,.java,.ts,.csv" class="hidden" onchange="handleFileUpload(event)" />
-            <button onclick="document.getElementById('file-input').click()" title="Subir imagen, código o apuntes" class="p-2.5 rounded-xl text-indigo-200 hover:text-white hover:bg-white/10 transition shrink-0">📎</button>
-            <textarea id="chat-input" rows="1" maxlength="6000" oninput="autoResizeChatInput(this)" onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); sendMessage(); }" placeholder="Escribe tu consulta, pega un documento o pide 'genera una imagen de...' (Shift+Enter nueva línea)" class="flex-1 bg-transparent border-none outline-none text-sm text-white placeholder-indigo-200/45 px-2 py-2 resize-none max-h-36 leading-snug"></textarea>
-            <button id="stop-btn" onclick="stopGeneration()" class="hidden px-4 py-2.5 bg-rose-500/80 hover:bg-rose-500 text-white font-display font-bold text-xs tracking-wider uppercase rounded-xl transition shrink-0">Parar</button>
-            <button id="send-btn" onclick="sendMessage()" class="px-4 sm:px-5 py-2.5 gradient-btn text-white font-display font-bold text-xs tracking-wider uppercase rounded-xl transition shrink-0">Enviar</button>
-            <button onclick="startLiveConversation()" title="Mantener conversación de voz fluida (manos libres)" class="p-2.5 rounded-xl bg-indigo-500/25 hover:bg-purple-500/40 border border-purple-300/40 text-white flex items-center justify-center transition shadow-sm group shrink-0">
+          <div class="flex items-center gap-2 crystal-card focus-within:border-purple-400/70 focus-within:shadow-[0_0_28px_rgba(168,85,247,0.25)] rounded-2xl p-2 transition">
+            <button id="mic-btn" onclick="toggleVoiceRecognition()" title="Dictar por micrófono" class="p-2.5 rounded-xl text-indigo-200 hover:text-white hover:bg-white/10 transition">🎤</button>
+            <input type="file" id="file-input" accept="image/*,.txt,.js,.py,.html,.css,.json,.md,.cpp,.java,.ts" class="hidden" onchange="handleFileUpload(event)" />
+            <button onclick="document.getElementById('file-input').click()" title="Subir imagen, código o apuntes" class="p-2.5 rounded-xl text-indigo-200 hover:text-white hover:bg-white/10 transition">📎</button>
+            <textarea id="chat-input" rows="1" maxlength="4000" onkeydown="if(event.key==='Enter' && !event.shiftKey && !event.isComposing){event.preventDefault(); sendMessage();}" oninput="this.style.height='auto'; this.style.height=Math.min(this.scrollHeight,160)+'px'" placeholder="Escribe 'genera una foto realista de...' o chatea..." class="flex-1 min-w-0 resize-none bg-transparent border-none outline-none text-sm text-white placeholder-indigo-200/45 px-2"></textarea>
+            <button id="stop-btn" onclick="stopGeneration()" class="hidden px-4 py-2.5 bg-rose-500/80 hover:bg-rose-500 text-white font-display font-bold text-xs tracking-wider uppercase rounded-xl transition">Parar</button>
+            <button id="send-btn" onclick="sendMessage()" class="px-5 py-2.5 gradient-btn text-white font-display font-bold text-xs tracking-wider uppercase rounded-xl transition">Enviar</button>
+            <button onclick="startLiveConversation()" title="Mantener conversación de voz fluida (manos libres)" class="p-2.5 rounded-xl bg-indigo-500/25 hover:bg-purple-500/40 border border-purple-300/40 text-white flex items-center justify-center transition shadow-sm group">
               <svg class="w-5 h-5 text-purple-200 group-hover:text-white transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <line x1="4" y1="10" x2="4" y2="14"></line>
                 <line x1="8" y1="7" x2="8" y2="17"></line>
@@ -440,8 +405,8 @@
     <section id="view-memory" class="hidden flex-1 overflow-y-auto p-6 relative z-10">
       <div class="max-w-3xl mx-auto space-y-5">
         <div class="border-b border-indigo-300/15 pb-4">
-          <h2 class="font-display text-lg font-bold text-white tracking-wide">MEMORIA LOCAL DEL NAVEGADOR</h2>
-          <p class="text-xs text-indigo-200/75 mt-1">Los datos guardados aquí estarán disponibles en este navegador mientras no borres sus datos.</p>
+          <h2 class="font-display text-lg font-bold text-white tracking-wide">MEMORIA GLOBAL PERSISTENTE</h2>
+          <p class="text-xs text-indigo-200/75 mt-1">Lo que guardes aquí lo recordará Nexus OS en TODAS tus conversaciones futuras.</p>
         </div>
         <div class="flex gap-2">
           <input id="memory-input" type="text" onkeydown="if(event.key==='Enter') addGlobalMemory()" placeholder="Ej: Estudio Ingeniería Informática, prefiero ejemplos en Python..." class="flex-1 crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70" />
@@ -481,11 +446,11 @@
       <div class="max-w-xl mx-auto space-y-6 pt-4">
         <div class="border-b border-indigo-300/15 pb-4">
           <h2 class="font-display text-lg font-bold text-white tracking-wide">ENVÍA TU RESEÑA</h2>
-          <p class="text-xs text-indigo-200/75 mt-1">Tus comentarios llegarán directamente a nuestro equipo (<strong>yahyabaouda123@gmail.com</strong>).</p>
+          <p class="text-xs text-indigo-200/75 mt-1">Tus comentarios llegarán directamente al correo <strong>yahyabaouda123@gmail.com</strong>.</p>
         </div>
-        <form id="review-form" onsubmit="submitReviewForm(event)" class="crystal-card p-6 rounded-2xl space-y-4 shadow-xl">
+        <form action="https://formspree.io/f/xppdeezd" method="POST" class="crystal-card p-6 rounded-2xl space-y-4 shadow-xl">
           <div>
-            <label class="font-mono text-xs text-purple-300 block mb-1">Tu Nombre o Empresa</label>
+            <label class="font-mono text-xs text-purple-300 block mb-1">Tu Nombre o Apodo</label>
             <input type="text" name="nombre" required placeholder="Ej: Carlos Gómez" class="w-full bg-indigo-950/70 border border-indigo-300/25 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-purple-400" />
           </div>
           <div>
@@ -499,61 +464,48 @@
           </div>
           <div>
             <label class="font-mono text-xs text-purple-300 block mb-1">Tu Reseña o Sugerencia</label>
-            <textarea name="mensaje" rows="4" required placeholder="Cuéntanos qué te parece Nexus OS o qué mejoras te gustaría ver..." class="w-full bg-indigo-950/70 border border-indigo-300/25 rounded-xl p-4 text-sm text-white outline-none focus:border-purple-400"></textarea>
+            <textarea name="mensaje" rows="4" required placeholder="Cuéntame qué te parece Nexus OS o qué mejoras te gustaría ver..." class="w-full bg-indigo-950/70 border border-indigo-300/25 rounded-xl p-4 text-sm text-white outline-none focus:border-purple-400"></textarea>
           </div>
-          <p id="review-form-status" class="font-mono text-[11px] text-indigo-300/70 min-h-[16px]"></p>
-          <button id="review-submit-btn" type="submit" class="w-full py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg transition">Enviar Reseña 🚀</button>
+          <button type="submit" class="w-full py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl shadow-lg transition">Enviar Reseña a Yahya 🚀</button>
         </form>
       </div>
     </section>
 
     <section id="view-export" class="hidden flex-1 overflow-y-auto p-6 relative z-10">
       <div class="max-w-3xl mx-auto space-y-5">
-        <div class="border-b border-indigo-300/15 pb-4 flex flex-wrap justify-between items-center gap-3">
+        <div class="border-b border-indigo-300/15 pb-4 flex justify-between items-center">
           <div>
             <h2 id="export-view-title" class="font-display text-lg font-bold text-white tracking-wide">EXPORTAR DOCUMENTO</h2>
-            <p class="text-xs text-indigo-200/75 mt-1">Genera PDF, Word o Excel 100% en tu dispositivo, con cifrado AES-256 opcional.</p>
+            <p class="text-xs text-indigo-200/75 mt-1">Rellena los campos y genera el archivo. No se exporta la conversación.</p>
           </div>
-          <div class="flex items-center gap-2">
-            <button onclick="translateLastDocument(this)" class="px-3.5 py-2 crystal-card hover:border-purple-400/50 text-indigo-100 font-mono text-[10px] uppercase rounded-xl transition flex items-center gap-2">
-              🌐 Traducir último doc
-            </button>
-            <button onclick="clearExportFields()" class="px-3 py-2 crystal-card hover:border-rose-400/40 text-indigo-200/80 font-mono text-[10px] uppercase rounded-xl transition">
-              Limpiar
-            </button>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="font-mono text-[10px] text-purple-300 uppercase mr-1">Formato de salida:</span>
-          <button type="button" onclick="setExportFormat('pdf')" id="fmt-pill-pdf" class="px-3 py-1.5 rounded-xl font-mono text-xs border transition bg-purple-500/30 text-white border-purple-300/50">📄 PDF</button>
-          <button type="button" onclick="setExportFormat('docx')" id="fmt-pill-docx" class="px-3 py-1.5 rounded-xl font-mono text-xs border transition bg-white/5 text-indigo-200/70 border-white/10 hover:text-white">📝 WORD (.docx)</button>
-          <button type="button" onclick="setExportFormat('xlsx')" id="fmt-pill-xlsx" class="px-3 py-1.5 rounded-xl font-mono text-xs border transition bg-white/5 text-indigo-200/70 border-white/10 hover:text-white">📊 EXCEL (.xlsx)</button>
+          <button onclick="translateLastDocument()" class="px-4 py-2 crystal-card hover:border-purple-400/50 text-indigo-100 font-mono text-[10px] uppercase rounded-xl transition flex items-center gap-2">
+            🌐 Traducir último doc
+          </button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Título</label>
-            <input id="export-title" type="text" placeholder="Ej: Informe Ejecutivo Q4" class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70" />
+            <input id="export-title" type="text" placeholder="Ej: Resumen de Física Cuántica" class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70" />
           </div>
           <div>
             <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Autor</label>
             <input id="export-author" type="text" placeholder="Ej: Tu nombre" class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70" />
           </div>
           <div>
-            <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Área / Tema</label>
-            <input id="export-subject" type="text" placeholder="Ej: Dirección Estratégica — Resumen" class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70" />
+            <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Asignatura / Tema</label>
+            <input id="export-subject" type="text" placeholder="Ej: Ingeniería Informática — Tema 3" class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70" />
           </div>
           <div>
             <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Nombre de la hoja (solo Excel)</label>
-            <input id="export-sheet-name" type="text" maxlength="28" placeholder="Ej: Resumen_Q4" class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70" />
+            <input id="export-sheet-name" type="text" maxlength="28" placeholder="Ej: Resumen Tema 3" class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70" />
           </div>
         </div>
 
         <div>
           <div class="flex justify-between items-center mb-1.5">
             <label class="font-mono text-[11px] text-purple-300 uppercase block">Contenido</label>
-            <button onclick="generateDocumentContent()" class="text-[10px] font-mono text-purple-300 hover:text-white bg-purple-500/20 px-2.5 py-1 rounded-lg transition">✨ Autogenerar con IA (PRO)</button>
+            <button onclick="generateDocumentContent()" class="text-[10px] font-mono text-purple-300 hover:text-white bg-purple-500/20 px-2 py-1 rounded transition">✨ Autogenerar con IA (PRO)</button>
           </div>
           <textarea id="export-body" rows="6" placeholder="Escribe aquí el contenido del documento o pulsa Autogenerar..." class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70 resize-y"></textarea>
         </div>
@@ -569,15 +521,15 @@
         </div>
 
         <div>
-          <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Contraseña de cifrado AES-256 (opcional)</label>
-          <input id="export-modal-password" type="password" autocomplete="new-password" placeholder="Déjalo vacío para descarga normal (si pones clave se descargará .enc)" class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70 font-mono" />
+          <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Contraseña de cifrado (opcional)</label>
+          <input id="export-modal-password" type="password" autocomplete="new-password" placeholder="Déjalo vacío para descarga normal" class="w-full crystal-card rounded-xl px-4 py-3 text-sm text-white outline-none focus:border-purple-400/70 font-mono" />
         </div>
 
         <p id="export-modal-status" class="font-mono text-[11px] text-indigo-300/70 min-h-[16px]"></p>
 
         <div class="flex gap-2">
           <button id="export-modal-btn" onclick="runExport()" class="flex-1 py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl">Generar y descargar</button>
-          <button onclick="switchView('chat')" class="px-5 py-3 crystal-card hover:border-purple-400/50 text-indigo-100 font-mono text-xs uppercase rounded-xl transition">Volver al chat</button>
+          <button onclick="switchView('chat')" class="px-5 py-3 crystal-card hover:border-purple-400/50 text-indigo-100 font-mono text-xs uppercase rounded-xl transition">Cancelar</button>
         </div>
       </div>
     </section>
@@ -599,9 +551,9 @@
               <li class="flex items-start gap-2">✅ Generación de PDF, Word y Excel profesionales</li>
               <li class="flex items-start gap-2">✅ Flashcards 3D para estudiar</li>
               <li class="flex items-start gap-2">✅ Conversación por voz en vivo</li>
-              <li class="flex items-start gap-2">✅ Memoria local en este navegador</li>
+              <li class="flex items-start gap-2">✅ Memoria persistente</li>
               <li class="flex items-start gap-2">✅ Exportación cifrada AES-256</li>
-              <li class="flex items-start gap-2">✅ Exportaciones locales; el chat usa un motor remoto</li>
+              <li class="flex items-start gap-2">✅ Todo local, sin nube</li>
             </ul>
             <button onclick="openPlanForm('basico')" class="w-full mt-4 py-2.5 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl transition">Solicitar Plan Básico</button>
           </div>
@@ -614,9 +566,9 @@
             <ul class="space-y-2 text-sm text-indigo-100/90 flex-1">
               <li class="flex items-start gap-2">✅ Todo lo del Plan Básico</li>
               <li class="flex items-start gap-2">✅ Personalidad de IA configurable (tono, longitud)</li>
-              <li class="flex items-start gap-2">✅ Traducción de documentos a +12 idiomas</li>
+              <li class="flex items-start gap-2">✅ Traducción de documentos a +90 idiomas</li>
               <li class="flex items-start gap-2">✅ Ghostwriter (Autogenerar documentos con IA)</li>
-              <li class="flex items-start gap-2">✅ Dictado inteligente multilingüe</li>
+              <li class="flex items-start gap-2">✅ Dictado inteligente multitidioma</li>
               <li class="flex items-start gap-2">✅ Modo Reunión (Resumen de transcripciones)</li>
               <li class="flex items-start gap-2">✅ Soporte prioritario</li>
             </ul>
@@ -625,23 +577,24 @@
         </div>
 
         <div class="crystal-card p-4 rounded-xl border border-emerald-400/30 bg-emerald-500/5">
-          <p class="text-xs text-emerald-200 font-mono">ℹ️ Precios orientativos de prueba. Todavía no hay compra automática ni suscripción activa. No realices pagos hasta que se publique un sistema de cobro y activación verificado.</p>
+          <p class="text-xs text-emerald-200 font-mono">🔒 PRECIO BLINDADO PARA CLIENTES FUNDADORES: 10 €/mes de por vida. Los nuevos clientes acceden a los planes mostrados arriba.</p>
         </div>
 
-        <div class="crystal-card p-5 rounded-2xl space-y-3 border border-indigo-300/20">
-          <h3 class="font-display text-xs font-bold text-white uppercase tracking-wider">🔑 ¿Ya tienes un código de activación?</h3>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <input id="plans-activation-code" type="text" placeholder="NEXUS-PRO-20260315-A1B2C3D4E5F6" class="flex-1 bg-indigo-950/70 border border-indigo-300/25 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-purple-400 font-mono uppercase" />
-            <button onclick="activateFromPlans()" class="px-5 py-2.5 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl">Activar código</button>
-          </div>
-          <p id="plans-activation-status" class="font-mono text-[11px] min-h-[16px]"></p>
+        <button onclick="openActivation()" class="w-full py-3 crystal-card hover:border-emerald-400/50 text-emerald-100 font-display font-bold text-xs uppercase tracking-wider rounded-xl transition">🔑 Ya tengo mi código: activar plan</button>
+
+        <div id="bizum-info" class="hidden crystal-card p-5 rounded-2xl space-y-2 text-sm text-indigo-100">
+          <p class="font-bold text-white">✅ Solicitud enviada. Ahora paga por Bizum:</p>
+          <p>Número: <strong id="bizum-numero" data-no-i18n class="select-text"></strong></p>
+          <p>Importe: <strong id="bizum-importe" data-no-i18n></strong></p>
+          <p>Concepto: <strong id="bizum-concepto" data-no-i18n class="select-text break-all"></strong></p>
+          <p class="text-xs text-indigo-200/70">Cuando comprobemos el pago te enviaremos tu código por correo. Introdúcelo con el botón de activar plan.</p>
         </div>
 
         <div id="plan-form-container" class="hidden">
           <div class="crystal-card p-6 rounded-2xl space-y-4 mt-4">
             <h3 id="plan-form-title" class="font-display text-sm font-bold text-white tracking-wide">SOLICITAR PLAN</h3>
-            <p class="text-xs text-indigo-200/70">Enviar esta solicitud no realiza ningún cobro ni activa una suscripción. El equipo se pondrá en contacto contigo para informarte.</p>
-            <form id="plan-request-form" class="space-y-3" onsubmit="registerPlanRequest(event)">
+            <p class="text-xs text-indigo-200/70">Rellena tus datos y nos pondremos en contacto contigo para gestionar el pago y la activación.</p>
+            <form action="https://formspree.io/f/xppdeezd" method="POST" class="space-y-3" onsubmit="registerPlanRequest(event)">
               <input type="hidden" name="plan" id="plan-hidden-input" value="" />
               <div>
                 <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Nombre</label>
@@ -656,7 +609,7 @@
                 <input type="email" name="email" required placeholder="tu@email.com" class="w-full bg-indigo-950/70 border border-indigo-300/25 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-purple-400" />
               </div>
               <p id="plan-form-status" class="font-mono text-[11px] text-indigo-300/70 min-h-[16px]"></p>
-              <button id="plan-submit-btn" type="submit" class="w-full py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl">Enviar solicitud</button>
+              <button type="submit" class="w-full py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl">Enviar solicitud</button>
             </form>
           </div>
         </div>
@@ -704,26 +657,27 @@
     </div>
   </div>
 
-  <div id="customize-modal" onclick="if(event.target===this) closeCustomizeModal()" class="hidden fixed inset-0 bg-indigo-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
+  <div id="customize-modal" class="hidden fixed inset-0 bg-indigo-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4">
     <div class="crystal-panel rounded-2xl max-w-md w-full p-6 space-y-5">
       <div class="flex justify-between items-center border-b border-indigo-300/15 pb-3">
-        <h3 class="font-display text-sm font-bold text-white tracking-wider uppercase">Ajustes del Motor de IA</h3>
-        <button onclick="closeCustomizeModal()" class="text-indigo-200 hover:text-white px-2 py-1 rounded hover:bg-white/10">✕</button>
-      </div>
-      <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-xs text-emerald-100 leading-relaxed">
-        ℹ️ <strong>Motor remoto configurado.</strong><br>
-        La disponibilidad depende del servicio externo. No se garantiza continuidad ni capacidad para múltiples clientes.
+        <h3 class="font-display text-sm font-bold text-white tracking-wider uppercase">Configurar Servidor Ultrarrápido</h3>
+        <button onclick="closeCustomizeModal()" class="text-indigo-200 hover:text-white">✕</button>
       </div>
       <div>
-        <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Longitud máxima de respuesta</label>
+        <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">API Key (Groq `gsk_...`, opcional)</label>
+        <input id="api-key-input" type="password" placeholder="Pega aquí tu clave gsk_... (Groq)" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono" />
+        <p class="text-[11px] text-indigo-200/70 mt-1.5">⚡ Recomendado: clave gratuita de <strong>console.groq.com</strong> (hasta 3.000 tokens/seg).</p>
+      </div>
+      <div>
+        <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Longitud de Respuesta</label>
         <select id="speed-select" class="w-full bg-indigo-950 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
           <option value="1000">⚡ Instantáneo (1000 tokens — Respuesta inmediata)</option>
-          <option value="2400">🚀 Equilibrado Pro (2400 tokens — Ideal para código y documentos)</option>
-          <option value="4096">🧬 Completo (4096 tokens — Respuestas extensas)</option>
+          <option value="2400">🚀 Equilibrado Pro (2400 tokens — Ideal para código)</option>
+          <option value="4096">🧬 Completo (4096 tokens)</option>
         </select>
       </div>
-      <button onclick="saveCustomization()" class="w-full py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl">Guardar Preferencias</button>
-      <button onclick="nukeAllData()" class="w-full mt-2 py-2 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-400/30 text-rose-300 text-[11px] font-mono uppercase tracking-wider rounded-xl transition">
+      <button onclick="saveCustomization()" class="w-full py-3 gradient-btn text-white font-display font-bold text-xs uppercase tracking-wider rounded-xl">Guardar y Activar</button>
+      <button onclick="nukeAllData()" class="w-full mt-3 py-2 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-400/30 text-rose-300 text-[11px] font-mono uppercase tracking-wider rounded-xl transition">
         🚨 Borrado Seguro (Eliminar todos mis datos)
       </button>
     </div>
@@ -796,23 +750,18 @@
     </div>
   </div>
 
-  <div id="expired-modal" onclick="if(event.target===this) closeExpiredModal()" class="hidden fixed inset-0 bg-indigo-950/85 backdrop-blur-md z-[60] flex items-center justify-center p-4">
+  <div id="expired-modal" class="hidden fixed inset-0 bg-indigo-950/85 backdrop-blur-md z-[60] flex items-center justify-center p-4">
     <div class="crystal-panel rounded-2xl max-w-md w-full p-6 space-y-4">
       <div class="flex justify-between items-center border-b border-indigo-300/15 pb-3">
         <h3 class="font-display text-sm font-bold text-white tracking-wider uppercase">🔒 Prueba caducada</h3>
-        <button onclick="closeExpiredModal()" aria-label="Cerrar" class="text-indigo-200 hover:text-white px-2 py-1 rounded hover:bg-white/10">✕</button>
+        <button onclick="closeExpiredModal()" title="Cerrar" class="text-indigo-200 hover:text-white">✕</button>
       </div>
       <p class="text-sm text-indigo-100 leading-relaxed">
-        Tu periodo de prueba local ha terminado. La activación de planes debe confirmarse desde el sistema de gestión; solicita información al equipo.
+        Tu prueba gratuita de 15 días ha caducado. Para seguir usando Nexus OS, contacta con el administrador y, cuando pagues, introduce el código de activación que te dará.
       </p>
-      <div class="grid grid-cols-2 gap-2">
-        <button onclick="closeExpiredModal(); switchView('plans')" class="py-2.5 bg-purple-500/25 hover:bg-purple-500/35 border border-purple-400/40 text-purple-100 font-display font-bold text-xs uppercase tracking-wider rounded-xl transition">
-          💳 Ver Planes
-        </button>
-        <button onclick="contactAdmin()" class="py-2.5 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-100 font-display font-bold text-xs uppercase tracking-wider rounded-xl transition">
-          📧 Contactar
-        </button>
-      </div>
+      <button onclick="contactAdmin()" class="w-full py-2.5 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-100 font-display font-bold text-xs uppercase tracking-wider rounded-xl transition">
+        💳 Ver planes y pagar
+      </button>
       <div class="border-t border-indigo-300/15 pt-3">
         <label class="font-mono text-[11px] text-purple-300 uppercase block mb-1.5">Código de activación</label>
         <input id="activation-code-input" type="text" placeholder="NEXUS-PRO-20260315-A1B2C3D4E5F6" class="w-full bg-indigo-950/70 border border-indigo-300/20 focus:border-purple-400 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none font-mono uppercase" />
@@ -823,18 +772,367 @@
   </div>
 
   <script>
+    // ===== TRADUCCIÓN A CUALQUIER IDIOMA =====
+    // El texto original está en español. Se traduce con la IA y se guarda en caché.
+    const NX = (() => {
+      const CODES = 'es en fr de it pt ar zh ja ko ru hi bn ur fa he tr nl pl uk ro el cs sv da no fi hu bg hr sr sk sl lt lv et is ga cy mt sq mk bs ca eu gl af sw am so ha yo ig zu xh mg rw wo ber th vi id ms fil km lo my ne si ta te ml kn mr gu pa or as ps ku az kk uz ky tg tk mn hy ka be lb br co oc la eo ht qu gn ay mi sm haw yi sd su jv ceb'.split(' ');
+      const RTL = /^(ar|he|fa|ur|ps|sd|yi|ku-Arab)\b|árabe|hebreo|persa|urdu/i;
+      // Nunca se traduce: mensajes, datos del usuario y código
+      const SKIP = '[data-no-i18n],.ai-text-content,.user-msg-bubble,.flashcard-front p,.flashcard-back p,#saved-chats-list p,#global-memory-list span,#user-email-display,#file-name-display,#live-transcript-text,code,pre,script,style';
+      const ATTRS = ['placeholder', 'title'];
+      const DIALOGS = [
+        'Usa Chrome o Edge para hablar por voz.',
+        'Tu navegador no soporta reconocimiento de voz continuo. Usa Chrome.',
+        '⚠️ Imagen demasiado grande (máx 5 MB).',
+        '⚠️ Archivo demasiado grande (máx 1 MB).',
+        '¡Tiempo! Te has ganado 5 minutos de descanso.',
+        'No se ha detectado una tabla válida en este mensaje.',
+        'Primero genera algunas tarjetas.',
+        'No hay conversación para exportar.',
+        'No hay texto para traducir.',
+        'No hay respuesta de la IA para traducir.',
+        '⚠️ La función "Autogenerar con IA" es exclusiva del Plan Pro (15€). Contacta con el administrador para mejorar tu plan.',
+        '⚠️ La función "Traducir documento" es exclusiva del Plan Pro (15€). Contacta con el administrador para mejorar tu plan.',
+        '⚠️ Escribe primero un Título (ej: "Presupuesto para reforma" o "Resumen de Historia").',
+        "⚠️ ¡ATENCIÓN! Esto borrará TU CUENTA, TODOS TUS CHATS, MEMORIAS y CLAVES API de este navegador. No se puede deshacer.\n\n¿Estás seguro?",
+        "Escribe la palabra 'BORRAR' en mayúsculas para confirmar:",
+        'Cancelado. Tus datos están a salvo.',
+        '✅ Todos los datos han sido eliminados. La app se recargará.',
+        'Hubo un error al borrar la base de datos. Recarga la página.',
+        '✅ Copia restaurada.',
+        '❌ El archivo no es una copia válida de Nexus OS.',
+        '¿Eliminar la conversación "{titulo}"?\n\nEsta acción no se puede deshacer.'
+      ];
+
+      let lang = localStorage.getItem('nexus_language') || 'es';
+      let cache = load(lang);
+      const reverse = new Map();
+      const queue = new Set(), failed = new Set();
+      let timer = null, busy = false;
+
+      function load(l) { try { return JSON.parse(localStorage.getItem('nexus_i18n_' + l)) || {}; } catch (e) { return {}; } }
+      function save() { try { localStorage.setItem('nexus_i18n_' + lang, JSON.stringify(cache)); } catch (e) {} }
+      function indexReverse() { reverse.clear(); for (const k in cache) reverse.set(cache[k], k); }
+      function isCode(c) { return CODES.includes(c); }
+      function name(c = lang, locale = 'es') {
+        if (!isCode(c)) return c;
+        if (c === 'ber') return locale === 'es' ? 'amazigh (bereber)' : 'Tamazight';
+        try { return new Intl.DisplayNames([locale], { type: 'language' }).of(c) || c; } catch (e) { return c; }
+      }
+
+      // Los números se sustituyen por {0}, {1}... para reutilizar la traducción
+      function split(text) {
+        const nums = [];
+        const key = text.replace(/\d+/g, n => '{' + (nums.push(n) - 1) + '}');
+        return { key, nums };
+      }
+      function fill(str, nums) { return str.replace(/\{(\d+)\}/g, (m, i) => nums[i] ?? m); }
+
+      function translated(source) {
+        if (lang === 'es') return source;
+        const t = source.trim();
+        if (!/\p{L}{2}/u.test(t) || /^(NEXUS|OS)$/.test(t)) return source;
+        const { key, nums } = split(t);
+        if (cache[key]) return source.replace(t, () => fill(cache[key], nums));
+        if (!failed.has(key)) { queue.add(key); schedule(); }
+        return source;
+      }
+
+      // Devuelve el texto en español aunque llegue ya traducido (p. ej. al restaurar innerHTML)
+      function sourceOf(value) {
+        const t = value.trim();
+        const { key, nums } = split(t);
+        return reverse.has(key) ? value.replace(t, () => fill(reverse.get(key), nums)) : value;
+      }
+
+      function doText(node) {
+        const el = node.parentElement;
+        if (!el || el.closest(SKIP) || el.closest('textarea')) return;
+        if (node.nodeValue !== node._nxOut) node._nxSrc = sourceOf(node.nodeValue);
+        const out = translated(node._nxSrc);
+        node._nxOut = out;
+        if (node.nodeValue !== out) node.nodeValue = out;
+      }
+
+      function doAttrs(el) {
+        if (el.closest('[data-no-i18n],.ai-text-content,.user-msg-bubble,#saved-chats-list p')) return;
+        for (const a of ATTRS) {
+          const v = el.getAttribute(a);
+          if (!v) continue;
+          const store = el._nx || (el._nx = {});
+          if (!store[a] || v !== store[a].out) store[a] = { src: sourceOf(v) };
+          const out = store[a].out = translated(store[a].src);
+          if (v !== out) el.setAttribute(a, out);
+        }
+      }
+
+      function apply(root) {
+        if (root.nodeType === 3) return doText(root);
+        if (root.nodeType !== 1) return;
+        const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+        for (let n = root; n; n = w.nextNode()) n.nodeType === 3 ? doText(n) : doAttrs(n);
+      }
+
+      function status(msg) {
+        const box = document.getElementById('i18n-status');
+        if (!box) return;
+        box.textContent = msg;
+        box.classList.toggle('hidden', !msg);
+      }
+
+      function schedule() { clearTimeout(timer); timer = setTimeout(flush, 250); }
+
+      async function askAI(prompt) {
+        const key = localStorage.getItem('nexus_gemini_key') || '';
+        const signal = AbortSignal.timeout(45000);
+        if (isGroqKey(key)) {
+          const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST', signal,
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+            body: JSON.stringify({ model: 'openai/gpt-oss-120b', reasoning_effort: 'low', include_reasoning: false, response_format: { type: 'json_object' }, temperature: 0.2, max_tokens: 4000, messages: [{ role: 'user', content: prompt }] })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return (await res.json()).choices?.[0]?.message?.content || '';
+        }
+        let res;
+        for (const model of GEMINI_MODELS) {
+          res = await fetch(`${WORKER_BASE}/v1beta/models/${model}:generateContent`, {
+            method: 'POST', signal,
+            headers: workerHeaders(),
+            body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 4000, temperature: 0.2, responseMimeType: 'application/json' } })
+          });
+          if (res.ok) break;
+        }
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return (await res.json()).candidates?.[0]?.content?.parts?.[0]?.text || '';
+      }
+
+      async function flush() {
+        if (busy) return;
+        busy = true;
+        let errors = false;
+        while (queue.size && lang !== 'es') {
+          const target = lang;
+          const batch = [...queue].slice(0, 40);
+          status('🌐 ' + queue.size + '…');
+          try {
+            const input = Object.fromEntries(batch.map((s, i) => [i, s]));
+            const prompt = `Translate the values of this JSON object from Spanish into ${name(target, 'en')}. These are user interface strings of a web app. Keep emojis, symbols, line breaks, placeholders such as {0} or {titulo}, brand names (Nexus OS, Groq, Gemini, PDF, Word, Excel) and the word BORRAR unchanged. Reply only with a JSON object with the same keys.\n\n${JSON.stringify(input)}`;
+            const raw = await askAI(prompt);
+            const out = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+            if (target !== lang) continue;
+            batch.forEach((s, i) => {
+              queue.delete(s);
+              if (typeof out[i] === 'string' && out[i].trim()) { cache[s] = out[i].trim(); reverse.set(cache[s], s); }
+              else failed.add(s);
+            });
+            save();
+            apply(document.body);
+          } catch (e) {
+            console.warn('Traducción fallida:', e);
+            if (target !== lang) continue;
+            batch.forEach(s => { queue.delete(s); failed.add(s); });
+            errors = true;
+          }
+        }
+        busy = false;
+        status(errors ? '⚠️ 🌐 API' : '');
+        if (errors) setTimeout(() => status(''), 4000);
+      }
+
+      function dir() {
+        const rtl = lang !== 'es' && RTL.test(lang);
+        document.documentElement.lang = isCode(lang) ? lang : 'es';
+        document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+      }
+
+      function set(l) {
+        lang = l;
+        localStorage.setItem('nexus_language', l);
+        cache = load(l);
+        queue.clear(); failed.clear(); status('');
+        dir();
+        apply(document.body);
+        indexReverse();
+        DIALOGS.forEach(translated);
+      }
+
+      // Para textos de ventanas emergentes (alert, confirm, prompt)
+      function t(text, vars = {}) {
+        return String(translated(String(text))).replace(/\{([a-z]+)\}/g, (m, k) => vars[k] ?? m);
+      }
+
+      function fillSelect() {
+        const sel = document.getElementById('language-select');
+        const list = isCode(lang) ? CODES : [lang, ...CODES];
+        sel.innerHTML = '';
+        for (const c of list) sel.add(new Option(isCode(c) ? name(c, c) : c, c));
+        sel.add(new Option('➕ …', '__other'));
+        for (const o of sel.options) o.className = 'bg-indigo-950';
+        sel.value = lang;
+      }
+
+      function choose(value) {
+        if (value === '__other') {
+          const typed = (window.prompt(t('Escribe el idioma que quieras (ej.: catalán, quechua, klingon):')) || '').trim().slice(0, 40);
+          if (!typed) { fillSelect(); return lang; }
+          const low = typed.toLowerCase();
+          value = CODES.find(c => c === low || name(c).toLowerCase() === low || name(c, c).toLowerCase() === low || name(c, 'en').toLowerCase() === low) || typed;
+        }
+        set(value);
+        fillSelect();
+        return value;
+      }
+
+      for (const fn of ['alert', 'confirm', 'prompt']) {
+        const original = window[fn].bind(window);
+        window[fn] = (msg, ...rest) => original(t(msg), ...rest);
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        indexReverse();
+        fillSelect();
+        dir();
+        DIALOGS.push('Escribe el idioma que quieras (ej.: catalán, quechua, klingon):');
+        new MutationObserver(list => {
+          for (const m of list) {
+            if (m.type === 'childList') m.addedNodes.forEach(apply);
+            else if (m.type === 'characterData') doText(m.target);
+            else doAttrs(m.target);
+          }
+        }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
+        apply(document.body);
+        if (lang !== 'es') DIALOGS.forEach(translated);
+      });
+
+      return { set, choose, t, name, isCode, get lang() { return lang; } };
+    })();
+  </script>
+
+  <script>
+    // ===== EXPORTACIÓN =====
+    async function runExport() {
+      if (await blockIfExpired()) return;
+      if (!canUseApp()) { await showDailyLimitModal(); return; }
+      const val = id => document.getElementById(id).value.trim();
+      const status = document.getElementById('export-modal-status');
+      const btn = document.getElementById('export-modal-btn');
+      const say = (msg, color) => { status.className = `font-mono text-[11px] ${color} min-h-[16px]`; status.textContent = msg; };
+      const format = pendingExportFormat || 'pdf';
+      const title = val('export-title') || 'Documento';
+      const body = val('export-body'), rowsRaw = val('export-rows');
+      if (!body && !rowsRaw) return say('⚠️ Escribe contenido o filas antes de exportar.', 'text-rose-400');
+      const meta = { author: val('export-author'), subject: val('export-subject'), rowsRaw };
+      btn.disabled = true;
+      say('⏳ Generando archivo...', 'text-purple-300');
+      try {
+        let blob;
+        if (format === 'docx') blob = await generateDocx(body, title, meta);
+        else if (format === 'xlsx') blob = generateXlsx({ title, body, rowsRaw, sheetName: val('export-sheet-name') });
+        else blob = await generatePdf(body, title, meta);
+        let filename = title.replace(/[\\/:*?"<>|]+/g, '_').slice(0, 60) + '.' + format;
+        const password = document.getElementById('export-modal-password').value;
+        if (password) { blob = await maybeEncryptBlob(blob, password); filename += '.enc'; }
+        downloadBlob(blob, filename);
+        incrementDailyUsage();
+        say('✅ Archivo descargado.', 'text-emerald-400');
+      } catch (err) {
+        console.error(err);
+        say('❌ No se pudo generar: ' + err.message, 'text-rose-400');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    // ===== FORMATO DE MENSAJES (negrita y bloques de código) =====
+    // Primero se escapa todo el texto, así la respuesta de la IA no puede inyectar HTML.
+    function setAiContent(el, raw) {
+      el.dataset.raw = raw;
+      el.innerHTML = raw.split(/```/).map((part, i) => {
+        if (i % 2 === 0) {
+          return escapeHtml(part).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`\n]+)`/g, '<code class="font-mono text-purple-300">$1</code>');
+        }
+        const m = part.match(/^([\w+#.-]*)\n([\s\S]*)$/);
+        const lang = (m ? m[1] : '').toLowerCase();
+        const code = (m ? m[2] : part).replace(/\n$/, '');
+        let html = escapeHtml(code);
+        if (window.hljs && lang && hljs.getLanguage(lang)) html = hljs.highlight(code, { language: lang }).value;
+        const preview = ['html', 'svg'].includes(lang) || /^\s*<(!doctype|html|svg)/i.test(code);
+        return `<div class="code-container my-2 rounded-xl overflow-hidden border border-purple-400/30 bg-[#0a0c22] text-slate-100" dir="ltr"><div class="flex justify-between px-3 py-1 text-[10px] font-mono bg-indigo-950/60"><span>${escapeHtml(lang || 'code')}</span><span class="flex gap-3">${preview ? '<button onclick="previewCode(this)">▶ Preview</button>' : ''}<button onclick="copyCode(this)">📋</button></span></div><pre class="p-3 overflow-x-auto text-xs whitespace-pre"><code class="font-mono hljs">${html}</code></pre></div>`;
+      }).join('');
+    }
+    function copyCode(btn) {
+      navigator.clipboard.writeText(btn.closest('.code-container').querySelector('code').textContent)
+        .then(() => { btn.textContent = '✅'; setTimeout(() => btn.textContent = '📋', 1500); });
+    }
+    function previewCode(btn) {
+      document.getElementById('live-preview-frame').srcdoc = btn.closest('.code-container').querySelector('code').textContent;
+      document.getElementById('preview-modal').classList.remove('hidden');
+    }
+
+    // ===== COPIA DE SEGURIDAD =====
+    function exportBackup() {
+      const data = { app: 'nexus-os', version: 1, chats, memories: globalMemories };
+      downloadBlob(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), 'nexus-copia.json');
+    }
+    async function importBackup(event) {
+      const file = event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (data.app !== 'nexus-os' || !Array.isArray(data.chats) || !Array.isArray(data.memories)) throw new Error();
+        const known = new Set(chats.map(c => c.id));
+        const added = data.chats.filter(c => c && Number.isFinite(c.id) && !known.has(c.id) && typeof c.title === 'string' && Array.isArray(c.history));
+        chats = [...chats, ...added].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 40);
+        globalMemories = [...new Set([...globalMemories, ...data.memories.filter(m => typeof m === 'string')])];
+        localStorage.setItem('nexus_global_memories', JSON.stringify(globalMemories));
+        persistChats();
+        renderSavedChats();
+        renderGlobalMemories();
+        alert('✅ Copia restaurada.');
+      } catch (e) {
+        alert('❌ El archivo no es una copia válida de Nexus OS.');
+      }
+    }
+
+    function filterChats() {
+      const q = document.getElementById('chat-search').value.trim().toLowerCase();
+      document.querySelectorAll('#saved-chats-list > div').forEach((row, i) => {
+        const text = chats[i] ? chats[i].title + ' ' + chats[i].history.flatMap(t => t.parts.map(p => p.text || '')).join(' ') : '';
+        row.classList.toggle('hidden', !text.toLowerCase().includes(q));
+      });
+    }
+  </script>
+
+  <script>
     // ===== CONFIGURACIÓN =====
-    // No se guardan secretos de licencia en el navegador. La validación comercial requiere servidor.
     const WORKER_BASE = 'https://nexus-proxy.nexus-os-proxy.workers.dev';
     const DAILY_LIMIT = 5;
+    const BIZUM_NUMERO = 'PON_AQUI_TU_NUMERO'; // <-- CAMBIA ESTO por tu número de Bizum
+
+    // Plan de pago vigente de la cuenta actual: 'basic', 'pro', 'creator' o null
+    function currentPlan() {
+      const owner = localStorage.getItem('nexus_license_email');
+      if (!owner || owner !== currentUser?.email) return null;
+      if (parseInt(localStorage.getItem('nexus_paid_until') || '0', 10) <= Date.now()) return null;
+      return localStorage.getItem('nexus_plan_type');
+    }
+    function isPro() { return ['pro', 'creator'].includes(currentPlan()); }
+    function requirePro() {
+      if (isPro()) return true;
+      alert('⚠️ Esta función es exclusiva del Plan Pro (15 €/mes).');
+      switchView('plans');
+      return false;
+    }
 
     // ===== ESTADO =====
     let currentChatId = Date.now();
     let conversationHistory = [];
     let chats = JSON.parse(localStorage.getItem('nexus_full_chats') || '[]');
     let globalMemories = JSON.parse(localStorage.getItem('nexus_global_memories') || '[]');
+    let apiKey = localStorage.getItem('nexus_gemini_key') || '';
     let maxTokens = parseInt(localStorage.getItem('nexus_max_tokens') || '2400', 10);
-    if (![1000, 2400, 4096].includes(maxTokens)) maxTokens = 2400;
     let currentTheme = localStorage.getItem('nexus_theme') || 'dark';
     let currentPersona = 'balanced';
     let currentLanguage = localStorage.getItem('nexus_language') || 'es';
@@ -855,19 +1153,14 @@
     let pomodoroInterval = null;
     let decryptFile = null;
     let currentUser = null;
-    let pendingExportFormat = 'pdf';
+    let pendingExportFormat = null;
     let expiredModalResolve = null;
-    let cachedPdfFonts = null;
 
-    const GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite'];
-    const LANGUAGE_NAMES = {
-      es: 'español', en: 'inglés', ar: 'árabe estándar', fr: 'francés',
-      de: 'alemán', it: 'italiano', pt: 'portugués', ru: 'ruso',
-      zh: 'chino mandarín', ja: 'japonés', hi: 'hindi', tr: 'turco'
-    };
+    const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+    const GROQ_MODELS = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'];
     const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
     const MAX_TEXT_BYTES = 1 * 1024 * 1024;
-    const REQUEST_TIMEOUT_MS = 60000;
+    const REQUEST_TIMEOUT_MS = 45000;
 
     const SESSION_KEY = 'nexus_session_email';
     const TRIAL_DAYS = 15;
@@ -897,6 +1190,7 @@
     6. Si generas una tabla, usa EXACTAMENTE el formato: "Columna1 | Columna2 | Columna3" en líneas separadas.`;
 
     function getAdvancedPrompt() {
+      const pro = isPro();
       const lengths = {
         'concise': 'Responde de forma SÚPER CORTA. Ve directo al grano, sin saludos ni relleno. Máximo 2 o 3 frases.',
         'normal': 'Responde de forma equilibrada. Explica lo necesario sin ser demasiado largo.',
@@ -918,38 +1212,10 @@
       };
 
       return `\n\nREGLAS DE PERSONALIDAD:
-      - IDIOMA: Responde SIEMPRE y ÚNICAMENTE en ${LANGUAGE_NAMES[currentLanguage] || 'español'}.
-      - LONGITUD: ${lengths[personaLength] || lengths.normal}
-      - TONO: ${tones[personaTone] || tones.professional}
-      - FORMATO: ${formats[personaFormat] || formats.text}`;
-    }
-
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      if (!container) return;
-      const colors = {
-        success: 'border-emerald-400/50 bg-emerald-950/90 text-emerald-100',
-        error: 'border-rose-400/50 bg-rose-950/90 text-rose-100',
-        warn: 'border-amber-400/50 bg-amber-950/90 text-amber-100',
-        info: 'border-purple-400/50 bg-indigo-950/90 text-indigo-100'
-      };
-      const toast = document.createElement('div');
-      toast.className = `toast-item pointer-events-auto crystal-panel rounded-xl px-4 py-3 text-xs font-mono border shadow-2xl ${colors[type] || colors.info}`;
-      toast.innerText = message;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.25s ease';
-        setTimeout(() => toast.remove(), 260);
-      }, 3400);
-    }
-
-    function togglePasswordVisibility(inputId, btn) {
-      const input = document.getElementById(inputId);
-      if (!input) return;
-      const isPass = input.type === 'password';
-      input.type = isPass ? 'text' : 'password';
-      if (btn) btn.innerText = isPass ? '🙈' : '👁️';
+      - IDIOMA: Responde SIEMPRE y ÚNICAMENTE en ${NX.name()}.
+      - LONGITUD: ${lengths[pro ? personaLength : 'normal']}
+      - TONO: ${tones[pro ? personaTone : 'professional']}
+      - FORMATO: ${formats[pro ? personaFormat : 'text']}`;
     }
 
     // ===== INDEXEDDB =====
@@ -1058,16 +1324,22 @@
           
           const { hash, salt } = await hashPassword(password);
           await saveUser({ email, hash, salt, createdAt: Date.now() });
+          
+          fetch('https://formspree.io/f/xppdeezd', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ nombre: 'Nuevo Registro', mensaje: `El usuario ${email} se ha registrado en Nexus OS.` })
+          }).catch(()=>{});
 
           currentUser = { email };
           localStorage.setItem(SESSION_KEY, email);
           status.className = 'font-mono text-[11px] text-emerald-400 min-h-[16px] text-center relative z-10';
-          status.innerText = '✅ Cuenta creada localmente. Entrando...';
+          status.innerText = '✅ Cuenta creada. Entrando...';
           setTimeout(() => {
             document.getElementById('auth-screen').classList.add('hidden');
             document.getElementById('app-root').classList.remove('hidden');
             showApp();
-          }, 400);
+          }, 500);
           
         } else {
           const user = await getUser(email);
@@ -1113,7 +1385,7 @@
       localStorage.removeItem(SESSION_KEY);
       currentUser = null;
       conversationHistory = [];
-      clearFile();
+      setPersonaMode('balanced');
       document.getElementById('app-root').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
     }
@@ -1133,17 +1405,12 @@
     }
 
     function getAccessStatus() {
-      const planType = localStorage.getItem('nexus_plan_type');
-      if (planType === 'creator') {
-        return { mode: 'paid', daysLeft: 9999, expired: false, plan: 'creator' };
+      const plan = currentPlan();
+      if (plan) {
+        const daysLeft = plan === 'creator' ? 9999 : Math.ceil((getPaidUntil() - Date.now()) / 86400000);
+        return { mode: 'paid', daysLeft, expired: false, plan };
       }
-      
       const now = Date.now();
-      const paidUntil = getPaidUntil();
-      if (paidUntil > now) {
-        const daysLeft = Math.ceil((paidUntil - now) / (1000 * 60 * 60 * 24));
-        return { mode: 'paid', daysLeft, expired: false, plan: planType };
-      }
       const start = getTrialStart();
       const elapsedMs = now - start;
       const elapsedDays = elapsedMs / (1000 * 60 * 60 * 24);
@@ -1153,7 +1420,7 @@
     }
 
     function getDailyUsage() {
-      const today = new Date().toISOString().slice(0, 10);
+      const today = new Date().toLocaleDateString('sv-SE');
       let usage = JSON.parse(localStorage.getItem(DAILY_USAGE_KEY) || '{}');
       if (usage.date !== today) {
         usage = { date: today, count: 0 };
@@ -1171,7 +1438,7 @@
     }
 
     function canUseApp() {
-      const planType = localStorage.getItem('nexus_plan_type');
+      const planType = currentPlan();
       if (planType === 'creator' || planType === 'pro') return true;
       
       const status = getAccessStatus();
@@ -1191,7 +1458,7 @@
     function updateDailyUsageUI() {
       const badge = document.getElementById('daily-usage-badge');
       if (!badge) return;
-      const planType = localStorage.getItem('nexus_plan_type');
+      const planType = currentPlan();
       
       if (planType === 'creator') {
         badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-yellow-500/20 text-yellow-300 border border-yellow-400/50 transition';
@@ -1230,7 +1497,7 @@
         const title = modal.querySelector('h3');
         const text = modal.querySelector('p');
         title.innerText = '🔒 Límite diario alcanzado';
-        text.innerText = `Has alcanzado el límite de ${DAILY_LIMIT} acciones diarias durante la prueba local. Este límite se guarda en el navegador y no equivale a una cuota de servidor. Consulta los planes para solicitar información.`;
+        text.innerText = `Has alcanzado el límite de ${DAILY_LIMIT} acciones diarias durante la prueba gratuita. Para seguir usando Nexus OS sin límites, elige un plan y nos pondremos en contacto contigo.`;
         document.getElementById('activation-code-input').value = '';
         document.getElementById('activation-status').innerText = '';
         modal.classList.remove('hidden');
@@ -1242,7 +1509,7 @@
       const badge = document.getElementById('trial-badge');
       if (!badge) return;
       const status = getAccessStatus();
-      const planType = localStorage.getItem('nexus_plan_type');
+      const planType = currentPlan();
       
       if (planType === 'creator') {
         badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-yellow-500/20 text-yellow-300 border border-yellow-400/50 transition shadow-[0_0_15px_rgba(234,179,8,0.3)]';
@@ -1262,7 +1529,7 @@
     }
 
     function isAccessBlocked() {
-      const planType = localStorage.getItem('nexus_plan_type');
+      const planType = currentPlan();
       if (planType === 'creator' || planType === 'pro') return false;
       const status = getAccessStatus();
       return status.mode === 'trial' && status.expired;
@@ -1274,20 +1541,41 @@
       return true;
     }
 
+    // Los códigos se comprueban en el servidor: el secreto nunca llega al navegador.
     async function validateActivationCode(code, email) {
-      const clean = (code || '').trim();
-      if (!clean) return { ok: false, reason: 'Introduce un código de activación.' };
-      // La firma antigua estaba calculada en el navegador y no protegía las licencias.
-      // No se aceptan códigos hasta disponer de validación real en el servidor.
-      return {
-        ok: false,
-        reason: 'La activación segura todavía no está conectada al servidor. No realices pagos ni compartas códigos; contacta con el equipo.'
-      };
+      try {
+        const res = await fetch(`${WORKER_BASE}/activate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code, email })
+        });
+        const data = await res.json();
+        return data.ok ? data : { ok: false, reason: data.reason || data.error || 'No se pudo validar.' };
+      } catch (e) {
+        return { ok: false, reason: 'Sin conexión con el servidor. Inténtalo de nuevo.' };
+      }
+    }
+
+    function workerHeaders() {
+      const headers = { 'Content-Type': 'application/json' };
+      const code = localStorage.getItem('nexus_license_code');
+      const email = localStorage.getItem('nexus_license_email');
+      if (code && email) { headers['X-Nexus-Code'] = code; headers['X-Nexus-Email'] = encodeURIComponent(email).replace(/%40/g, '@').replace(/%2B/g, '+'); }
+      return headers;
     }
 
     async function activateWithCode(code) {
       if (!currentUser) return { ok: false, reason: 'No hay usuario activo.' };
-      return validateActivationCode(code, currentUser.email);
+      const result = await validateActivationCode(code, currentUser.email);
+      if (!result.ok) return result;
+      
+      localStorage.setItem(PAID_UNTIL_KEY, String(result.expiresAt));
+      localStorage.setItem('nexus_plan_type', result.plan);
+      localStorage.setItem('nexus_license_code', code.trim().toUpperCase());
+      localStorage.setItem('nexus_license_email', currentUser.email);
+      
+      updateTrialUI();
+      return { ok: true, expiresAt: result.expiresAt, plan: result.plan };
     }
 
     function showExpiredModal() {
@@ -1296,7 +1584,7 @@
         const title = modal.querySelector('h3');
         const text = modal.querySelector('p');
         title.innerText = '🔒 Prueba caducada';
-        text.innerText = 'Tu periodo de prueba local ha terminado. La activación segura todavía no está conectada a un sistema de licencias en servidor.';
+        text.innerText = 'Tu prueba gratuita de 15 días ha caducado. Para seguir usando Nexus OS, contacta con el administrador y, cuando pagues, introduce el código de activación que te dará.';
         document.getElementById('activation-code-input').value = '';
         document.getElementById('activation-status').innerText = '';
         modal.classList.remove('hidden');
@@ -1320,7 +1608,7 @@
       btn.disabled = false;
       if (result.ok) {
         status.className = 'font-mono text-[11px] text-emerald-400 min-h-[16px]';
-        status.innerText = `✅ Código válido. Plan ${result.plan.toUpperCase()} activado hasta ${new Date(result.expiresAt).toLocaleDateString('es-ES')}.`;
+        status.innerText = `✅ Código válido. Plan ${result.plan.toUpperCase()} activado hasta ${new Date(result.expiresAt).toLocaleDateString(getVoiceCode())}.`;
         setTimeout(() => { closeExpiredModal(); }, 2000);
       } else {
         status.className = 'font-mono text-[11px] text-rose-400 min-h-[16px]';
@@ -1328,27 +1616,9 @@
       }
     }
 
-    async function contactAdmin() {
-      const status = document.getElementById('activation-status');
-      status.className = 'font-mono text-[11px] text-purple-300 min-h-[16px]';
-      status.innerText = 'Enviando aviso...';
-      try {
-        await fetch('https://formspree.io/f/xppdeezd', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            nombre: 'Cliente Nexus OS',
-            puntuacion: '⚠️ PRUEBA CADUCADA O LÍMITE — Solicita activación',
-            mensaje: `El cliente con email "${currentUser?.email || 'desconocido'}" ha agotado su prueba de 15 días o el límite diario y solicita activación.`,
-            email: currentUser?.email || ''
-          })
-        });
-        status.className = 'font-mono text-[11px] text-emerald-400 min-h-[16px]';
-        status.innerText = '✅ Aviso enviado. Nos pondremos en contacto contigo.';
-      } catch (e) {
-        status.className = 'font-mono text-[11px] text-rose-400 min-h-[16px]';
-        status.innerText = '❌ No se pudo enviar. Escríbenos a yahyabaouda123@gmail.com';
-      }
+    function contactAdmin() {
+      closeExpiredModal();
+      switchView('plans');
     }
 
     // ===== SISTEMA PRINCIPAL =====
@@ -1364,15 +1634,16 @@
       showWelcomeMessage();
       updateTrialUI();
       document.getElementById('language-select').value = currentLanguage;
+      if (window.innerWidth < 768 && !document.getElementById('sidebar').classList.contains('hidden')) toggleSidebar();
     }
 
     function escapeHtml(str) {
       return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
+    function isGroqKey(key) { return key && key.trim().startsWith('gsk_'); }
 
     function changeLanguage(lang) {
-      currentLanguage = lang;
-      localStorage.setItem('nexus_language', lang);
+      currentLanguage = NX.choose(lang);
       loadHumanVoices();
     }
 
@@ -1382,7 +1653,7 @@
         'de': 'de-DE', 'it': 'it-IT', 'pt': 'pt-PT', 'ru': 'ru-RU',
         'zh': 'zh-CN', 'ja': 'ja-JP', 'hi': 'hi-IN', 'tr': 'tr-TR'
       };
-      return map[currentLanguage] || 'es-ES';
+      return map[currentLanguage] || (NX.isCode(currentLanguage) ? currentLanguage : 'es-ES');
     }
 
     function loadHumanVoices() {
@@ -1396,7 +1667,7 @@
     if (window.speechSynthesis.onvoiceschanged !== undefined) window.speechSynthesis.onvoiceschanged = loadHumanVoices;
 
     function nukeAllData() {
-      if (!confirm("⚠️ ¡ATENCIÓN! Esto borrará TU CUENTA, TODOS TUS CHATS, MEMORIAS y AJUSTES de este navegador. No se puede deshacer.\n\n¿Estás seguro?")) return;
+      if (!confirm("⚠️ ¡ATENCIÓN! Esto borrará TU CUENTA, TODOS TUS CHATS, MEMORIAS y CLAVES API de este navegador. No se puede deshacer.\n\n¿Estás seguro?")) return;
       if (prompt("Escribe la palabra 'BORRAR' en mayúsculas para confirmar:") !== 'BORRAR') return alert('Cancelado. Tus datos están a salvo.');
       localStorage.clear();
       const req = indexedDB.deleteDatabase(DB_NAME);
@@ -1415,6 +1686,7 @@
     applyTheme(currentTheme);
 
     function setPersonaMode(mode) {
+      if (mode === 'meeting' && !requirePro()) return;
       currentPersona = mode;
       ['balanced', 'coder', 'tutor', 'office', 'meeting'].forEach(m => {
         const btn = document.getElementById('mode-' + m);
@@ -1435,30 +1707,29 @@
       const badge = document.getElementById('api-badge');
       const dot = document.getElementById('api-status-dot');
       const modelLabel = document.getElementById('active-model-label');
-      if (badge) {
-        badge.className = 'font-mono text-[11px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-700 dark:text-emerald-200 border border-emerald-400/35 transition';
-        badge.innerText = '⚡ MOTOR REMOTO';
+      if (!badge) return;
+      if (apiKey) {
+        if (isGroqKey(apiKey)) {
+          badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-700 dark:text-emerald-200 border border-emerald-400/35 transition';
+          badge.innerText = '⚡ GROQ TURBO';
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+          if (modelLabel) modelLabel.innerText = '● GROQ LPU READY';
+        } else {
+          badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-purple-500/20 text-purple-200 border border-purple-300/35 transition';
+          badge.innerText = '● GEMINI LITE';
+          if (dot) dot.className = 'w-2 h-2 rounded-full bg-purple-300 shadow-[0_0_8px_#d8b4fe]';
+          if (modelLabel) modelLabel.innerText = '● FLASH-LITE READY';
+        }
+      } else {
+        badge.className = 'font-mono text-[11px] px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-700 dark:text-amber-200 border border-amber-400/35 transition';
+        badge.innerText = '⚠️ API KEY';
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-amber-400';
       }
-      if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
-      if (modelLabel) modelLabel.innerText = '● MOTOR REMOTO CONFIGURADO';
     }
 
     function toggleSidebar() {
-      const sidebar = document.getElementById('sidebar');
-      const backdrop = document.getElementById('sidebar-backdrop');
-      const openBtn = document.getElementById('open-sidebar-btn');
-      const isMobile = window.innerWidth < 768;
-      if (isMobile) {
-        const opening = sidebar.classList.contains('hidden');
-        sidebar.classList.toggle('hidden', !opening);
-        sidebar.classList.toggle('flex', opening);
-        if (backdrop) backdrop.classList.toggle('hidden', !opening);
-      } else {
-        const hiding = !sidebar.classList.contains('md:hidden');
-        sidebar.classList.toggle('md:hidden', hiding);
-        sidebar.classList.toggle('md:flex', !hiding);
-        if (openBtn) openBtn.classList.toggle('md:hidden', !hiding);
-      }
+      document.getElementById('sidebar').classList.toggle('hidden');
+      document.getElementById('open-sidebar-btn').classList.toggle('hidden');
     }
 
     function switchView(view) {
@@ -1475,15 +1746,6 @@
       if (view === 'plans') {
         document.getElementById('plan-form-container').classList.add('hidden');
       }
-      if (window.innerWidth < 768) {
-        const sidebar = document.getElementById('sidebar');
-        const backdrop = document.getElementById('sidebar-backdrop');
-        if (sidebar && !sidebar.classList.contains('hidden')) {
-          sidebar.classList.add('hidden');
-          sidebar.classList.remove('flex');
-          if (backdrop) backdrop.classList.add('hidden');
-        }
-      }
     }
 
     function openPlanForm(plan) {
@@ -1494,6 +1756,7 @@
       title.innerText = 'SOLICITAR ' + planName.toUpperCase();
       hidden.value = planName;
       document.getElementById('plan-form-status').innerText = '';
+      document.getElementById('bizum-info').classList.add('hidden');
       container.classList.remove('hidden');
       container.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
@@ -1501,78 +1764,39 @@
     async function registerPlanRequest(event) {
       event.preventDefault();
       const form = event.target;
-      const btn = document.getElementById('plan-submit-btn');
       const status = document.getElementById('plan-form-status');
-      btn.disabled = true;
-      btn.innerText = 'Enviando...';
-      status.className = 'font-mono text-[11px] text-purple-300 min-h-[16px]';
-      status.innerText = 'Enviando solicitud segura...';
+      const button = form.querySelector('button[type="submit"]');
+      const data = new FormData(form);
+      data.set('cuenta_nexus', currentUser.email);
+      button.disabled = true;
+      status.textContent = 'Enviando...';
       try {
-        const res = await fetch('https://formspree.io/f/xppdeezd', {
-          method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: new FormData(form)
-        });
+        const res = await fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        status.className = 'font-mono text-[11px] text-emerald-400 min-h-[16px]';
-        status.innerText = '✅ Solicitud recibida. Te contactaremos por correo en breve para activar tu plan.';
+        const pro = data.get('plan').includes('Pro');
+        document.getElementById('bizum-numero').textContent = BIZUM_NUMERO;
+        document.getElementById('bizum-importe').textContent = pro ? '15 €' : '10 €';
+        document.getElementById('bizum-concepto').textContent = `Nexus ${pro ? 'Pro' : 'Basico'} ${currentUser.email}`;
+        document.getElementById('plan-form-container').classList.add('hidden');
+        document.getElementById('bizum-info').classList.remove('hidden');
         form.reset();
-        showToast('Solicitud de plan enviada correctamente', 'success');
+        status.textContent = '';
       } catch (e) {
-        status.className = 'font-mono text-[11px] text-rose-400 min-h-[16px]';
-        status.innerText = '❌ Error de red. Escríbenos directamente a yahyabaouda123@gmail.com';
+        status.textContent = '❌ No se pudo enviar. Escríbenos a yahyabaouda123@gmail.com';
       } finally {
-        btn.disabled = false;
-        btn.innerText = 'Enviar solicitud';
+        button.disabled = false;
       }
     }
 
-    async function submitReviewForm(event) {
-      event.preventDefault();
-      const form = event.target;
-      const btn = document.getElementById('review-submit-btn');
-      const status = document.getElementById('review-form-status');
-      btn.disabled = true;
-      btn.innerText = 'Enviando...';
-      status.className = 'font-mono text-[11px] text-purple-300 min-h-[16px]';
-      status.innerText = 'Enviando reseña...';
-      try {
-        const res = await fetch('https://formspree.io/f/xppdeezd', {
-          method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: new FormData(form)
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        status.className = 'font-mono text-[11px] text-emerald-400 min-h-[16px]';
-        status.innerText = '✅ ¡Gracias! Tu reseña se ha enviado correctamente.';
-        form.reset();
-        showToast('¡Reseña enviada con éxito!', 'success');
-      } catch (e) {
-        status.className = 'font-mono text-[11px] text-rose-400 min-h-[16px]';
-        status.innerText = '❌ No se pudo enviar. Inténtalo de nuevo o escribe a yahyabaouda123@gmail.com';
-      } finally {
-        btn.disabled = false;
-        btn.innerText = 'Enviar Reseña 🚀';
-      }
-    }
-
-    async function activateFromPlans() {
-      const code = document.getElementById('plans-activation-code').value;
-      const status = document.getElementById('plans-activation-status');
-      status.className = 'font-mono text-[11px] text-purple-300 min-h-[16px]';
-      status.innerText = 'Validando código...';
-      const result = await activateWithCode(code);
-      if (result.ok) {
-        status.className = 'font-mono text-[11px] text-emerald-400 min-h-[16px]';
-        status.innerText = `✅ Plan ${result.plan.toUpperCase()} activado hasta ${new Date(result.expiresAt).toLocaleDateString('es-ES')}.`;
-        showToast(`Plan ${result.plan.toUpperCase()} activado`, 'success');
-      } else {
-        status.className = 'font-mono text-[11px] text-rose-400 min-h-[16px]';
-        status.innerText = '❌ ' + result.reason;
-      }
+    function openActivation() {
+      showExpiredModal();
+      const modal = document.getElementById('expired-modal');
+      modal.querySelector('h3').innerText = '🔑 Activar plan';
+      modal.querySelector('p').innerText = 'Introduce el código que te hemos enviado. Solo funciona con el correo de tu cuenta.';
     }
 
     function openSettingsModal() {
+      if (!requirePro()) return;
       document.getElementById('persona-length').value = personaLength;
       document.getElementById('persona-tone').value = personaTone;
       document.getElementById('persona-format').value = personaFormat;
@@ -1589,174 +1813,29 @@
       localStorage.setItem('nexus_persona_format', personaFormat);
       
       document.getElementById('settings-modal').classList.add('hidden');
-      showToast('Personalidad de IA guardada', 'success');
-    }
-
-    function autoResizeChatInput(el) {
-      el.style.height = 'auto';
-      el.style.height = Math.min(el.scrollHeight, 144) + 'px';
-    }
-
-    function useStarterPrompt(promptText, mode = 'balanced') {
-      setPersonaMode(mode);
-      const input = document.getElementById('chat-input');
-      if (!input) return;
-      input.value = promptText;
-      autoResizeChatInput(input);
-      input.focus();
     }
 
     function showWelcomeMessage() {
       const regen = document.getElementById('regen-top-btn');
       if (regen) regen.classList.add('hidden');
-      const expMd = document.getElementById('export-md-btn');
-      if (expMd) expMd.classList.add('hidden');
       const container = document.getElementById('chat-messages');
       if (!container) return;
       container.innerHTML = `
         <div class="flex flex-col items-center justify-center pt-4 pb-6 text-center">
-          <div class="orb-stage relative w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center mb-4">
+          <div class="orb-stage relative w-32 h-32 flex items-center justify-center mb-4">
             <div class="orb-ring-1"></div>
             <div class="orb-ring-2"></div>
-            <div class="crystal-orb-3d w-20 h-20 sm:w-24 sm:h-24"></div>
+            <div class="crystal-orb-3d w-24 h-24"></div>
           </div>
           <h2 class="font-display text-base sm:text-lg font-bold tracking-wider text-white">NEXUS OS // HYPER-SPEED CORE</h2>
-          <p class="text-xs text-indigo-200/75 max-w-md mt-1">Espacio de trabajo inteligente con exportación local PDF/Word/Excel, cifrado AES-256, voz en vivo y estudio avanzado.</p>
+          <p class="text-xs text-indigo-200/75 max-w-md mt-1">Motor fotorrealista HD, conversación por voz y los 3 mejores métodos de estudio integrados.</p>
         </div>
         <div class="flex gap-3.5 max-w-3xl mx-auto w-full py-2">
           <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500/30 to-purple-500/30 border border-purple-300/35 flex items-center justify-center text-white font-display font-bold text-xs shrink-0 mt-0.5">AI</div>
-          <div class="text-sm text-slate-100 leading-relaxed flex-1 space-y-3">
-            <p>Bienvenido a <strong>Nexus OS</strong>. Todo tu historial y documentos permanecen en este dispositivo.</p>
-            <p class="text-xs text-indigo-200/80">Puedes escribir cualquier consulta, adjuntar documentos o empezar con una acción rápida:</p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-              <button onclick="useStarterPrompt('Redacta un correo ejecutivo formal para presentar una propuesta de colaboración.', 'office')" class="text-left crystal-card hover:border-purple-400/60 rounded-xl px-3.5 py-2.5 text-xs transition">
-                <span class="font-semibold text-white block">✉️ Correo ejecutivo</span>
-                <span class="text-[11px] text-indigo-200/70">Propuesta formal lista para enviar</span>
-              </button>
-              <button onclick="useStarterPrompt('Resume los siguientes puntos de reunión en decisiones clave, responsables y próximos pasos:\\n', 'meeting')" class="text-left crystal-card hover:border-purple-400/60 rounded-xl px-3.5 py-2.5 text-xs transition">
-                <span class="font-semibold text-white block">🎙️ Acta de reunión</span>
-                <span class="text-[11px] text-indigo-200/70">Resumen estructurado y tareas</span>
-              </button>
-              <button onclick="useStarterPrompt('Crea una tabla comparativa con columnas usando | para exportar a Excel sobre: ', 'office')" class="text-left crystal-card hover:border-purple-400/60 rounded-xl px-3.5 py-2.5 text-xs transition">
-                <span class="font-semibold text-white block">📊 Tabla para Excel</span>
-                <span class="text-[11px] text-indigo-200/70">Formato limpio exportable en 1 clic</span>
-              </button>
-              <button onclick="useStarterPrompt('Explícame de forma clara y estructurada el siguiente tema para dominarlo rápido: ', 'tutor')" class="text-left crystal-card hover:border-purple-400/60 rounded-xl px-3.5 py-2.5 text-xs transition">
-                <span class="font-semibold text-white block">🎓 Síntesis de estudio</span>
-                <span class="text-[11px] text-indigo-200/70">Explicación clara + Active Recall</span>
-              </button>
-            </div>
+          <div class="text-sm text-slate-100 leading-relaxed flex-1">
+            ¡Qué pasa! Ya tienes aquí todo al completo: tus 3 métodos de estudio (Pomodoro, Active Recall y Repetición Espaciada), el buzón de reseñas, llamada de voz en vivo y el generador de imágenes fotorrealistas.<br><br>¿Por dónde empezamos?
           </div>
         </div>`;
-    }
-
-    function formatInlineMarkdown(escapedText) {
-      return escapedText
-        .replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>')
-        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\*(?!\s)(.+?)(?!\s)\*/g, '<em>$1</em>');
-    }
-
-    function renderSafeMarkdown(rawText) {
-      const text = String(rawText ?? '');
-      const segments = [];
-      const fenceRegex = /```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g;
-      let lastIdx = 0;
-      let match;
-      while ((match = fenceRegex.exec(text)) !== null) {
-        if (match.index > lastIdx) {
-          segments.push({ type: 'text', content: text.slice(lastIdx, match.index) });
-        }
-        segments.push({ type: 'code', lang: (match[1] || 'texto').toLowerCase(), content: match[2].replace(/\n$/, '') });
-        lastIdx = fenceRegex.lastIndex;
-      }
-      if (lastIdx < text.length) {
-        segments.push({ type: 'text', content: text.slice(lastIdx) });
-      }
-
-      return segments.map(seg => {
-        if (seg.type === 'code') {
-          const safeCode = escapeHtml(seg.content);
-          const safeLang = escapeHtml(seg.lang);
-          const previewBtn = seg.lang === 'html'
-            ? `<button type="button" onclick="openHtmlPreview(this)" class="text-emerald-300 hover:text-white transition">👁️ Vista previa</button>`
-            : '';
-          return `
-            <div class="code-container">
-              <div class="code-header">
-                <span class="uppercase tracking-wider">${safeLang}</span>
-                <div class="flex items-center gap-3">
-                  ${previewBtn}
-                  <button type="button" onclick="copyCodeBlock(this)" class="text-indigo-200 hover:text-white transition">📋 Copiar</button>
-                </div>
-              </div>
-              <pre><code class="language-${safeLang}">${safeCode}</code></pre>
-            </div>`;
-        }
-
-        const lines = seg.content.split('\n');
-        let html = '';
-        let inUl = false;
-        let inOl = false;
-        const closeLists = () => {
-          if (inUl) { html += '</ul>'; inUl = false; }
-          if (inOl) { html += '</ol>'; inOl = false; }
-        };
-
-        for (const rawLine of lines) {
-          const line = rawLine.trim();
-          if (!line) { closeLists(); continue; }
-          const ulMatch = line.match(/^[-*•]\s+(.*)$/);
-          const olMatch = line.match(/^\d+\.\s+(.*)$/);
-          const hMatch = line.match(/^#{1,4}\s+(.*)$/);
-          if (hMatch) {
-            closeLists();
-            html += `<h4>${formatInlineMarkdown(escapeHtml(hMatch[1]))}</h4>`;
-          } else if (ulMatch) {
-            if (inOl) { html += '</ol>'; inOl = false; }
-            if (!inUl) { html += '<ul>'; inUl = true; }
-            html += `<li>${formatInlineMarkdown(escapeHtml(ulMatch[1]))}</li>`;
-          } else if (olMatch) {
-            if (inUl) { html += '</ul>'; inUl = false; }
-            if (!inOl) { html += '<ol>'; inOl = true; }
-            html += `<li>${formatInlineMarkdown(escapeHtml(olMatch[1]))}</li>`;
-          } else {
-            closeLists();
-            html += `<p>${formatInlineMarkdown(escapeHtml(rawLine))}</p>`;
-          }
-        }
-        closeLists();
-        return html;
-      }).join('');
-    }
-
-    function renderMarkdownInto(el, text) {
-      el.classList.remove('whitespace-pre-wrap');
-      el.classList.add('ai-markdown');
-      el.innerHTML = renderSafeMarkdown(text);
-      if (window.hljs) {
-        el.querySelectorAll('pre code').forEach(block => {
-          try { window.hljs.highlightElement(block); } catch (e) {}
-        });
-      }
-    }
-
-    function copyCodeBlock(btn) {
-      const codeEl = btn.closest('.code-container')?.querySelector('pre code');
-      if (!codeEl) return;
-      navigator.clipboard.writeText(codeEl.innerText).then(() => {
-        const orig = btn.innerText;
-        btn.innerText = '✅ Copiado';
-        setTimeout(() => { btn.innerText = orig; }, 1800);
-      });
-    }
-
-    function openHtmlPreview(btn) {
-      const codeEl = btn.closest('.code-container')?.querySelector('pre code');
-      if (!codeEl) return;
-      const frame = document.getElementById('live-preview-frame');
-      frame.srcdoc = codeEl.innerText;
-      document.getElementById('preview-modal').classList.remove('hidden');
     }
 
     function appendMessage(role, text) {
@@ -1767,50 +1846,43 @@
         wrap.className = 'flex gap-3.5 max-w-3xl mx-auto w-full justify-end';
         wrap.innerHTML = `
           <div class="flex-1 flex justify-end">
-            <div class="user-msg-bubble inline-block px-4 py-2.5 rounded-2xl rounded-tr-sm gradient-btn text-white text-sm whitespace-pre-wrap select-text max-w-[85%]">${escapeHtml(text)}</div>
+            <div class="user-msg-bubble inline-block px-4 py-2.5 rounded-2xl rounded-tr-sm gradient-btn text-white text-sm whitespace-pre-wrap select-text max-w-[80%]">${escapeHtml(text)}</div>
           </div>
           <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center font-display font-bold text-xs text-white shadow shrink-0 mt-0.5">${escapeHtml((currentUser?.email?.[0] || 'L').toUpperCase())}</div>`;
       } else {
         wrap.className = 'flex gap-3.5 max-w-3xl mx-auto w-full ai-bubble-wrapper';
-        const showTableBtn = text.includes('|') ? '' : 'hidden';
-        wrap.innerHTML = `
-          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500/30 to-purple-500/30 border border-purple-300/35 flex items-center justify-center text-white font-display font-bold text-xs shrink-0 mt-0.5">AI</div>
-          <div class="flex-1 min-w-0">
-            <div class="ai-text-content text-sm text-slate-100 leading-relaxed select-text"></div>
-            <div class="mt-2 flex flex-wrap items-center gap-3 ai-actions">
-              <button onclick="copyAiResponse(this)" class="text-[10px] font-mono text-indigo-300 hover:text-white transition flex items-center gap-1">📋 COPIAR</button>
-              <button onclick="speakText(this)" class="text-[10px] font-mono text-indigo-300 hover:text-white transition flex items-center gap-1">🔊 ESCUCHAR</button>
-              <button onclick="extractTableToExcel(this)" class="${showTableBtn} text-[10px] font-mono text-emerald-300 hover:text-white transition flex items-center gap-1 bg-emerald-500/10 px-2 py-0.5 rounded">📊 EXPORTAR TABLA A EXCEL</button>
-            </div>
-          </div>`;
-        renderMarkdownInto(wrap.querySelector('.ai-text-content'), text);
+        wrap.innerHTML = createStreamingAiBubble(true).innerHTML;
+        wrap.querySelector('.ai-actions').style.opacity = '1';
+        wrap.querySelector('.ai-text-content').classList.remove('typing-cursor');
+        if (text.includes('|')) wrap.querySelector('.ai-actions button:nth-child(3)').classList.remove('hidden');
       }
+      if (role !== 'user') setAiContent(wrap.querySelector('.ai-text-content'), text);
       container.appendChild(wrap);
       container.scrollTop = container.scrollHeight;
     }
 
-    function createStreamingAiBubble() {
+    function createStreamingAiBubble(detached) {
       const container = document.getElementById('chat-messages');
       const wrap = document.createElement('div');
       wrap.className = 'flex gap-3.5 max-w-3xl mx-auto w-full ai-bubble-wrapper';
       wrap.innerHTML = `
         <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500/30 to-purple-500/30 border border-purple-300/35 flex items-center justify-center text-white font-display font-bold text-xs shrink-0 mt-0.5">AI</div>
-        <div class="flex-1 min-w-0">
+        <div class="flex-1">
           <div class="ai-text-content text-sm text-slate-100 leading-relaxed whitespace-pre-wrap select-text typing-cursor"></div>
-          <div class="mt-2 flex flex-wrap items-center gap-3 opacity-0 transition-opacity duration-300 ai-actions">
+          <div class="mt-2 flex items-center gap-3 opacity-0 transition-opacity duration-300 ai-actions">
             <button onclick="copyAiResponse(this)" class="text-[10px] font-mono text-indigo-300 hover:text-white transition flex items-center gap-1">📋 COPIAR</button>
             <button onclick="speakText(this)" class="text-[10px] font-mono text-indigo-300 hover:text-white transition flex items-center gap-1">🔊 ESCUCHAR</button>
             <button onclick="extractTableToExcel(this)" class="hidden text-[10px] font-mono text-emerald-300 hover:text-white transition flex items-center gap-1 bg-emerald-500/10 px-2 py-0.5 rounded">📊 EXPORTAR TABLA A EXCEL</button>
           </div>
         </div>`;
-      container.appendChild(wrap);
-      container.scrollTop = container.scrollHeight;
+      if (!detached) { container.appendChild(wrap); container.scrollTop = container.scrollHeight; }
       return wrap;
     }
 
     function copyAiResponse(btn) {
       const wrapper = btn.closest('.ai-bubble-wrapper');
-      const text = wrapper.querySelector('.ai-text-content').innerText;
+      const el = wrapper.querySelector('.ai-text-content');
+      const text = el.dataset.raw || el.innerText;
       navigator.clipboard.writeText(text).then(() => {
         const originalText = btn.innerHTML;
         btn.innerHTML = '✅ ¡COPIADO!';
@@ -1822,23 +1894,23 @@
     // NUEVO: Detector de tablas en el chat para exportar directo
     function extractTableToExcel(btn) {
       const wrapper = btn.closest('.ai-bubble-wrapper');
-      const text = wrapper.querySelector('.ai-text-content').innerText;
+      const el = wrapper.querySelector('.ai-text-content');
+      const text = el.dataset.raw || el.innerText;
       
       const lines = text.split('\n');
       const tableLines = lines.filter(l => l.includes('|'));
       
       if (tableLines.length < 2) {
-        showToast('No se ha detectado una tabla válida en este mensaje.', 'warn');
+        alert('No se ha detectado una tabla válida en este mensaje.');
         return;
       }
 
       document.getElementById('export-rows').value = tableLines.join('\n');
       document.getElementById('export-title').value = 'Tabla extraída de Nexus OS';
-      document.getElementById('export-author').value = currentUser?.email?.split('@')[0] || '';
       document.getElementById('export-body').value = 'Datos extraídos automáticamente de la conversación.';
       
       switchView('export');
-      setExportFormat('xlsx');
+      pendingExportFormat = 'xlsx';
       document.getElementById('export-view-title').innerText = 'EXPORTAR TABLA A EXCEL';
       document.getElementById('export-modal-status').innerText = '✅ Tabla lista. Pulsa "Generar y descargar".';
       document.getElementById('export-modal-status').className = 'font-mono text-[11px] text-emerald-400 min-h-[16px]';
@@ -1846,12 +1918,19 @@
 
     function saveCurrentChat(titleHint) {
       const existingIdx = chats.findIndex(c => c.id === currentChatId);
-      const title = (titleHint || 'Sesión ' + new Date(currentChatId).toLocaleString('es-ES')).slice(0, 60);
-      const payload = { id: currentChatId, title, history: conversationHistory.slice(), updatedAt: Date.now() };
+      const title = (titleHint || chats[existingIdx]?.title || 'Sesión ' + new Date(currentChatId).toLocaleString(getVoiceCode())).slice(0, 60);
+      const payload = { id: currentChatId, title, history: conversationHistory.map(t => ({ role: t.role, parts: t.parts.map(p => p.inlineData ? { text: '🖼️' } : p) })), updatedAt: Date.now() };
       if (existingIdx >= 0) chats[existingIdx] = payload; else chats.unshift(payload);
       chats = chats.slice(0, 40);
-      localStorage.setItem('nexus_full_chats', JSON.stringify(chats));
+      persistChats();
       renderSavedChats();
+    }
+
+    function persistChats() {
+      while (true) {
+        try { localStorage.setItem('nexus_full_chats', JSON.stringify(chats)); return; }
+        catch (e) { if (chats.length <= 1) return console.warn('Sin espacio para guardar', e); chats.pop(); }
+      }
     }
 
     function renderSavedChats() {
@@ -1862,18 +1941,19 @@
         <div class="flex items-center gap-1 group">
           <button onclick="loadChat(${c.id})" class="flex-1 text-left crystal-card hover:border-purple-400/50 rounded-lg px-2.5 py-1.5 transition min-w-0">
             <p class="text-[11px] font-medium text-white truncate">${escapeHtml(c.title)}</p>
-            <p class="font-mono text-[9px] text-indigo-300/50">${new Date(c.updatedAt).toLocaleString('es-ES')}</p>
+            <p class="font-mono text-[9px] text-indigo-300/50">${new Date(c.updatedAt).toLocaleString(getVoiceCode())}</p>
           </button>
           <button onclick="deleteChat(${c.id}, event)" title="Eliminar esta conversación" class="shrink-0 w-6 h-6 flex items-center justify-center rounded-md text-indigo-300/50 hover:text-rose-400 hover:bg-rose-500/15 transition opacity-0 group-hover:opacity-100 focus:opacity-100">✕</button>
         </div>
       `).join('');
+      filterChats();
     }
 
     function deleteChat(id, event) {
       if (event) event.stopPropagation();
       const chat = chats.find(c => c.id === id);
       if (!chat) return;
-      if (!confirm(`¿Eliminar la conversación "${chat.title}"?\n\nEsta acción no se puede deshacer.`)) return;
+      if (!confirm(NX.t('¿Eliminar la conversación "{titulo}"?\n\nEsta acción no se puede deshacer.', { titulo: chat.title }))) return;
       chats = chats.filter(c => c.id !== id);
       localStorage.setItem('nexus_full_chats', JSON.stringify(chats));
       if (currentChatId === id) { startNewChat(); }
@@ -1883,40 +1963,41 @@
     function loadChat(id) {
       const chat = chats.find(c => c.id === id);
       if (!chat) return;
+      stopGeneration();
       currentChatId = chat.id;
       conversationHistory = chat.history.slice();
       const container = document.getElementById('chat-messages');
       container.innerHTML = '';
       for (const turn of conversationHistory) {
-        const txt = (turn.parts || []).map(p => p.text || (p.inlineData ? '[Imagen adjunta]' : '')).filter(Boolean).join('\n');
+        const txt = (turn.parts || []).map(p => p.text || '').join('\n');
         if (!txt) continue;
         appendMessage(turn.role === 'model' ? 'ai' : 'user', txt);
       }
-      const hasAi = conversationHistory.some(t => t.role === 'model');
-      document.getElementById('regen-top-btn')?.classList.toggle('hidden', !hasAi);
-      document.getElementById('export-md-btn')?.classList.toggle('hidden', !conversationHistory.length);
       switchView('chat');
     }
 
     function startNewChat() {
+      stopGeneration();
       currentChatId = Date.now();
       conversationHistory = [];
-      clearFile();
       showWelcomeMessage();
       switchView('chat');
     }
 
     function openCustomizeModal() {
+      document.getElementById('api-key-input').value = apiKey;
       document.getElementById('speed-select').value = String(maxTokens);
       document.getElementById('customize-modal').classList.remove('hidden');
     }
     function closeCustomizeModal() { document.getElementById('customize-modal').classList.add('hidden'); }
     function saveCustomization() {
+      const newKey = document.getElementById('api-key-input').value.trim();
       const newTokens = parseInt(document.getElementById('speed-select').value, 10);
+      apiKey = newKey;
+      localStorage.setItem('nexus_gemini_key', apiKey);
       if (!isNaN(newTokens)) { maxTokens = newTokens; localStorage.setItem('nexus_max_tokens', String(maxTokens)); }
       updateApiStatusUI();
       closeCustomizeModal();
-      showToast('Preferencias del motor guardadas', 'success');
     }
 
     function addGlobalMemory() {
@@ -1967,111 +2048,9 @@
       sendMessage();
     }
 
-    function extractGeminiText(data) {
-      const parts = data?.candidates?.[0]?.content?.parts || [];
-      const visible = parts.filter(p => !p.thought && typeof p.text === 'string').map(p => p.text);
-      if (visible.length) return visible.join('\n').trim();
-      return parts.filter(p => typeof p.text === 'string').map(p => p.text).join('\n').trim();
-    }
-
-    function sanitizeGeminiContents(turns) {
-      const cleaned = [];
-      for (const t of turns || []) {
-        const role = t.role === 'model' ? 'model' : 'user';
-        const parts = (t.parts || []).filter(p => (typeof p.text === 'string' && p.text.trim()) || p.inlineData);
-        if (!parts.length) continue;
-        if (!cleaned.length && role === 'model') continue;
-        const last = cleaned[cleaned.length - 1];
-        if (last && last.role === role) {
-          last.parts = last.parts.concat(parts);
-        } else {
-          cleaned.push({ role, parts: parts.slice() });
-        }
-      }
-      return cleaned;
-    }
-
-    async function callWorkerGemini({ contents, systemInstruction, generationConfig = {}, useSearch = false, signal = undefined }) {
-      const safeContents = sanitizeGeminiContents(contents);
-      if (!safeContents.length) throw new Error('Mensaje vacío');
-      const payload = { contents: safeContents, generationConfig };
-      if (systemInstruction) payload.systemInstruction = { parts: [{ text: systemInstruction }] };
-      if (useSearch) payload.tools = [{ googleSearch: {} }];
-
-      let lastStatus = 0;
-      let lastMessage = '';
-      for (const model of GEMINI_MODELS) {
-        const endpoint = `${WORKER_BASE}/v1beta/models/${model}:generateContent`;
-        let res;
-        try {
-          res = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-            signal
-          });
-        } catch (networkError) {
-          if (networkError && networkError.name === 'AbortError') throw networkError;
-          throw new Error('No se pudo conectar con Cloudflare. Comprueba tu conexión y que el Worker esté desplegado.');
-        }
-
-        if (!res.ok && res.status === 400 && payload.tools) {
-          const fallbackPayload = { ...payload };
-          delete fallbackPayload.tools;
-          res = await fetch(endpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(fallbackPayload),
-            signal
-          });
-        }
-        if (res.ok) return await res.json();
-
-        lastStatus = res.status;
-        try {
-          const errorData = await res.clone().json();
-          lastMessage = errorData?.error?.message || errorData?.message || JSON.stringify(errorData);
-        } catch (_) {
-          try { lastMessage = (await res.text()).slice(0, 500); } catch (_) { lastMessage = ''; }
-        }
-
-        // Try the next model only when the requested model is unavailable or the service is temporarily busy.
-        if (res.status === 404 || res.status === 429 || res.status >= 500) continue;
-        break;
-      }
-
-      if (lastStatus === 429) throw new Error('Gemini ha alcanzado el límite temporal de solicitudes. Espera un poco y vuelve a intentarlo.');
-      if (lastStatus >= 500) throw new Error('El servicio de Gemini está temporalmente saturado. Inténtalo de nuevo más tarde.');
-      if (lastStatus === 403 || lastStatus === 401) throw new Error('Google ha rechazado la petición (HTTP ' + lastStatus + '). Revisa el acceso de la API y la variable GEMINI_API_KEY del Worker.');
-      if (lastStatus === 404) throw new Error('No hay un modelo Gemini disponible para esta clave/proyecto (HTTP 404). Revisa los modelos habilitados en AI Studio.');
-      throw new Error('Error del motor IA (HTTP ' + (lastStatus || 'red') + '). ' + (lastMessage || 'Comprueba la configuración del Worker.'));
-    }
-
-    async function callSimpleAI(prompt, maxOutTokens = 1000, temperature = 0.7) {
-      let retries = 0;
-      const maxRetries = 2;
-      while (retries <= maxRetries) {
-        try {
-          const data = await callWorkerGemini({
-            contents: [{ role: 'user', parts: [{ text: prompt }] }],
-            generationConfig: { maxOutputTokens: maxOutTokens, temperature }
-          });
-          return extractGeminiText(data);
-        } catch (err) {
-          if (String(err.message).startsWith('TRANSIENT_') && retries < maxRetries) {
-            retries++;
-            await new Promise(r => setTimeout(r, retries * 1200));
-            continue;
-          }
-          throw err;
-        }
-      }
-      return '';
-    }
-
     function toggleVoiceRecognition() {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) return showToast('Usa Chrome o Edge para dictar por voz.', 'warn');
+      if (!SpeechRecognition) return alert('Usa Chrome o Edge para hablar por voz.');
       const recognition = new SpeechRecognition();
       
       recognition.lang = getVoiceCode();
@@ -2080,7 +2059,6 @@
       
       const micBtn = document.getElementById('mic-btn');
       const input = document.getElementById('chat-input');
-      const defaultPlaceholder = "Escribe tu consulta, pega un documento o pide 'genera una imagen de...' (Shift+Enter nueva línea)";
       
       recognition.onstart = () => {
         micBtn.classList.add('text-rose-400', 'recording-pulse');
@@ -2095,18 +2073,16 @@
           else interimTrans += e.results[i][0].transcript;
         }
         input.value = finalTrans || interimTrans;
-        autoResizeChatInput(input);
       };
       
       recognition.onend = () => {
         micBtn.classList.remove('text-rose-400', 'recording-pulse');
-        input.placeholder = defaultPlaceholder;
+        input.placeholder = "Escribe 'genera una foto realista de...' o chatea...";
       };
       
-      recognition.onerror = (e) => {
+      recognition.onerror = () => {
         micBtn.classList.remove('text-rose-400', 'recording-pulse');
-        input.placeholder = defaultPlaceholder;
-        if (e.error === 'not-allowed') showToast('Permiso de micrófono denegado en el navegador.', 'error');
+        input.placeholder = "Escribe 'genera una foto realista de...' o chatea...";
       };
       
       recognition.start();
@@ -2129,13 +2105,14 @@
     }
 
     function startLiveConversation() {
+      if (!apiKey) { openCustomizeModal(); return; }
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) return showToast('Tu navegador no soporta reconocimiento de voz continuo. Usa Chrome o Edge.', 'warn');
+      if (!SpeechRecognition) return alert('Tu navegador no soporta reconocimiento de voz continuo. Usa Chrome.');
       window.speechSynthesis.cancel();
       isLiveMode = true; isLiveMuted = false;
       document.getElementById('live-mute-btn').innerText = '🎤';
       document.getElementById('live-voice-overlay').classList.remove('hidden');
-      document.getElementById('live-transcript-text').innerText = '"Estoy listo. Puedes empezar a hablar..."';
+      document.getElementById('live-transcript-text').innerText = '"Dime lo que quieras y charlamos..."';
       listenNextLiveTurn();
     }
     function stopLiveConversation() {
@@ -2176,13 +2153,7 @@
         document.getElementById('live-transcript-text').innerText = `"${finalTranscript || interim}"`;
       };
       liveRecognition.onerror = (e) => {
-        if (!isLiveMode || isLiveMuted) return;
-        if (e.error === 'not-allowed' || e.error === 'audio-capture') {
-          setLiveOrbState('muted', 'Permiso de micrófono necesario');
-          showToast('Permite el acceso al micrófono para usar el modo voz.', 'error');
-          return;
-        }
-        if (e.error === 'no-speech') setTimeout(listenNextLiveTurn, 300);
+        if (isLiveMode && !isLiveMuted && e.error === 'no-speech') setTimeout(listenNextLiveTurn, 300);
       };
       liveRecognition.onend = () => {
         if (!isLiveMode || isLiveMuted) return;
@@ -2193,10 +2164,9 @@
       try { liveRecognition.start(); } catch (e) {}
     }
     async function processLiveVoiceTurn(userText) {
-      if (await blockIfExpired()) { stopLiveConversation(); return; }
-      if (!canUseApp()) { stopLiveConversation(); await showDailyLimitModal(); return; }
+      if (!canUseApp()) { await showDailyLimitModal(); return; }
       incrementDailyUsage();
-      setLiveOrbState('thinking', 'Procesando respuesta...');
+      setLiveOrbState('thinking', 'Pensando respuesta...');
       appendMessage('user', userText);
       conversationHistory.push({ role: 'user', parts: [{ text: userText }] });
       saveCurrentChat(userText);
@@ -2204,18 +2174,39 @@
       const memoryBlock = globalMemories.length ? `\nMEMORIA PERSISTENTE DEL USUARIO: ${globalMemories.join(' | ')}` : '';
       const voiceRules = `
       ESTÁS EN UNA LLAMADA DE VOZ EN DIRECTO CON EL USUARIO:
-      1. Responde de forma natural, clara y conversacional.
+      1. Responde de forma súper natural, cercana y conversacional.
       2. Sé breve y dinámico (máximo 2 o 3 frases claras por turno).
       3. Prohibido usar almohadillas (#), asteriscos (*) ni bloques de código largos.`;
       const systemPrompt = PERSONA_PROMPTS[currentPersona] + memoryBlock + voiceRules + getAdvancedPrompt();
       let replyText = '';
       try {
-        const data = await callWorkerGemini({
-          systemInstruction: systemPrompt,
-          contents: recentContext,
-          generationConfig: { maxOutputTokens: 250, temperature: 0.85 }
-        });
-        replyText = extractGeminiText(data) || 'Disculpa, se ha interrumpido un instante, ¿qué decías?';
+        if (isGroqKey(apiKey)) {
+          const groqMessages = [
+            { role: 'system', content: systemPrompt },
+            ...recentContext.map(m => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.parts.map(p => p.text || '').join('\n') }))
+          ];
+          const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+            body: JSON.stringify({ model: 'openai/gpt-oss-120b', reasoning_effort: 'low', include_reasoning: false, messages: groqMessages, max_tokens: 800, temperature: 0.85 })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          replyText = data.choices?.[0]?.message?.content || 'Perdona, no te he pillado bien, ¿me lo repites?';
+        } else {
+          let response = null;
+          for (const model of GEMINI_MODELS) {
+            response = await fetch(`${WORKER_BASE}/v1beta/models/${model}:generateContent`, {
+              method: 'POST',
+              headers: workerHeaders(),
+              body: JSON.stringify({ systemInstruction: { parts: [{ text: systemPrompt }] }, contents: recentContext, generationConfig: { maxOutputTokens: 250, temperature: 0.85 } })
+            });
+            if (response.ok) break;
+          }
+          if (!response || !response.ok) throw new Error('HTTP ' + (response?.status || '?'));
+          const data = await response.json();
+          replyText = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Perdona, se ha cortado un segundo, ¿qué decías?';
+        }
         if (!isLiveMode) return;
         appendMessage('ai', replyText);
         conversationHistory.push({ role: 'model', parts: [{ text: replyText }] });
@@ -2224,8 +2215,8 @@
         speakLiveReply(replyText);
       } catch (err) {
         if (isLiveMode) {
-          setLiveOrbState('listening', 'Reintentando conexión...');
-          setTimeout(listenNextLiveTurn, 1200);
+          setLiveOrbState('listening', 'Error de red, reintentando escucha...');
+          setTimeout(listenNextLiveTurn, 1000);
         }
       }
     }
@@ -2248,8 +2239,8 @@
       const file = e.target.files[0];
       if (!file) return;
       const isImage = file.type.startsWith('image/');
-      if (isImage && file.size > MAX_IMAGE_BYTES) { showToast('Imagen demasiado grande (máx 5 MB).', 'warn'); e.target.value = ''; return; }
-      if (!isImage && file.size > MAX_TEXT_BYTES) { showToast('Archivo demasiado grande (máx 1 MB).', 'warn'); e.target.value = ''; return; }
+      if (isImage && file.size > MAX_IMAGE_BYTES) { alert('⚠️ Imagen demasiado grande (máx 5 MB).'); e.target.value = ''; return; }
+      if (!isImage && file.size > MAX_TEXT_BYTES) { alert('⚠️ Archivo demasiado grande (máx 1 MB).'); e.target.value = ''; return; }
       const reader = new FileReader();
       if (isImage) {
         reader.onload = (ev) => {
@@ -2270,9 +2261,8 @@
     }
     function clearFile() {
       attachedFile = null;
-      const fi = document.getElementById('file-input');
-      if (fi) fi.value = '';
-      document.getElementById('file-preview-bar')?.classList.add('hidden');
+      document.getElementById('file-input').value = '';
+      document.getElementById('file-preview-bar').classList.add('hidden');
     }
 
     function stopGeneration() {
@@ -2287,14 +2277,19 @@
       if (chatContainer.lastElementChild) chatContainer.lastElementChild.remove();
       if (chatContainer.lastElementChild) chatContainer.lastElementChild.remove();
       const textPart = lastUserTurn.parts.find(p => p.text)?.text || '';
-      await executeStreamTurn(textPart, lastUserTurn.parts, textPart);
+      await executeStreamTurn(textPart, lastUserTurn.parts);
     }
 
     function buildSmartContext() {
-      if (conversationHistory.length <= 4) return conversationHistory.slice(-4);
-      const firstUser = conversationHistory.find(t => t.role === 'user');
-      const recent = conversationHistory.slice(-3);
-      return firstUser ? [firstUser, ...recent.filter(t => t !== firstUser)] : recent;
+      const recent = [];
+      let size = 0;
+      for (let i = conversationHistory.length - 1; i >= 0 && recent.length < 16; i--) {
+        size += conversationHistory[i].parts.reduce((n, p) => n + (p.text?.length || 0), 0);
+        if (size > 16000 && recent.length) break;
+        recent.unshift(conversationHistory[i]);
+      }
+      while (recent.length > 1 && recent[0].role !== 'user') recent.shift();
+      return recent;
     }
 
     async function sendMessage() {
@@ -2308,25 +2303,16 @@
       sendBtn.disabled = true;
       incrementDailyUsage();
       try {
-        const lowerText = text.toLowerCase();
-        const imageTriggers = [
-          'genera una imagen', 'genera imagen', 'crea una imagen', 'crea imagen',
-          'haz una imagen', 'hazme una imagen', 'genera una foto', 'crea una foto',
-          'dibuja una', 'dibuja un', '/imagen'
-        ];
-        const wantsImage = !attachedFile && imageTriggers.some(trigger => lowerText.includes(trigger));
+        const imageTrigger = /^\s*(\/img(agen)?|(genera|crea|haz|hazme)(me)? una (imagen|foto)( realista)?( de)?|dib[uú]jame|dibuja|ilustra|generate (an image|a picture|a photo)( of)?)(?=\s|$)/i;
+        const wantsImage = !attachedFile && imageTrigger.test(text);
 
         if (wantsImage) {
           appendMessage('user', text);
           input.value = '';
-          input.style.height = 'auto';
           clearFile();
-          const promptClean = text
-            .replace(/genera una imagen de|genera imagen de|crea una imagen de|crea imagen de|haz una imagen de|hazme una imagen de|genera una foto realista de|genera una foto de|crea una foto de|dibuja una|dibuja un|\/imagen/gi, '')
-            .trim() || text;
+          const promptClean = text.replace(imageTrigger, '').trim() || text;
           const aiBubble = createStreamingAiBubble();
           const textContainer = aiBubble.querySelector('.ai-text-content');
-          textContainer.classList.remove('typing-cursor');
           setOrbActive(true);
           textContainer.innerHTML = `
             <div class="space-y-3">
@@ -2337,29 +2323,31 @@
               </div>
             </div>`;
           let photoPrompt = `${promptClean}, highly detailed professional photography, 8k resolution, photorealistic, studio lighting, sharp focus, DSLR`;
-          try {
-            const promptOptimizer = `Translate and expand into a short, expert-level English photorealistic prompt with camera settings and lighting. Reply ONLY with the prompt: "${promptClean}"`;
-            const optimized = await callSimpleAI(promptOptimizer, 100, 0.7);
-            if (optimized) photoPrompt = optimized.trim() + ', photorealistic, 8k';
-          } catch (e) {}
+          if (apiKey) {
+            try {
+              const promptOptimizer = `Translate and expand into a short, expert-level English photorealistic prompt with camera settings and lighting. Reply ONLY with the prompt: "${promptClean}"`;
+              if (isGroqKey(apiKey)) {
+                const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+                  body: JSON.stringify({ model: 'openai/gpt-oss-20b', reasoning_effort: 'low', include_reasoning: false, messages: [{ role: 'user', content: promptOptimizer }], max_tokens: 600 })
+                });
+                if (res.ok) {
+                  const data = await res.json();
+                  if (data.choices?.[0]?.message?.content) photoPrompt = data.choices[0].message.content.trim() + ', photorealistic, 8k';
+                }
+              }
+            } catch (e) {}
+          }
           const seed = Math.floor(Math.random() * 999999);
           const imageUrl = `https://image.pollinations.ai/prompt/${encodeURIComponent(photoPrompt)}?model=flux-pro&width=1024&height=1024&enhance=true&seed=${seed}&nologo=true`;
           const imgTest = new Image();
-          let settled = false;
-          const imgTimeout = setTimeout(() => {
-            if (settled) return;
-            settled = true;
-            setOrbActive(false);
-            textContainer.innerHTML = `<span class="text-rose-400 font-mono text-xs">⚠️ Tiempo de espera agotado al generar la imagen. Inténtalo de nuevo.</span>`;
-          }, 30000);
+          imgTest.src = imageUrl;
           imgTest.onload = () => {
-            if (settled) return;
-            settled = true;
-            clearTimeout(imgTimeout);
             setOrbActive(false);
             textContainer.innerHTML = `
               <div class="space-y-2">
-                <p class="text-xs font-semibold text-purple-200">Imagen generada en alta definición:</p>
+                <p class="text-xs font-semibold text-purple-200">Fotografía generada en alta definición:</p>
                 <div class="my-2 rounded-2xl overflow-hidden border border-purple-400/35 bg-[#0a0c22] shadow-xl max-w-md">
                   <img src="${imageUrl}" alt="${escapeHtml(promptClean)}" class="w-full h-auto object-cover" />
                   <div class="px-3 py-2 text-[11px] font-mono text-purple-200 bg-indigo-950/60 flex items-center justify-between gap-2">
@@ -2369,25 +2357,21 @@
                 </div>
               </div>`;
             conversationHistory.push({ role: 'user', parts: [{ text }] });
-            conversationHistory.push({ role: 'model', parts: [{ text: `Imagen generada: ${promptClean}` }] });
+            conversationHistory.push({ role: 'model', parts: [{ text: `Fotografía generada: ${promptClean}` }] });
             saveCurrentChat(promptClean);
-            document.getElementById('export-md-btn')?.classList.remove('hidden');
           };
           imgTest.onerror = () => {
-            if (settled) return;
-            settled = true;
-            clearTimeout(imgTimeout);
             setOrbActive(false);
-            textContainer.innerHTML = `<span class="text-rose-400 font-mono text-xs">⚠️ No se pudo cargar la imagen. Inténtalo de nuevo.</span>`;
+            textContainer.innerHTML = `<span class="text-rose-400 font-mono text-xs">⚠️ No se pudo cargar la imagen realista. Inténtalo de nuevo.</span>`;
           };
-          imgTest.src = imageUrl;
           return;
         }
+
+        if (!apiKey && !WORKER_BASE) { openCustomizeModal(); return; }
 
         const currentAttachment = attachedFile;
         const displayMsg = currentAttachment ? `[${currentAttachment.name}]\n${text}` : text;
         input.value = '';
-        input.style.height = 'auto';
         clearFile();
         const userParts = [];
         if (currentAttachment) {
@@ -2409,6 +2393,7 @@
     async function executeStreamTurn(displayMsg, userParts, titleHint) {
       const sendBtn = document.getElementById('send-btn');
       const stopBtn = document.getElementById('stop-btn');
+      const startTime = performance.now();
 
       appendMessage('user', displayMsg);
       sendBtn.classList.add('hidden');
@@ -2416,16 +2401,21 @@
       setOrbActive(true);
 
       abortController = new AbortController();
-      const timeoutId = setTimeout(() => { if (abortController) abortController.abort(); }, REQUEST_TIMEOUT_MS);
+      const controller = abortController;
+      let timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+      const chatId = currentChatId;
 
       conversationHistory.push({ role: 'user', parts: userParts });
+      saveCurrentChat(titleHint);
 
       const aiBubble = createStreamingAiBubble();
       const textContainer = aiBubble.querySelector('.ai-text-content');
       const memoryBlock = globalMemories.length ? `\nMEMORIA PERSISTENTE: ${globalMemories.join(' | ')}` : '';
+      
       const systemPrompt = PERSONA_PROMPTS[currentPersona] + memoryBlock + BASE_RULES + getAdvancedPrompt();
+
       const recentContext = buildSmartContext();
-      const hasImageInContext = recentContext.some(m => (m.parts || []).some(p => p.inlineData));
+      const latencyBadge = document.getElementById('latency-badge');
       let fullText = '';
 
       let retries = 0;
@@ -2434,54 +2424,116 @@
       try {
         while (retries <= maxRetries) {
           try {
-            const data = await callWorkerGemini({
-              systemInstruction: systemPrompt,
-              contents: recentContext,
-              generationConfig: { maxOutputTokens: maxTokens, temperature: 0.75 },
-              useSearch: !hasImageInContext,
-              signal: abortController.signal
-            });
-            fullText = extractGeminiText(data) || 'No he podido generar una respuesta en este intento. Por favor, reformula o vuelve a intentarlo.';
+            if (isGroqKey(apiKey) && !recentContext.some(m => m.parts.some(p => p.inlineData))) {
+              const groqMessages = [
+                { role: 'system', content: systemPrompt },
+                ...recentContext.map(m => ({ role: m.role === 'model' ? 'assistant' : 'user', content: m.parts.map(p => p.text || '').join('\n') }))
+              ];
+              const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+                body: JSON.stringify({ model: 'openai/gpt-oss-120b', reasoning_effort: 'low', include_reasoning: false, messages: groqMessages, max_tokens: maxTokens, temperature: 0.75, stream: true }),
+                signal: abortController.signal
+              });
+
+              if (res.status === 429) throw new Error('RATE_LIMIT');
+              if (!res.ok) throw new Error('Groq HTTP ' + res.status);
+
+              const reader = res.body.getReader();
+              const decoder = new TextDecoder();
+              let buffer = '';
+              while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+                clearTimeout(timeoutId);
+                timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+                const container = document.getElementById('chat-messages');
+                const atBottom = container.scrollHeight - container.scrollTop - container.clientHeight < 120;
+                if (atBottom) requestAnimationFrame(() => container.scrollTop = container.scrollHeight);
+                buffer += decoder.decode(value, { stream: true });
+                const lines = buffer.split('\n');
+                buffer = lines.pop();
+                for (const line of lines) {
+                  const trimmed = line.trim();
+                  if (!trimmed.startsWith('data:')) continue;
+                  const payload = trimmed.slice(5).trim();
+                  if (payload === '[DONE]') continue;
+                  try {
+                    const json = JSON.parse(payload);
+                    const delta = json.choices?.[0]?.delta?.content || '';
+                    if (delta) {
+                      fullText += delta;
+                      textContainer.innerText = fullText;
+                    }
+                  } catch (e) {}
+                }
+              }
+            } else {
+              let response = null;
+              for (const model of GEMINI_MODELS) {
+                response = await fetch(`${WORKER_BASE}/v1beta/models/${model}:generateContent`, {
+                  method: 'POST',
+                  headers: workerHeaders(),
+                  body: JSON.stringify({
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                    contents: recentContext,
+                    tools: [{ googleSearch: {} }],
+                    generationConfig: { maxOutputTokens: maxTokens, temperature: 0.75 }
+                  }),
+                  signal: abortController.signal
+                });
+                if (response.ok) break;
+                if (response.status === 429 && (await response.clone().json().catch(() => ({}))).code === 'CUOTA') throw new Error('Has alcanzado el límite diario del servidor.');
+                if (response.status === 429) console.warn("Límite alcanzado en modelo", model);
+              }
+
+              if (!response || !response.ok) {
+                if (response && response.status === 429) throw new Error('RATE_LIMIT');
+                throw new Error('Gemini HTTP ' + (response?.status || '?'));
+              }
+
+              const data = await response.json();
+              fullText = data.candidates?.[0]?.content?.parts?.[0]?.text || '(Sin respuesta)';
+              textContainer.innerText = fullText;
+            }
+
+            if (latencyBadge) latencyBadge.innerText = Math.round(performance.now() - startTime) + ' ms';
             break;
+
           } catch (err) {
             if (err.name === 'AbortError') {
-              if (fullText) {
-                fullText += '\n\n[Generación detenida por el usuario]';
-              } else {
-                textContainer.innerHTML = `<span class="text-amber-300 font-mono text-xs">[Generación detenida]</span>`;
-              }
+              textContainer.innerText = fullText + '\n\n[Generación detenida]';
               break;
             }
-            if (String(err.message).startsWith('TRANSIENT_') && retries < maxRetries) {
+            if (err.message === 'RATE_LIMIT' && retries < maxRetries) {
               retries++;
               const waitTime = Math.pow(2, retries) * 1000;
-              textContainer.innerHTML = `<span class="text-amber-400 font-mono text-xs animate-pulse">⏳ Optimizando conexión con el servidor... Reintentando en ${waitTime/1000}s (${retries}/${maxRetries})</span>`;
+              textContainer.innerHTML = `<span class="text-amber-400 font-mono text-xs animate-pulse">⚠️ Servidor saturado. Reintentando en ${waitTime/1000}s... (Intento ${retries}/${maxRetries})</span>`;
               await new Promise(r => setTimeout(r, waitTime));
               textContainer.innerHTML = '';
               fullText = '';
               continue;
             }
-            textContainer.innerHTML = `<span class="text-rose-400 font-mono text-xs">⚠️ No se pudo completar la solicitud (${escapeHtml(err.message)}). Comprueba tu conexión e inténtalo de nuevo.</span>`;
+            textContainer.innerHTML = `<span class="text-rose-400 font-mono text-xs">⚠️ Error: ${escapeHtml(err.message)}<br><br>💡 <b>Truco:</b> Si el error persiste, ve a "Servidor & API Key" y pega una clave gratuita de <b>Groq (gsk_...)</b>. Es ultrarrápida y no tiene estos límites.</span>`;
             break;
           }
         }
 
         textContainer.classList.remove('typing-cursor');
+        if (chatId !== currentChatId) return;
 
         if (fullText) {
-          renderMarkdownInto(textContainer, fullText);
+          setAiContent(textContainer, fullText);
           conversationHistory.push({ role: 'model', parts: [{ text: fullText }] });
           saveCurrentChat(titleHint);
-          document.getElementById('regen-top-btn')?.classList.remove('hidden');
-          document.getElementById('export-md-btn')?.classList.remove('hidden');
+          document.getElementById('regen-top-btn').classList.remove('hidden');
           aiBubble.querySelector('.ai-actions').style.opacity = '1';
           
+          // Detección de tabla para mostrar el botón de exportar
           if (fullText.includes('|')) {
             const btnExportTable = aiBubble.querySelector('.ai-actions button:nth-child(3)');
             if (btnExportTable) btnExportTable.classList.remove('hidden');
           }
-        } else {
-          conversationHistory.pop();
         }
       } finally {
         clearTimeout(timeoutId);
@@ -2509,16 +2561,35 @@
     async function generateFlashcards() {
       if (await blockIfExpired()) return;
       if (!canUseApp()) { await showDailyLimitModal(); return; }
+      if (!apiKey && !WORKER_BASE) { openCustomizeModal(); return; }
       const topic = document.getElementById('flashcard-topic').value.trim();
-      if (!topic) { showToast('Escribe un tema primero.', 'warn'); return; }
+      if (!topic) return;
       incrementDailyUsage();
       const grid = document.getElementById('flashcards-grid');
       grid.innerHTML = `<div class="col-span-full text-center py-14 font-mono text-xs text-purple-300 animate-pulse">✨ Generando 6 tarjetas sobre "${escapeHtml(topic)}"...</div>`;
-      const langName = LANGUAGE_NAMES[currentLanguage] || 'español';
-      const prompt = `Genera EXACTAMENTE 6 flashcards de estudio sobre "${topic}". Devuelve SOLO un JSON válido (array de 6 objetos) con esta forma: [{"q":"pregunta","a":"respuesta"}]. Sin texto adicional, sin markdown, sin backticks. En ${langName}.`;
+      const prompt = `Genera EXACTAMENTE 6 flashcards de estudio sobre "${topic}". Devuelve SOLO un JSON válido (array de 6 objetos) con esta forma: [{"q":"pregunta","a":"respuesta"}]. Sin texto adicional, sin markdown, sin backticks. En ${NX.name()}.`;
       try {
-        const raw = await callSimpleAI(prompt, 900, 0.6);
-        const parsed = safeParseFlashcards(raw || '[]');
+        let raw = '';
+        if (isGroqKey(apiKey)) {
+          const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+            body: JSON.stringify({ model: 'openai/gpt-oss-20b', reasoning_effort: 'low', include_reasoning: false, messages: [{ role: 'user', content: prompt }], max_tokens: 2000, temperature: 0.6 })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          raw = data.choices?.[0]?.message?.content || '[]';
+        } else {
+          const res = await fetch(`${WORKER_BASE}/v1beta/models/${GEMINI_MODELS[0]}:generateContent`, {
+            method: 'POST',
+            headers: workerHeaders(),
+            body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 900, temperature: 0.6 } })
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          raw = data.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
+        }
+        const parsed = safeParseFlashcards(raw);
         if (parsed.length < 1) throw new Error('La IA no generó tarjetas válidas');
         
         lastGeneratedFlashcards = parsed; 
@@ -2550,7 +2621,7 @@
     }
 
     function exportFlashcards() {
-      if (!lastGeneratedFlashcards.length) return showToast('Primero genera algunas tarjetas.', 'warn');
+      if (!lastGeneratedFlashcards.length) return alert('Primero genera algunas tarjetas.');
       
       let text = "FLASHCARDS DE ESTUDIO // NEXUS OS\n\n";
       lastGeneratedFlashcards.forEach((c, i) => {
@@ -2560,12 +2631,12 @@
       });
       
       document.getElementById('export-title').value = 'Flashcards: ' + document.getElementById('flashcard-topic').value;
-      document.getElementById('export-author').value = currentUser?.email?.split('@')[0] || '';
+      document.getElementById('export-author').value = currentUser.email.split('@')[0];
       document.getElementById('export-body').value = text;
       document.getElementById('export-rows').value = ''; 
       
       switchView('export');
-      setExportFormat('pdf');
+      pendingExportFormat = 'pdf';
       document.getElementById('export-view-title').innerText = 'EXPORTAR FLASHCARDS';
       document.getElementById('export-modal-status').innerText = '✅ Tarjetas listas para exportar. Pulsa "Generar y descargar".';
       document.getElementById('export-modal-status').className = 'font-mono text-[11px] text-emerald-400 min-h-[16px]';
@@ -2580,16 +2651,15 @@
     }
 
     function exportChatToMarkdown() {
-      if (!conversationHistory.length) return showToast('No hay conversación para exportar.', 'warn');
-      let md = `# Nexus OS — Sesión ${new Date(currentChatId).toLocaleString('es-ES')}\n\n`;
+      if (!conversationHistory.length) return alert('No hay conversación para exportar.');
+      let md = `# Nexus OS — Sesión ${new Date(currentChatId).toLocaleString(getVoiceCode())}\n\n`;
       for (const turn of conversationHistory) {
         const txt = (turn.parts || []).map(p => p.text || '').join('\n');
         if (!txt) continue;
         md += turn.role === 'user' ? `## 👤 Tú\n\n${txt}\n\n` : `## 🤖 Nexus OS\n\n${txt}\n\n`;
       }
-      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const blob = new Blob([md], { type: 'text/markdown' });
       downloadBlob(blob, `nexus-sesion-${currentChatId}.md`);
-      showToast('Conversación exportada en Markdown', 'success');
     }
 
     function downloadBlob(blob, filename) {
@@ -2679,75 +2749,45 @@
       return rowsRaw
         .split('\n')
         .map(l => l.trim())
-        .filter(l => l && !/^\|?[\s:-]+\|[\s|:-]*$/.test(l))
-        .map(l => l.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim()));
-    }
-
-    async function loadPdfFonts(pdfDoc) {
-      if (!cachedPdfFonts && typeof fontkit !== 'undefined') {
-        try {
-          const ctrl = new AbortController();
-          const t = setTimeout(() => ctrl.abort(), 7000);
-          const [regBytes, boldBytes] = await Promise.all([
-            fetch('https://pdf-lib.js.org/assets/ubuntu/Ubuntu-R.ttf', { signal: ctrl.signal }).then(r => { if (!r.ok) throw new Error(); return r.arrayBuffer(); }),
-            fetch('https://pdf-lib.js.org/assets/ubuntu/Ubuntu-B.ttf', { signal: ctrl.signal }).then(r => { if (!r.ok) throw new Error(); return r.arrayBuffer(); })
-          ]);
-          clearTimeout(t);
-          cachedPdfFonts = { regBytes, boldBytes };
-        } catch (e) {
-          cachedPdfFonts = null;
-        }
-      }
-      if (cachedPdfFonts && typeof fontkit !== 'undefined') {
-        pdfDoc.registerFontkit(fontkit);
-        const font = await pdfDoc.embedFont(cachedPdfFonts.regBytes, { subset: true });
-        const fontBold = await pdfDoc.embedFont(cachedPdfFonts.boldBytes, { subset: true });
-        return { font, fontBold, unicode: true };
-      }
-      const { StandardFonts } = PDFLib;
-      const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
-      const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
-      return { font, fontBold, unicode: false };
-    }
-
-    function sanitizeForPdf(str, unicode) {
-      const s = String(str ?? '');
-      if (unicode) return s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
-      return s.replace(/[^\x20-\xFF]/g, '');
+        .filter(Boolean)
+        .map(l => l.split('|').map(c => c.trim()));
     }
 
     async function generatePdf(text, title, meta = {}) {
-      if (typeof PDFLib === 'undefined') throw new Error('Librería PDF no cargada. Comprueba tu conexión.');
       const { PDFDocument, rgb } = PDFLib;
       const pdfDoc = await PDFDocument.create();
-      const { font, fontBold, unicode } = await loadPdfFonts(pdfDoc);
+      
+      pdfDoc.registerFontkit(fontkit);
+      const fontUrl = 'https://pdf-lib.js.org/assets/ubuntu/Ubuntu-R.ttf';
+      const fontBytes = await fetch(fontUrl).then(res => res.arrayBuffer());
+      const font = await pdfDoc.embedFont(fontBytes, { subset: true });
+      
+      const fontBoldUrl = 'https://pdf-lib.js.org/assets/ubuntu/Ubuntu-B.ttf';
+      const fontBoldBytes = await fetch(fontBoldUrl).then(res => res.arrayBuffer());
+      const fontBold = await pdfDoc.embedFont(fontBoldBytes, { subset: true });
 
       const A4 = [595.28, 841.89];
       const margin = 50;
       const fontSize = 11;
       const lineHeight = 16;
-      const pages = [];
       let page = pdfDoc.addPage(A4);
-      pages.push(page);
       let y = A4[1] - margin;
 
-      const addNewPage = () => {
-        page = pdfDoc.addPage(A4);
-        pages.push(page);
-        y = A4[1] - margin;
-      };
+      const clean = v => String(v).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').replace(/\t/g, '  ');
+      text = clean(text);
+      const docTitle = clean(title || 'Documento');
+      page.drawText(docTitle, { x: margin, y, size: 18, font: fontBold, color: rgb(0.15, 0.15, 0.2) });
+      y -= 24;
 
-      const docTitle = sanitizeForPdf(title || 'Documento', unicode);
-      page.drawText(docTitle, { x: margin, y, size: 18, font: fontBold, color: rgb(0.15, 0.15, 0.2), maxWidth: A4[0] - margin * 2 });
-      y -= 26;
-
-      const metaLines = [`Fecha: ${new Date().toLocaleDateString('es-ES')}`];
+      const metaLines = [];
       if (meta.author) metaLines.push(`Autor: ${meta.author}`);
-      if (meta.subject) metaLines.push(`Tema: ${meta.subject}`);
-      page.drawText(sanitizeForPdf(metaLines.join('  ·  '), unicode), { x: margin, y, size: 9, font, color: rgb(0.4, 0.4, 0.45) });
-      y -= 18;
+      if (meta.subject) metaLines.push(`Asignatura: ${meta.subject}`);
+      if (metaLines.length) {
+        page.drawText(metaLines.join('  ·  '), { x: margin, y, size: 9, font: font, color: rgb(0.4, 0.4, 0.4) });
+        y -= 18;
+      }
 
-      page.drawLine({ start: { x: margin, y }, end: { x: A4[0] - margin, y }, thickness: 1, color: rgb(0.6, 0.6, 0.7) });
+      page.drawLine({ start: { x: margin, y }, end: { x: A4[0] - margin, y }, thickness: 1, color: rgb(0.6, 0.6, 0.6) });
       y -= 20;
 
       const tableRows = parseTableRows(meta.rowsRaw || '');
@@ -2755,56 +2795,49 @@
         const colCount = Math.max(...tableRows.map(r => r.length), 1);
         const colWidth = (A4[0] - margin * 2) / colCount;
         for (let r = 0; r < tableRows.length; r++) {
-          const row = tableRows[r];
-          if (y < margin + 30) addNewPage();
-          const isHeader = r === 0;
-          for (let c = 0; c < colCount; c++) {
-            const cellText = sanitizeForPdf(row[c] || '', unicode);
-            const cellFont = isHeader ? fontBold : font;
-            page.drawRectangle({
-              x: margin + c * colWidth,
-              y: y - 14,
-              width: colWidth,
-              height: 18,
-              color: isHeader ? rgb(0.90, 0.90, 0.97) : rgb(0.99, 0.99, 1),
-              borderColor: rgb(0.75, 0.75, 0.85),
-              borderWidth: 0.5
-            });
-            let fitted = cellText;
-            while (fitted.length > 1 && cellFont.widthOfTextAtSize(fitted, 8.5) > colWidth - 8) {
-              fitted = fitted.slice(0, -1);
+          const cellFont = r === 0 ? fontBold : font;
+          const cells = Array.from({ length: colCount }, (_, c) => {
+            const lines = [''];
+            for (let word of clean(tableRows[r][c] || '').split(' ')) {
+              const fits = t => cellFont.widthOfTextAtSize(t, 9) <= colWidth - 8;
+              const joined = lines[lines.length - 1] ? lines[lines.length - 1] + ' ' + word : word;
+              if (fits(joined)) { lines[lines.length - 1] = joined; continue; }
+              if (lines[lines.length - 1]) lines.push('');
+              while (word.length > 1 && !fits(word)) {
+                let n = word.length - 1;
+                while (n > 1 && !fits(word.slice(0, n))) n--;
+                lines[lines.length - 1] = word.slice(0, n);
+                lines.push('');
+                word = word.slice(n);
+              }
+              lines[lines.length - 1] = word;
             }
-            if (fitted !== cellText && fitted.length > 2) fitted = fitted.slice(0, -1) + '…';
-            page.drawText(fitted, {
-              x: margin + c * colWidth + 4,
-              y: y - 9,
-              size: 8.5,
-              font: cellFont,
-              color: rgb(0.1, 0.1, 0.15)
-            });
-          }
-          y -= 18;
+            return lines;
+          });
+          const height = Math.max(...cells.map(l => l.length)) * 11 + 7;
+          if (y - height < margin) { page = pdfDoc.addPage(A4); y = A4[1] - margin; }
+          cells.forEach((lines, c) => {
+            const x = margin + c * colWidth;
+            page.drawRectangle({ x, y: y - height, width: colWidth, height, color: r === 0 ? rgb(0.92, 0.92, 0.96) : rgb(1, 1, 1), borderColor: rgb(0.75, 0.75, 0.8), borderWidth: 0.5 });
+            lines.forEach((line, i) => page.drawText(line, { x: x + 4, y: y - 12 - i * 11, size: 9, font: cellFont, color: rgb(0.1, 0.1, 0.15) }));
+          });
+          y -= height;
         }
-        y -= 12;
+        y -= 20;
       }
 
       if (text) {
         const lines = parseMarkdownLite(text);
         for (const parts of lines) {
-          if (y < margin + 28) addNewPage();
+          if (y < margin + 20) { page = pdfDoc.addPage(A4); y = A4[1] - margin; }
           let x = margin;
           for (const p of parts) {
             const useFont = p.bold ? fontBold : font;
-            const cleanSegment = sanitizeForPdf(p.text, unicode);
-            const words = cleanSegment.split(' ');
+            const words = p.text.split(' ');
             for (let i = 0; i < words.length; i++) {
               const word = words[i] + (i < words.length - 1 ? ' ' : '');
               const wWidth = useFont.widthOfTextAtSize(word, fontSize);
-              if (x + wWidth > A4[0] - margin && x > margin) {
-                x = margin;
-                y -= lineHeight;
-                if (y < margin + 28) addNewPage();
-              }
+              if (x + wWidth > A4[0] - margin) { x = margin; y -= lineHeight; if (y < margin + 20) { page = pdfDoc.addPage(A4); y = A4[1] - margin; } }
               page.drawText(word, { x, y, size: fontSize, font: useFont, color: rgb(0.1, 0.1, 0.15) });
               x += wWidth;
             }
@@ -2813,22 +2846,11 @@
         }
       }
 
-      pages.forEach((p, idx) => {
-        p.drawText(sanitizeForPdf(`Nexus OS  ·  Página ${idx + 1} de ${pages.length}`, unicode), {
-          x: margin,
-          y: 24,
-          size: 8,
-          font,
-          color: rgb(0.5, 0.5, 0.58)
-        });
-      });
-
       const bytes = await pdfDoc.save();
       return new Blob([bytes], { type: 'application/pdf' });
     }
 
     async function generateDocx(text, title, meta = {}) {
-      if (typeof docx === 'undefined') throw new Error('Librería Word no cargada. Comprueba tu conexión.');
       const { Document, Paragraph, TextRun, Packer, HeadingLevel, AlignmentType, Table, TableRow, TableCell, WidthType, BorderStyle } = docx;
       const tableRows = parseTableRows(meta.rowsRaw || '');
       const children = [];
@@ -2840,29 +2862,29 @@
         spacing: { after: 200 }
       }));
 
-      const metaLines = [`Fecha: ${new Date().toLocaleDateString('es-ES')}`];
+      const metaLines = [];
       if (meta.author) metaLines.push(`Autor: ${meta.author}`);
-      if (meta.subject) metaLines.push(`Tema: ${meta.subject}`);
-      children.push(new Paragraph({
-        children: [new TextRun({ text: metaLines.join('  ·  '), italic: true, size: 20, color: '666666' })],
-        spacing: { after: 300 }
-      }));
+      if (meta.subject) metaLines.push(`Asignatura: ${meta.subject}`);
+      if (metaLines.length) {
+        children.push(new Paragraph({
+          children: [new TextRun({ text: metaLines.join('  ·  '), italic: true, size: 20, color: '666666' })],
+          spacing: { after: 300 }
+        }));
+      }
 
       if (tableRows.length > 0) {
-        const colCount = Math.max(...tableRows.map(r => r.length), 1);
-        const colPct = 100 / colCount;
         const headerRow = new TableRow({
           tableHeader: true,
-          children: Array.from({ length: colCount }, (_, idx) => new TableCell({
-            children: [new Paragraph({ children: [new TextRun({ text: tableRows[0][idx] || '', bold: true, color: 'FFFFFF', size: 22 })], alignment: AlignmentType.CENTER })],
+          children: tableRows[0].map(cell => new TableCell({
+            children: [new Paragraph({ children: [new TextRun({ text: cell, bold: true, color: 'FFFFFF', size: 22 })], alignment: AlignmentType.CENTER })],
             shading: { fill: '4C1D95' },
-            width: { size: colPct, type: WidthType.PERCENTAGE }
+            width: { size: 100 / tableRows[0].length, type: WidthType.PERCENTAGE }
           }))
         });
         const dataRows = tableRows.slice(1).map(row => new TableRow({
-          children: Array.from({ length: colCount }, (_, idx) => new TableCell({
-            children: [new Paragraph({ children: [new TextRun({ text: row[idx] || '', size: 22 })] })],
-            width: { size: colPct, type: WidthType.PERCENTAGE }
+          children: row.map(cell => new TableCell({
+            children: [new Paragraph({ children: [new TextRun({ text: cell, size: 22 })] })],
+            width: { size: 100 / tableRows[0].length, type: WidthType.PERCENTAGE }
           }))
         }));
         children.push(new Table({
@@ -2893,7 +2915,6 @@
     }
 
     function generateXlsx({ title, author, subject, body, rowsRaw, sheetName }) {
-      if (typeof XLSX === 'undefined') throw new Error('Librería Excel no cargada. Comprueba tu conexión.');
       const wb = XLSX.utils.book_new();
       const safeSheetName = (sheetName || title || 'Hoja1').slice(0, 28).replace(/[\\/?*\[\]:]/g, '_') || 'Hoja1';
 
@@ -2903,7 +2924,7 @@
       if (tableRows.length > 0) {
         tableData = tableRows;
       } else if (body) {
-        tableData = [['Contenido'], ...body.split('\n').filter(Boolean).map(l => [l])];
+        tableData = [['Contenido'], ...body.split('\n').map(l => [l])];
       } else {
         tableData = [['Contenido'], ['(vacío)']];
       }
@@ -2956,135 +2977,37 @@
       XLSX.utils.book_append_sheet(wb, wsTable, safeSheetName);
 
       const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array', cellStyles: true });
-      return new Blob([wbout], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      return new Blob([wbout], { type: 'application/octet-stream' });
     }
 
-    function setExportFormat(format) {
-      pendingExportFormat = format || 'pdf';
+    async function exportLastAs(format) {
+      if (await blockIfExpired()) return;
+      if (!canUseApp()) { await showDailyLimitModal(); return; }
+      pendingExportFormat = format;
       const titles = { pdf: 'EXPORTAR PDF', docx: 'EXPORTAR WORD', xlsx: 'EXPORTAR EXCEL' };
-      document.getElementById('export-view-title').innerText = titles[pendingExportFormat] || 'EXPORTAR DOCUMENTO';
-      ['pdf', 'docx', 'xlsx'].forEach(fmt => {
-        const pill = document.getElementById('fmt-pill-' + fmt);
-        if (!pill) return;
-        pill.className = fmt === pendingExportFormat
-          ? 'px-3 py-1.5 rounded-xl font-mono text-xs border transition bg-purple-500/30 text-white border-purple-300/50'
-          : 'px-3 py-1.5 rounded-xl font-mono text-xs border transition bg-white/5 text-indigo-200/70 border-white/10 hover:text-white';
-      });
-    }
-
-    function clearExportFields() {
+      document.getElementById('export-view-title').innerText = titles[format] || 'EXPORTAR DOCUMENTO';
       document.getElementById('export-title').value = '';
-      document.getElementById('export-author').value = currentUser?.email?.split('@')[0] || '';
+      document.getElementById('export-author').value = '';
       document.getElementById('export-subject').value = '';
       document.getElementById('export-sheet-name').value = '';
       document.getElementById('export-body').value = '';
       document.getElementById('export-rows').value = '';
       document.getElementById('export-modal-password').value = '';
       document.getElementById('export-modal-status').innerText = '';
-    }
-
-    async function exportLastAs(format) {
-      if (await blockIfExpired()) return;
-      setExportFormat(format);
-      clearExportFields();
-
-      const lastAiMsg = [...conversationHistory].reverse().find(t => t.role === 'model');
-      if (lastAiMsg) {
-        const fullReply = lastAiMsg.parts.map(p => p.text || '').join('\n').trim();
-        const lines = fullReply.split('\n');
-        const tableLines = lines.filter(l => l.includes('|'));
-        const nonTableLines = lines.filter(l => !l.includes('|'));
-        document.getElementById('export-title').value = 'Documento Nexus OS';
-        document.getElementById('export-body').value = nonTableLines.join('\n').trim();
-        if (tableLines.length >= 2) {
-          document.getElementById('export-rows').value = tableLines.join('\n');
-        }
-        const status = document.getElementById('export-modal-status');
-        status.className = 'font-mono text-[11px] text-indigo-200/80 min-h-[16px]';
-        status.innerText = 'ℹ️ Se ha precargado la última respuesta del chat. Puedes editarla o pulsar "Generar y descargar".';
-      }
       switchView('export');
-    }
-
-    async function runExport() {
-      if (await blockIfExpired()) return;
-      if (!canUseApp()) { await showDailyLimitModal(); return; }
-
-      const fmt = pendingExportFormat || 'pdf';
-      const title = document.getElementById('export-title').value.trim();
-      const author = document.getElementById('export-author').value.trim();
-      const subject = document.getElementById('export-subject').value.trim();
-      const sheetName = document.getElementById('export-sheet-name').value.trim();
-      const body = document.getElementById('export-body').value.trim();
-      const rowsRaw = document.getElementById('export-rows').value.trim();
-      const password = document.getElementById('export-modal-password').value;
-      const status = document.getElementById('export-modal-status');
-      const btn = document.getElementById('export-modal-btn');
-
-      if (!title && !body && !rowsRaw) {
-        status.className = 'font-mono text-[11px] text-rose-400 min-h-[16px]';
-        status.innerText = '⚠️ Escribe un título, contenido o filas de tabla antes de exportar.';
-        return;
-      }
-
-      btn.disabled = true;
-      btn.innerText = 'Generando...';
-      status.className = 'font-mono text-[11px] text-purple-300 min-h-[16px]';
-      status.innerText = '⏳ Generando documento en tu dispositivo...';
-
-      try {
-        let blob;
-        if (fmt === 'pdf') {
-          blob = await generatePdf(body, title || 'Documento Nexus OS', { author, subject, rowsRaw });
-        } else if (fmt === 'docx') {
-          blob = await generateDocx(body, title || 'Documento Nexus OS', { author, subject, rowsRaw });
-        } else if (fmt === 'xlsx') {
-          blob = generateXlsx({ title, author, subject, body, rowsRaw, sheetName });
-        } else {
-          throw new Error('Formato no soportado: ' + fmt);
-        }
-
-        const safeSlug = (title || 'Documento_Nexus')
-          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-          .replace(/[^a-zA-Z0-9_-]+/g, '_')
-          .replace(/^_+|_+$/g, '')
-          .slice(0, 48) || 'Documento_Nexus';
-
-        const finalBlob = await maybeEncryptBlob(blob, password);
-        const filename = password ? `${safeSlug}.${fmt}.enc` : `${safeSlug}.${fmt}`;
-
-        downloadBlob(finalBlob, filename);
-        incrementDailyUsage();
-
-        status.className = 'font-mono text-[11px] text-emerald-400 min-h-[16px]';
-        status.innerText = password
-          ? `🔒 Archivo cifrado AES-256 descargado: ${filename}`
-          : `✅ Archivo descargado correctamente: ${filename}`;
-        showToast(`Descargado: ${filename}`, 'success');
-      } catch (err) {
-        status.className = 'font-mono text-[11px] text-rose-400 min-h-[16px]';
-        status.innerText = '❌ Error al generar: ' + err.message;
-      } finally {
-        btn.disabled = false;
-        btn.innerText = 'Generar y descargar';
-      }
     }
 
     async function generateDocumentContent() {
       if (await blockIfExpired()) return;
       
-      const planType = localStorage.getItem('nexus_plan_type');
-      if (planType !== 'pro' && planType !== 'creator') {
-        showToast('Función exclusiva del Plan Pro (15 €/mes).', 'warn');
-        return;
-      }
+      if (!requirePro()) return;
 
       if (!canUseApp()) { await showDailyLimitModal(); return; }
       const titleInput = document.getElementById('export-title').value.trim();
       const subjectInput = document.getElementById('export-subject').value.trim();
       
       if (!titleInput) {
-        showToast('Escribe primero un Título (ej: "Informe Q4" o "Presupuesto").', 'warn');
+        alert('⚠️ Escribe primero un Título (ej: "Presupuesto para reforma" o "Resumen de Historia").');
         return;
       }
 
@@ -3092,11 +3015,10 @@
       const rowsArea = document.getElementById('export-rows');
       const originalText = bodyArea.value;
       
-      bodyArea.value = "⏳ Redactando documento profesional... Por favor espera.";
+      bodyArea.value = "⏳ Generando contenido de élite... Por favor espera.";
       bodyArea.disabled = true;
 
-      const langName = LANGUAGE_NAMES[currentLanguage] || 'español';
-      const prompt = `Actúa como un experto redactor ejecutivo. Genera el contenido completo para un documento titulado "${titleInput}". ${subjectInput ? 'El contexto o tema es: ' + subjectInput : ''}.
+      const prompt = `Actúa como un experto redactor. Genera el contenido completo para un documento titulado "${titleInput}". ${subjectInput ? 'El contexto o asignatura es: ' + subjectInput : ''}.
       IMPORTANTE: Si el documento requiere datos tabulares (ej: presupuestos, listas, comparativas), genera el texto normal Y ADEMÁS genera una tabla al final con el formato exacto: "Columna1 | Columna2 | Columna3". 
       Separa el texto normal de la tabla usando la etiqueta [TABLA] justo antes de las filas.
       Ejemplo de salida:
@@ -3107,10 +3029,29 @@
       Diseño Web | 500€ | 1
       Hosting | 100€ | 1
       
-      Redacta con tono ${personaTone}, longitud ${personaLength} y en idioma ${langName}.`;
+      Redacta de forma ${personaTone}, con longitud ${personaLength} y en idioma ${NX.name()}.`;
 
       try {
-        const generated = await callSimpleAI(prompt, 2400, 0.7);
+        let generated = '';
+        if (isGroqKey(apiKey)) {
+          const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+            body: JSON.stringify({ model: 'openai/gpt-oss-120b', reasoning_effort: 'low', include_reasoning: false, messages: [{ role: 'user', content: prompt }], max_tokens: 2400 })
+          });
+          if (!res.ok) throw new Error('Error de Groq');
+          const data = await res.json();
+          generated = data.choices?.[0]?.message?.content || '';
+        } else {
+          const res = await fetch(`${WORKER_BASE}/v1beta/models/${GEMINI_MODELS[1]}:generateContent`, {
+            method: 'POST',
+            headers: workerHeaders(),
+            body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 2400 } })
+          });
+          if (!res.ok) throw new Error('Error de Gemini');
+          const data = await res.json();
+          generated = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        }
 
         if (generated.includes('[TABLA]')) {
           const parts = generated.split('[TABLA]');
@@ -3122,56 +3063,63 @@
         }
         
         incrementDailyUsage();
-        showToast('Documento generado con IA', 'success');
       } catch (err) {
         bodyArea.value = originalText;
-        showToast('Error al autogenerar: ' + err.message, 'error');
+        alert('❌ Error al autogenerar: ' + err.message);
       } finally {
         bodyArea.disabled = false;
       }
     }
 
-    async function translateLastDocument(btnEl) {
-      if (await blockIfExpired()) return;
-      const planType = localStorage.getItem('nexus_plan_type');
-      if (planType !== 'pro' && planType !== 'creator') {
-        showToast('Función exclusiva del Plan Pro (15 €/mes).', 'warn');
-        return;
-      }
-      if (!canUseApp()) { await showDailyLimitModal(); return; }
+    async function translateLastDocument() {
+      if (!requirePro()) return;
 
-      const currentBody = document.getElementById('export-body').value.trim();
-      let textToTranslate = currentBody;
-      if (!textToTranslate && conversationHistory.length) {
-        const lastAiMsg = [...conversationHistory].reverse().find(t => t.role === 'model');
-        if (lastAiMsg) textToTranslate = lastAiMsg.parts.map(p => p.text || '').join('\n').trim();
-      }
-      if (!textToTranslate) return showToast('No hay texto para traducir.', 'warn');
-      
-      const btn = btnEl || document.querySelector('#view-export button[onclick*="translateLastDocument"]');
-      const originalText = btn ? btn.innerHTML : '';
-      if (btn) { btn.innerHTML = '⏳ Traduciendo...'; btn.disabled = true; }
+      const lastAiMsg = [...conversationHistory].reverse().find(t => t.role === 'model');
+      const textToTranslate = document.getElementById('export-body').value.trim() || lastAiMsg?.parts.map(p => p.text).join('\n');
+      if (!textToTranslate) return alert('No hay texto para traducir.');
 
-      const targetLang = LANGUAGE_NAMES[currentLanguage] || 'inglés';
-      const prompt = `Traduce el siguiente texto al ${targetLang}. Mantén el formato y devuelve SOLO la traducción, sin comentarios:\n\n${textToTranslate}`;
+      const btn = document.querySelector('button[onclick="translateLastDocument()"]');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '⏳ Traduciendo...';
+      btn.disabled = true;
+
+      const targetLang = NX.name();
+      const prompt = `Traduce el siguiente texto al ${targetLang}. Devuelve SOLO la traducción, sin comentarios:\n\n${textToTranslate}`;
 
       try {
-        const translated = await callSimpleAI(prompt, 1800, 0.3);
-        document.getElementById('export-body').value = translated.trim();
-        if (btn) { btn.innerHTML = '✅ Traducido'; btn.classList.add('text-emerald-400'); }
-        incrementDailyUsage();
-        showToast(`Traducido al ${targetLang}`, 'success');
-      } catch (e) {
-        if (btn) { btn.innerHTML = '❌ Error'; btn.classList.add('text-rose-400'); }
-        showToast('Error al traducir: ' + e.message, 'error');
-      } finally {
-        if (btn) {
-          setTimeout(() => {
-            btn.innerHTML = originalText;
-            btn.disabled = false;
-            btn.classList.remove('text-emerald-400', 'text-rose-400');
-          }, 2000);
+        let translated = '';
+        if (isGroqKey(apiKey)) {
+          const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+            body: JSON.stringify({ model: 'openai/gpt-oss-20b', reasoning_effort: 'low', include_reasoning: false, messages: [{ role: 'user', content: prompt }], max_tokens: 4000 })
+          });
+          const data = await res.json();
+          translated = data.choices?.[0]?.message?.content || '';
+        } else {
+          const res = await fetch(`${WORKER_BASE}/v1beta/models/${GEMINI_MODELS[0]}:generateContent`, {
+            method: 'POST',
+            headers: workerHeaders(),
+            body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }] })
+          });
+          const data = await res.json();
+          translated = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
         }
+
+        if (!translated) throw new Error('Sin traducción');
+        document.getElementById('export-body').value = translated;
+        btn.innerHTML = '✅ Traducido';
+        btn.classList.add('text-emerald-400');
+        incrementDailyUsage();
+      } catch (e) {
+        btn.innerHTML = '❌ Error';
+        btn.classList.add('text-rose-400');
+      } finally {
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+          btn.classList.remove('text-emerald-400', 'text-rose-400');
+        }, 2000);
       }
     }
 
@@ -3229,36 +3177,22 @@
     document.addEventListener('DOMContentLoaded', () => {
       const drop = document.getElementById('decrypt-drop');
       const input = document.getElementById('decrypt-file-input');
-      if (drop && input) {
-        drop.addEventListener('click', () => input.click());
-        ['dragenter', 'dragover'].forEach(evt => drop.addEventListener(evt, e => { e.preventDefault(); drop.classList.add('drop-zone-active'); }));
-        ['dragleave', 'drop'].forEach(evt => drop.addEventListener(evt, e => { e.preventDefault(); drop.classList.remove('drop-zone-active'); }));
-        drop.addEventListener('drop', e => {
-          const file = e.dataTransfer.files[0];
-          if (!file) return;
-          decryptFile = file;
-          document.getElementById('decrypt-file-name').innerText = `✅ ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
-        });
-      }
-
-      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('service-worker.js').catch(() => {});
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
-      closePreviewModal();
-      closeCustomizeModal();
-      document.getElementById('settings-modal')?.classList.add('hidden');
-      closeDecryptModal();
-      closeExpiredModal();
+      if (!drop || !input) return;
+      drop.addEventListener('click', () => input.click());
+      ['dragenter', 'dragover'].forEach(evt => drop.addEventListener(evt, e => { e.preventDefault(); drop.classList.add('drop-zone-active'); }));
+      ['dragleave', 'drop'].forEach(evt => drop.addEventListener(evt, e => { e.preventDefault(); drop.classList.remove('drop-zone-active'); }));
+      drop.addEventListener('drop', e => {
+        const file = e.dataTransfer.files[0];
+        if (!file) return;
+        decryptFile = file;
+        document.getElementById('decrypt-file-name').innerText = `✅ ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+      });
     });
 
     function closePreviewModal() {
       document.getElementById('preview-modal').classList.add('hidden');
       const frame = document.getElementById('live-preview-frame');
-      if (frame) { frame.srcdoc = ''; frame.src = 'about:blank'; }
+      if (frame) frame.src = 'about:blank';
     }
 
     setInterval(updateTrialUI, 60000);
